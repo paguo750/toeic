@@ -23,11 +23,15 @@
 - [一問一答ドリル](https://toeic.pug-o.jp/drill/): ○×で単語を試す実践ドリル
 - [スコアの階段](https://toeic.pug-o.jp/game/): コインでミニ模試、推定スコア帯（目安）を確認
 - [TOEIC勉強法](https://toeic.pug-o.jp/study/): スコア帯別・Part別・隙間時間の進め方
-- [TOEIC 500 勉強法](https://toeic.pug-o.jp/study/500.html): 500点帯の優先順位と導線
-- [TOEIC 600 勉強法](https://toeic.pug-o.jp/study/600.html): 600点帯の優先順位と導線
-- [TOEIC 700 勉強法](https://toeic.pug-o.jp/study/700.html): 700点帯の優先順位と導線
-- [TOEIC 800 勉強法](https://toeic.pug-o.jp/study/800.html): 800点帯の優先順位と導線
-- [TOEIC 900 勉強法](https://toeic.pug-o.jp/study/900.html): 900点帯の優先順位と導線
+- [TOEIC 500 勉強法](https://toeic.pug-o.jp/study/500.html): 500点帯の優先順位と週間配分、つまずきと対処
+- [TOEIC 600 勉強法](https://toeic.pug-o.jp/study/600.html): 600点帯の優先順位と週間配分、つまずきと対処
+- [TOEIC 700 勉強法](https://toeic.pug-o.jp/study/700.html): 700点帯の優先順位と週間配分、つまずきと対処
+- [TOEIC 800 勉強法](https://toeic.pug-o.jp/study/800.html): 800点帯の優先順位と週間配分、つまずきと対処
+- [TOEIC 900 勉強法](https://toeic.pug-o.jp/study/900.html): 900点帯の優先順位と週間配分、つまずきと対処
+- [TOEIC リスニング 勉強法｜Part1〜4の聞き取りと先読みのコツ](https://toeic.pug-o.jp/study/listening.html): TOEICリスニング（Part1〜Part4）の勉強法を、疑問詞の聞き取り・設問の先読み・場面単語の押さえ方から解説。無料単語帳・一問一答ドリル・Part別対策への導線つき。
+- [TOEIC リーディング 時間配分｜Part5・6・7を時間内に解く進め方](https://toeic.pug-o.jp/study/reading.html): TOEICリーディングの時間配分の考え方を、Part5の即答・Part6の流れ読み・Part7のスキャニングと文書セットごとの目安から解説。無料単語帳とPart別対策への導線つき。
+- [TOEIC 文法 基礎｜Part5頻出の品詞・前置詞・接続詞と定型句](https://toeic.pug-o.jp/study/grammar.html): TOEIC文法の基礎を、Part5頻出の品詞問題・前置詞と定型句・接続詞と接続副詞・動詞の形から整理。無料単語帳・一問一答ドリル・Part5対策への導線つき。
+- [ビジネス英語フレーズ｜メール・会議で使うTOEIC頻出表現](https://toeic.pug-o.jp/study/phrases.html): ビジネス英語フレーズを、メールの書き出し・依頼・添付・締めと、会議の日程調整・意見・決定の表現から整理。TOEIC頻出の場面単語・単語帳への導線つき。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
