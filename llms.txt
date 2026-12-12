@@ -9,7 +9,7 @@
 - [自作単語帳](https://toeic.pug-o.jp/wordbook/): スコア帯別・場面別の頻出語をめくって覚える無料単語帳
 - [単語帳に追加する](https://toeic.pug-o.jp/wordbook/add/): カードを選んで自作単語帳に集める
 - [TOEIC単語 頻出ハブ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
-- [場面別フレーズカード一覧](https://toeic.pug-o.jp/words/phrases.html): 会議・メール・契約・出張・人事・財務の定型フレーズ一覧（単語帳の場面別フレーズセット・フレーズドリルへ接続）
+- [場面別フレーズカード一覧](https://toeic.pug-o.jp/words/phrases.html): 会議・メール・契約・出張・人事・財務の定型フレーズ一覧（場面ごとの使い分け・言い換え・注意点つき、単語帳の場面別フレーズセット・フレーズドリルへ接続）
 - [TOEIC 単語 頻出 500点レベル](https://toeic.pug-o.jp/words/500.html): 500点帯の頻出語一覧と解説
 - [TOEIC 単語 頻出 600点レベル](https://toeic.pug-o.jp/words/600.html): 600点帯の頻出語一覧と解説
 - [TOEIC 単語 頻出 700点レベル](https://toeic.pug-o.jp/words/700.html): 700点帯の頻出語一覧と解説
@@ -42,7 +42,7 @@
 - [TOEIC リスニング 勉強法｜Part1〜4の聞き取りと先読みのコツ](https://toeic.pug-o.jp/study/listening.html): TOEICリスニング（Part1〜Part4）の勉強法を、疑問詞の聞き取り・設問の先読み・場面単語の押さえ方から解説。無料単語帳・一問一答ドリル・Part別対策への導線つき。
 - [TOEIC リーディング 時間配分｜Part5・6・7を時間内に解く進め方](https://toeic.pug-o.jp/study/reading.html): TOEICリーディングの時間配分の考え方を、Part5の即答・Part6の流れ読み・Part7のスキャニングと文書セットごとの目安から解説。無料単語帳とPart別対策への導線つき。
 - [TOEIC 文法 基礎｜Part5頻出の品詞・前置詞・接続詞と定型句](https://toeic.pug-o.jp/study/grammar.html): TOEIC文法の基礎を、Part5頻出の品詞問題・前置詞と定型句・接続詞と接続副詞・動詞の形から整理。無料単語帳・一問一答ドリル・Part5対策への導線つき。
-- [ビジネス英語フレーズ｜メール・会議・契約・出張で使うTOEIC頻出表現](https://toeic.pug-o.jp/study/phrases.html): ビジネス英語フレーズを、メール・会議・契約・出張・人事・財務の6場面から整理。TOEIC頻出の定型表現と場面別フレーズドリル・単語帳への導線つき。
+- [ビジネス英語フレーズ｜メール・会議・契約・出張で使うTOEIC頻出表現](https://toeic.pug-o.jp/study/phrases.html): ビジネス英語フレーズを、メール・会議・契約・出張・人事・財務の6場面から整理。場面ごとの使い分け・言い換え・注意点と、TOEIC頻出の定型表現、場面別フレーズドリル・単語帳への導線つき。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
