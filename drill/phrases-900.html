@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEIC 場面別フレーズドリル 900点編｜○×で定型表現を確認｜ぱぐおTOEIC</title>
+<meta name="description" content="TOEIC 900点帯の場面別フレーズドリル。会議・メール・契約・出張・人事・財務の定型表現を○×一問一答で確認でき、自作例文と使い方の注意つき。無料・登録不要です。">
+<link rel="stylesheet" href="/style.css?v=20261212b">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://toeic.pug-o.jp/drill/phrases-900.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおTOEIC">
+<meta property="og:title" content="TOEIC 場面別フレーズドリル 900点編｜○×で定型表現を確認｜ぱぐおTOEIC">
+<meta property="og:description" content="TOEIC 900点帯の場面別フレーズドリル。会議・メール・契約・出張・人事・財務の定型表現を○×一問一答で確認でき、自作例文と使い方の注意つき。無料・登録不要です。">
+<meta property="og:url" content="https://toeic.pug-o.jp/drill/phrases-900.html">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ぱぐおTOEIC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body class="has-switchbar" data-band="900">
+<header class="hb hb--toeic">
+<div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語帳</a><a class="" href="/drill/" aria-current="page">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+</header>
+
+<main>
+<div class="wrap">
+<p class="breadcrumb"><a href="/">トップ</a> › <a href="/drill/">一問一答ドリル</a> › 場面別フレーズ 900点編</p>
+<h1>TOEIC 場面別フレーズドリル 900点編｜○×で定型表現を確認</h1>
+<p class="lead">会議・メール・契約・出張・人事・財務の場面で繰り返し出会う定型フレーズを、○×の一問一答で確認します。意味が正しければ○、違えば×を選んでください。答えた後は自作例文と使い方の注意が表示されます。フレーズの整理は<a href="/study/phrases.html">ビジネス英語フレーズ解説</a>、単語の確認は<a href="/drill/900.html">一問一答ドリル 900点編</a>と<a href="/wordbook/?set=target900">目標900点セット</a>へどうぞ。</p>
+<div class="wb-status" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#8e1414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0"><span>🪙 <span data-coin>0</span>コイン</span><span>正解+1／完走+5</span></div>
+<div id="drill-area" style="background:#ffffff;color:#2b1a1a;border:3px solid #c62828;border-radius:18px;padding:24px 20px;text-align:center">
+<p id="drill-pos" style="font-weight:800;color:#6e5656;margin:0 0 8px"></p>
+<p id="drill-q" style="font-size:1.35rem;font-weight:800;line-height:1.7;margin:8px 0 20px"></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto">
+<button id="btn-maru" type="button" style="background:#2e7d32;color:#fff;border:none;border-radius:16px;padding:20px;font-size:1.6rem;font-weight:900;cursor:pointer">○ 正しい</button>
+<button id="btn-batsu" type="button" style="background:#c62828;color:#fff;border:none;border-radius:16px;padding:20px;font-size:1.6rem;font-weight:900;cursor:pointer">× 違う</button>
+</div>
+<div id="drill-result" style="margin-top:16px"></div>
+<button id="drill-next" type="button" style="display:none;background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.1rem;font-weight:900;cursor:pointer;margin-top:8px">次の問題へ</button>
+</div>
+<div id="drill-done" style="display:none;background:#fff7e0;color:#5c430a;border:3px solid #e3b341;border-radius:18px;padding:24px 20px;text-align:center">
+<p style="font-size:1.4rem;font-weight:900;margin:0 0 8px">おつかれさまでした！</p>
+<p id="drill-score" style="font-size:1.2rem;font-weight:800"></p>
+<p><button id="drill-retry" type="button" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.1rem;font-weight:900;cursor:pointer">もう一度挑戦する</button></p>
+<p><a href="/study/phrases.html">ビジネス英語フレーズ解説で復習する</a>／<a href="/drill/900.html">単語ドリル 900点編</a></p>
+</div>
+<p style="margin-top:20px">他の帯のフレーズドリル：<a href="/drill/phrases-500.html">500点編</a>／<a href="/drill/phrases-600.html">600点編</a>／<a href="/drill/phrases-700.html">700点編</a>／<a href="/drill/phrases-800.html">800点編</a>／<a href="/drill/">ドリルハブ</a></p>
+</div>
+<div class="switchbar" role="navigation" aria-label="単語帳とスコアの階段">
+<div class="switchbar-inner">
+<div class="coin-line">🪙 <span data-coin>0</span>コイン <small>連続<span data-streak>0</span>日｜今日のミッション：裏面10枚＋覚えた5枚で+10</small></div>
+<a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a>
+<a href="/game/">🪜 スコアの階段</a>
+</div></div>
+<script src="/shared.js?v=20261212b"></script>
+<style>@media (prefers-color-scheme:dark){#drill-area{background:#2a1a1a!important;color:#f7e8e8!important}#drill-done{background:#2a2415!important;color:#f5d98a!important}}</style>
+<script>window.PHRASE_QS = [{"qid": "toeic-phrase-900-01", "phrase": "indemnify and hold harmless", "ja": "補償し損害を与えない", "shown": "補償し損害を与えない", "truth": true, "scene": "contract", "sceneJa": "契約", "example": "Each party shall indemnify and hold harmless the other from third-party claims.", "exampleJa": "各当事者は第三者の請求から相手方を補償し、損害を与えないものとします。", "note": "indemnifyは補償する硬い動詞。hold harmlessと並ぶ契約の定型表現である。"}, {"qid": "toeic-phrase-900-02", "phrase": "material adverse effect", "ja": "重大な悪影響", "shown": "軽微な好影響", "truth": false, "scene": "finance", "sceneJa": "財務", "example": "The merger agreement excludes any material adverse effect caused by general economic conditions.", "exampleJa": "合併合意は、一般的な経済状況によって生じた重大な悪影響を除外しています。", "note": "materialは重大なという意味でも使う。M&A契約で頻出する専門表現である。"}, {"qid": "toeic-phrase-900-03", "phrase": "without prejudice to", "ja": "〜の権利を損なうことなく", "shown": "〜の権利を損なうことなく", "truth": true, "scene": "meeting", "sceneJa": "会議", "example": "This proposal is made without prejudice to our rights under the existing agreement.", "exampleJa": "この提案は、既存合意に基づく当社の権利を損なうことなく行われます。", "note": "without prejudice toは権利留保を示す硬い表現。交渉文書でよく使われる。"}, {"qid": "toeic-phrase-900-04", "phrase": "pursuant to our discussion", "ja": "私たちの協議に従って", "shown": "私たちの協議を無視して", "truth": false, "scene": "mail", "sceneJa": "メール", "example": "Pursuant to our discussion yesterday, I have attached the revised draft for review.", "exampleJa": "昨日の私たちの協議に従って、確認用の改訂案を添付しました。", "note": "pursuant toは〜に従っての硬い表現。会議後のフォローアップメールで使う。"}, {"qid": "toeic-phrase-900-05", "phrase": "constructive dismissal", "ja": "事実上の解雇", "shown": "事実上の解雇", "truth": true, "scene": "hr", "sceneJa": "人事", "example": "The tribunal found that the forced transfer amounted to constructive dismissal under law.", "exampleJa": "審判所は、強制的な異動が法律上の事実上の解雇に当たると判断しました。", "note": "constructive dismissalは退職に追い込む扱いを指す。雇用紛争で使われる用語。"}, {"qid": "toeic-phrase-900-06", "phrase": "force majeure event", "ja": "不可抗力の事象", "shown": "通常の遅延", "truth": false, "scene": "travel", "sceneJa": "出張", "example": "The airline cited a force majeure event when cancelling flights during the volcanic eruption.", "exampleJa": "航空会社は火山噴火中にフライトを欠航する際、不可抗力の事象を理由に挙げました。", "note": "force majeureは不可抗力を表す借用語。契約の免責条項でも頻繁に使われる。"}, {"qid": "toeic-phrase-900-07", "phrase": "severability clause", "ja": "分離可能性条項", "shown": "分離可能性条項", "truth": true, "scene": "contract", "sceneJa": "契約", "example": "Under the severability clause, invalid provisions do not affect the remaining contract terms.", "exampleJa": "分離可能性条項により、無効な条項は残りの契約条件に影響しません。", "note": "severabilityは切り離し可能性を表す。一部無効でも全体を保つ条項である。"}, {"qid": "toeic-phrase-900-08", "phrase": "covenant breach", "ja": "財務制限条項違反", "shown": "財務制限条項の遵守", "truth": false, "scene": "finance", "sceneJa": "財務", "example": "A covenant breach may allow lenders to demand immediate repayment of the loan.", "exampleJa": "財務制限条項違反により、貸し手は融資の即時返済を求められる場合があります。", "note": "covenantは融資契約の約束条項を指す。breachはその違反を表す名詞である。"}, {"qid": "toeic-phrase-900-09", "phrase": "stakeholder alignment", "ja": "関係者間の認識合わせ", "shown": "関係者間の認識合わせ", "truth": true, "scene": "meeting", "sceneJa": "会議", "example": "Achieving stakeholder alignment early reduces costly revisions later in complex infrastructure projects worldwide.", "exampleJa": "早い段階で関係者間の認識合わせを達成すると、複雑なインフラ事業で後の高額な修正が減ります。", "note": "stakeholderは利害関係者を表す。alignmentは方向性の一致を意味する語である。"}, {"qid": "toeic-phrase-900-10", "phrase": "for the avoidance of doubt", "ja": "疑義を避けるために", "shown": "疑義を生じさせるために", "truth": false, "scene": "mail", "sceneJa": "メール", "example": "For the avoidance of doubt, this notice does not terminate the original agreement.", "exampleJa": "疑義を避けるために申し上げると、この通知は元の合意を終了させるものではありません。", "note": "for the avoidance of doubtは明確化の定型。誤解防止のため文書で使われる。"}, {"qid": "toeic-phrase-900-11", "phrase": "garden leave", "ja": "退職前の有給待機期間", "shown": "退職前の有給待機期間", "truth": true, "scene": "hr", "sceneJa": "人事", "example": "The executive was placed on garden leave during the final notice period.", "exampleJa": "その幹部は最終的な通知期間中、退職前の有給待機期間に置かれました。", "note": "garden leaveは英国系雇用慣行の用語。退職前の待機期間を表す表現である。"}, {"qid": "toeic-phrase-900-12", "phrase": "denied boarding compensation", "ja": "搭乗拒否に対する補償", "shown": "搭乗手続きの案内", "truth": false, "scene": "travel", "sceneJa": "出張", "example": "Passengers may claim denied boarding compensation when flights are oversold by the airline.", "exampleJa": "乗客は航空会社が座席を過剰販売した場合、搭乗拒否に対する補償を請求できます。", "note": "denied boardingは搭乗拒否を表す。compensationは補償金を意味する名詞である。"}, {"qid": "toeic-phrase-900-13", "phrase": "entire agreement clause", "ja": "完全合意条項", "shown": "完全合意条項", "truth": true, "scene": "contract", "sceneJa": "契約", "example": "The entire agreement clause supersedes all prior negotiations between the parties hereto.", "exampleJa": "完全合意条項は、本契約当事者間の従前のすべての交渉に優先します。", "note": "entire agreementは合意全体を指す。口頭約束を排除する条項で使われる。"}, {"qid": "toeic-phrase-900-14", "phrase": "leveraged buyout", "ja": "レバレッジド・バイアウト", "shown": "現金のみによる小規模買収", "truth": false, "scene": "finance", "sceneJa": "財務", "example": "The private equity firm financed its leveraged buyout primarily through secured bank debt.", "exampleJa": "そのプライベートエクイティ会社は、レバレッジド・バイアウトを主に担保付き銀行融資でまかないました。", "note": "leveraged buyoutは借入を活用した買収を指す。LBOと略される財務用語。"}, {"qid": "toeic-phrase-900-15", "phrase": "quorum requirement", "ja": "定足数の要件", "shown": "定足数の要件", "truth": true, "scene": "meeting", "sceneJa": "会議", "example": "The meeting was postponed because the quorum requirement was not met that afternoon.", "exampleJa": "その午後は定足数の要件が満たされなかったため、会議は延期されました。", "note": "quorumは会議成立に必要な最低人数を表す。議決の前提条件として使われる。"}, {"qid": "toeic-phrase-900-16", "phrase": "without admission of liability", "ja": "責任を認めることなく", "shown": "責任を全面的に認めて", "truth": false, "scene": "mail", "sceneJa": "メール", "example": "The settlement offer was made without admission of liability by the defendant company.", "exampleJa": "和解の申し出は、被告会社が責任を認めることなく行われました。", "note": "admission of liabilityは責任の承認を表す。紛争対応の文書で頻出する表現。"}, {"qid": "toeic-phrase-900-17", "phrase": "non-compete obligation", "ja": "競業避止義務", "shown": "競業避止義務", "truth": true, "scene": "hr", "sceneJa": "人事", "example": "Former directors remain subject to a non-compete obligation for twelve months after departure.", "exampleJa": "元取締役は退任後12か月間、競業避止義務の対象となります。", "note": "non-competeは競業を避ける義務を表す。退職後の制限条項でよく使われる。"}, {"qid": "toeic-phrase-900-18", "phrase": "codeshare agreement", "ja": "コードシェア協定", "shown": "座席指定の取り消し", "truth": false, "scene": "travel", "sceneJa": "出張", "example": "Under the codeshare agreement, both airlines sell seats on the same operated flight.", "exampleJa": "コードシェア協定により、両航空会社は同じ運航便の座席を販売します。", "note": "codeshareは共同運航の仕組みを表す。便名を共有する航空協定の用語である。"}, {"qid": "toeic-phrase-900-19", "phrase": "governing law clause", "ja": "準拠法条項", "shown": "準拠法条項", "truth": true, "scene": "contract", "sceneJa": "契約", "example": "The governing law clause specifies that Japanese law applies to this contract.", "exampleJa": "準拠法条項は、この契約に日本法が適用されることを定めています。", "note": "governing lawは契約を規律する法律を指す。国際契約で必須の条項である。"}, {"qid": "toeic-phrase-900-20", "phrase": "impairment loss", "ja": "減損損失", "shown": "評価益", "truth": false, "scene": "finance", "sceneJa": "財務", "example": "The company recorded an impairment loss after revising its long-term asset valuations downward.", "exampleJa": "その会社は長期資産の評価を下方修正した後、減損損失を計上しました。", "note": "impairment lossは資産価値低下による損失を表す。会計報告で使われる用語。"}];</script>
+<script>
+(function(){
+  var BAND=+document.body.getAttribute('data-band');
+  var qs=(window.PHRASE_QS||[]).slice(), idx=0, score=0, answered=false, drillDone=false;
+  function gaEv(n,extra){try{if(typeof window.gtag!=='function')return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname};if(extra)for(var k in extra)p[k]=extra[k];window.gtag('event',n,p);}catch(e){}}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  var el={q:document.getElementById('drill-q'),pos:document.getElementById('drill-pos'),
+          result:document.getElementById('drill-result'),next:document.getElementById('drill-next'),
+          area:document.getElementById('drill-area'),done:document.getElementById('drill-done')};
+  function start(){qs=shuffle(window.PHRASE_QS||[]);idx=0;score=0;drillDone=false;
+    gaEv('drill_start',{set_id:'phrase'+BAND,total:qs.length});render();}
+  function render(){
+    answered=false;el.result.innerHTML='';el.next.style.display='none';
+    if(idx>=qs.length){el.area.style.display='none';el.done.style.display='';
+      document.getElementById('drill-score').textContent=score+' / '+qs.length+'問 正解';
+      if(!drillDone){drillDone=true;gaEv('drill_complete',{set_id:'phrase'+BAND,total:qs.length,correct:score,accuracy_bucket:(function(p){return p>=90?'90_plus':p>=70?'70_89':p>=50?'50_69':'under_50';})(Math.round(score/qs.length*100))});}
+      PugToeic.addCoin(5,'フレーズドリル完走');return;}
+    el.area.style.display='';el.done.style.display='none';
+    var q=qs[idx];
+    el.pos.textContent='第'+(idx+1)+'問 / '+qs.length+'問（'+q.sceneJa+'の場面）';
+    el.q.innerHTML='<strong lang="en">'+q.phrase+'</strong> は「'+q.shown+'」という意味である。';
+  }
+  function answer(choice){
+    if(answered)return;answered=true;
+    var q=qs[idx],ok=(choice===q.truth);
+    if(ok){score++;PugToeic.addCoin(1,'フレーズドリル正解');}
+    gaEv('answer_submit',{source:'drill',result:ok?'correct':'incorrect',set_id:'phrase'+BAND,position:idx+1});
+    gaEv(ok?'answer_correct':'answer_incorrect',{source:'drill',result:ok?'correct':'incorrect',set_id:'phrase'+BAND,position:idx+1});
+    PugToeic.bumpMission('drill');
+    el.result.innerHTML='<p style="font-size:1.2rem;font-weight:900">'+(ok?'⭕ 正解！':'❌ 不正解')+'</p>'
+      +'<p><strong lang="en">'+q.phrase+'</strong> ＝ '+q.ja+'</p>'
+      +'<p>'+q.note+'</p>'
+      +'<p lang="en">'+q.example+'</p><p>'+q.exampleJa+'</p>'
+      +'<p><a href="/study/phrases.html">ビジネス英語フレーズ解説</a>／'
+      +'<a href="/words/scene-'+q.scene+'.html">'+q.sceneJa+'の場面単語</a>／'
+      +'<a href="/wordbook/?set=target'+BAND+'">目標'+BAND+'点セットで復習</a></p>';
+    el.next.style.display='';
+    el.next.textContent=idx+1>=qs.length?'結果を見る':'次の問題へ';
+  }
+  document.getElementById('btn-maru').addEventListener('click',function(){answer(true);});
+  document.getElementById('btn-batsu').addEventListener('click',function(){answer(false);});
+  el.next.addEventListener('click',function(){idx++;render();});
+  document.getElementById('drill-retry').addEventListener('click',start);
+  start();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>ぱぐおTOEIC｜TOEIC単語・一問一答ドリル・勉強法（無料・登録不要）</p>
+    <p class="trademark-note">本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー"><a href="/about/">ぱぐおTOEICについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+    <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script src="../recirc.js" defer></script>
+</body>
+</html>
