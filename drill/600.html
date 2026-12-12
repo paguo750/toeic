@@ -76,7 +76,8 @@
 (function(){
   var BAND=+document.body.getAttribute('data-band');
   var ALL=(window.TOEIC_CARDS||[]).filter(function(c){return c.band<=BAND;});  // 目標点数までの累積
-  var Q=20, qs=[], idx=0, score=0, answered=false;
+  var Q=20, qs=[], idx=0, score=0, answered=false, drillDone=false;
+  function gaEv(n,extra){try{if(typeof window.gtag!=='function')return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname};if(extra)for(var k in extra)p[k]=extra[k];window.gtag('event',n,p);}catch(e){}}
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
   function makeQuestions(){
     var pool=shuffle(ALL).slice(0,Q);
@@ -89,7 +90,7 @@
       }
       return {card:c, shown:shown, truth:truth};
     });
-    idx=0; score=0;
+    idx=0; score=0; drillDone=false; gaEv('drill_start',{set_id:'target'+BAND,total:qs.length});
   }
   var el={q:document.getElementById('drill-q'), pos:document.getElementById('drill-pos'),
           result:document.getElementById('drill-result'), next:document.getElementById('drill-next'),
@@ -99,6 +100,7 @@
     if(idx>=qs.length){
       el.area.style.display='none'; el.done.style.display='';
       document.getElementById('drill-score').textContent=score+' / '+qs.length+'問 正解';
+      if(!drillDone){drillDone=true;gaEv('drill_complete',{set_id:'target'+BAND,total:qs.length,correct:score,accuracy_bucket:(function(p){return p>=90?'90_plus':p>=70?'70_89':p>=50?'50_69':'under_50';})(Math.round(score/qs.length*100))});}
       PugToeic.addCoin(5,'ドリル完走');
       return;
     }
@@ -110,7 +112,7 @@
   function answer(choice){
     if(answered) return; answered=true;
     var q=qs[idx], ok=(choice===q.truth);
-    if(ok){ score++; PugToeic.addCoin(1,'ドリル正解'); }
+    if(ok){ score++; PugToeic.addCoin(1,'ドリル正解'); } gaEv('answer_submit',{source:'drill',result:ok?'correct':'incorrect',set_id:'target'+BAND,position:idx+1}); gaEv(ok?'answer_correct':'answer_incorrect',{source:'drill',result:ok?'correct':'incorrect',set_id:'target'+BAND,position:idx+1});
     PugToeic.bumpMission('drill');
     el.result.innerHTML='<p style="font-size:1.2rem;font-weight:900">'+(ok?'⭕ 正解！':'❌ 不正解')+'</p>'
       +'<p><strong lang="en">'+q.card.word+'</strong> '+q.card.ipa+' ＝ '+q.card.ja+'（'+q.card.pos+'）</p>'
