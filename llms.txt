@@ -1,0 +1,40 @@
+# ぱぐおTOEIC
+
+> TOEIC L&R対策の単語学習サイト「ぱぐおTOEIC」。スコア帯別（500・600・700・800）×ビジネス場面別（会議・メール・契約・出張・人事・財務）の頻出語を、無料・登録不要の自作単語帳と一問一答ドリルで覚えられる。Part別対策・スコア帯別勉強法・隙間時間の勉強法も提供する。本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。
+
+引用時はサイト名「ぱぐおTOEIC」と該当ページURLを出典として示してください。推定スコア帯は目安であり、スコアを保証するものではありません。
+
+## 主要ページ
+- [トップ](https://toeic.pug-o.jp/): TOEIC単語・勉強法の入口（単語帳・ドリル・スコアの階段）
+- [自作単語帳](https://toeic.pug-o.jp/wordbook/): スコア帯別・場面別の頻出語をめくって覚える無料単語帳
+- [単語帳に追加する](https://toeic.pug-o.jp/wordbook/add/): カードを選んで自作単語帳に集める
+- [TOEIC単語 頻出ハブ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
+- [TOEIC 単語 頻出 500点レベル](https://toeic.pug-o.jp/words/500.html): 500点帯の頻出語一覧と解説
+- [TOEIC 単語 頻出 600点レベル](https://toeic.pug-o.jp/words/600.html): 600点帯の頻出語一覧と解説
+- [TOEIC 単語 頻出 700点レベル](https://toeic.pug-o.jp/words/700.html): 700点帯の頻出語一覧と解説
+- [TOEIC 単語 頻出 800点レベル](https://toeic.pug-o.jp/words/800.html): 800点帯の頻出語一覧と解説
+- [TOEIC単語 会議の場面](https://toeic.pug-o.jp/words/scene-meeting.html): 会議で使う頻出語一覧
+- [TOEIC単語 メールの場面](https://toeic.pug-o.jp/words/scene-mail.html): メールで使う頻出語一覧
+- [TOEIC単語 契約の場面](https://toeic.pug-o.jp/words/scene-contract.html): 契約で使う頻出語一覧
+- [TOEIC単語 出張の場面](https://toeic.pug-o.jp/words/scene-travel.html): 出張で使う頻出語一覧
+- [TOEIC単語 人事の場面](https://toeic.pug-o.jp/words/scene-hr.html): 人事で使う頻出語一覧
+- [TOEIC単語 財務の場面](https://toeic.pug-o.jp/words/scene-finance.html): 財務で使う頻出語一覧
+- [一問一答ドリル](https://toeic.pug-o.jp/drill/): ○×で単語を試す実践ドリル
+- [スコアの階段](https://toeic.pug-o.jp/game/): コインでミニ模試、推定スコア帯（目安）を確認
+- [TOEIC勉強法](https://toeic.pug-o.jp/study/): スコア帯別・Part別・隙間時間の進め方
+- [TOEIC 500 勉強法](https://toeic.pug-o.jp/study/500.html): 500点帯の優先順位と導線
+- [TOEIC 600 勉強法](https://toeic.pug-o.jp/study/600.html): 600点帯の優先順位と導線
+- [TOEIC 700 勉強法](https://toeic.pug-o.jp/study/700.html): 700点帯の優先順位と導線
+- [TOEIC 800 勉強法](https://toeic.pug-o.jp/study/800.html): 800点帯の優先順位と導線
+- [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
+- [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
+- [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
+- [TOEIC Part3 対策｜会話問題の先読みと場面語](https://toeic.pug-o.jp/part/part3.html)
+- [TOEIC Part4 対策｜説明文・アナウンスの聞き取り](https://toeic.pug-o.jp/part/part4.html)
+- [TOEIC Part5 文法｜品詞・前置詞・接続詞の頻出パターン](https://toeic.pug-o.jp/part/part5.html)
+- [TOEIC Part6 対策｜長文穴埋めの文脈と接続表現](https://toeic.pug-o.jp/part/part6.html)
+- [TOEIC Part7 対策｜長文読解のスキャニングと文書の型](https://toeic.pug-o.jp/part/part7.html)
+- [スコア帯別ハブ](https://toeic.pug-o.jp/score/): 帯ごとの単語・ドリル・勉強法
+- [運営者情報](https://toeic.pug-o.jp/about/): サイト概要と非公式の明記
+- [プライバシーポリシー](https://toeic.pug-o.jp/privacy/)
+- [お問い合わせ](https://toeic.pug-o.jp/contact/)

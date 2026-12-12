@@ -1,0 +1,125 @@
+/* ぱぐおTOEIC（toeic.pug-o.jp）スタイル テーマカラー：#c62828 / 濃 #8e1414 */
+:root{--accent:#c62828;--accent-deep:#8e1414;--bg:#fdf3f3;--surface:#ffffff;--ink:#2b1a1a;--muted:#6e5656;--border:#e8cccc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--accent-deep)}
+.wrap{max-width:880px;margin:0 auto;padding:24px 16px 48px}
+.hero{padding:28px 0 8px}
+.kicker{color:var(--accent);font-weight:700;letter-spacing:.12em;font-size:.8rem;margin:0 0 6px}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 12px}
+h2{font-size:1.3rem;margin:36px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--border)}
+h3{font-size:1.05rem;margin:24px 0 6px}
+.lead{font-size:1.02rem}
+.card-grid{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.card{flex:1 1 240px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:16px 18px}
+.card h3{margin-top:0}.card p{margin:6px 0}
+.push{border:2px solid var(--accent)}
+.tag{display:inline-block;background:var(--accent);color:#ffffff;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 10px}
+table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--surface);color:var(--ink)}
+th,td{border:1px solid var(--border);padding:8px 10px;text-align:left;vertical-align:top;font-size:.95rem}
+th{background:#fbe3e3;color:#5c0f0f}
+.note{background:#fdeeee;color:#2b1a1a;border-left:4px solid var(--accent);border-radius:6px;padding:12px 16px;margin:16px 0}
+.sources{font-size:.88rem;color:var(--muted)}
+.breadcrumb{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+.site-footer{border-top:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:.88rem}
+.footer-inner{max-width:880px;margin:0 auto;padding:20px 16px}
+.footer-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0;max-width:880px;padding:0 16px}
+.footer-inner .footer-nav{padding:0}
+.footer-nav a{color:inherit}
+.trademark-note{font-size:.82rem;color:var(--muted)}
+details.more-list{margin:0 0 14px}
+details.more-list>summary{cursor:pointer;font-weight:700;color:var(--accent-deep);padding:8px 0}
+img{max-width:100%}
+/* header-b 2段横スクロール */
+.hb--toeic{--hb-bg:#ffffff;--hb-ink:#8e1414;--hb-ink-soft:#6e5656;--hb-line:#c62828;--hb-accent:#8e1414;--hb-pill-bg:#fbe3e3;--hb-pill-ink:#5c0f0f}
+.hb{background:var(--hb-bg);color:var(--hb-ink);border-bottom:3px solid var(--hb-line);position:static;font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif}
+.hb-row1{max-width:1080px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hb-brand{font-weight:700;font-size:1.28rem;letter-spacing:.04em;text-decoration:none;color:var(--hb-ink);display:inline-flex;align-items:center;gap:8px;min-height:52px;white-space:nowrap;overflow:hidden}
+.hb-brand small{display:none;font-size:.62rem;font-weight:400;letter-spacing:.1em;color:var(--hb-ink-soft)}
+.hb-search{flex:0 0 auto;width:44px;height:44px;font-size:1.15rem;line-height:1;text-decoration:none;color:var(--hb-pill-ink);background:var(--hb-pill-bg);border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.hb-nav{max-width:1080px;margin:0 auto;padding:0 16px 8px;display:flex;gap:6px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.hb-nav::-webkit-scrollbar{display:none}
+.hb-nav a{flex:0 0 auto;font-size:.85rem;font-weight:600;text-decoration:none;color:var(--hb-pill-ink);background:var(--hb-pill-bg);border:0;border-radius:999px;padding:0 13px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.hb-nav a[aria-current="page"]{background:var(--hb-accent);color:#fff}
+.hb-nav a.nav-main{background:var(--hb-accent);color:#fff}
+@media (min-width:728px){.hb-row1{height:56px}.hb-brand{min-height:56px}.hb-brand small{display:inline}.hb-nav{mask-image:none;-webkit-mask-image:none}}
+/* トップ hero / pillar */
+.hero-copy{font-size:2.15rem;line-height:1.3;font-weight:900;color:#5c0f0f;margin:4px 0 10px}
+.hero-lead{color:#4a3030;margin:0 0 14px;max-width:640px}
+.pillar-main{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 14px;align-items:stretch}
+.pillar-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:20px;padding:22px 20px;border:3px solid #8e1414;height:100%;box-sizing:border-box}
+.pillar-wb{background:linear-gradient(150deg,#c62828,#8e1414);color:#ffffff}
+.pillar-game{background:#fff7e0;color:#5c430a;border-color:#e3b341}
+.pillar-title{font-size:1.55rem;font-weight:900;line-height:1.3}
+.pillar-desc{font-size:.95rem;line-height:1.7;flex:1}
+.pillar-cta{align-self:flex-start;font-weight:900;border-radius:999px;padding:10px 20px;background:#ffffff;color:#8e1414}
+.pillar-game .pillar-cta{background:#8e1414;color:#ffffff}
+.pillar-sub{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pillar-mini{display:block;text-decoration:none;background:#ffffff;color:#2b1a1a;border:2px solid #e8cccc;border-radius:16px;padding:16px 18px}
+.pillar-mini-title{display:block;font-size:1.12rem;font-weight:900;color:#8e1414;margin-bottom:4px}
+.pillar-mini-desc{display:block;font-size:.9rem;line-height:1.65;color:#6e5656}
+.main-duo{max-width:880px;margin:16px auto;padding:0 16px}
+.main-duo .duo-label{font-weight:900;color:#8e1414;text-align:center;margin:0 0 8px;letter-spacing:.06em}
+.main-duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.main-duo a{display:block;text-align:center;text-decoration:none;border-radius:18px;padding:18px 10px;font-weight:900;font-size:1.12rem;line-height:1.4;border:3px solid #8e1414}
+.main-duo a small{display:block;font-size:.82rem;font-weight:700;margin-top:4px}
+.main-duo a.duo-wb{background:#8e1414;color:#ffffff}
+.main-duo a.duo-game{background:#fff7e0;color:#7a5410;border-color:#e3b341}
+.main-duo .duo-note{text-align:center;color:#6e5656;font-size:.88rem;margin:8px 0 0}
+/* 単語一覧・解説 */
+.word-list{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+.word-list li{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
+.word-list a{font-weight:800;text-decoration:none}
+.word-list .ipa{color:var(--muted);font-size:.85rem}
+.word-list .ja{display:block;font-size:.9rem}
+.kaisetsu-item{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px;margin:14px 0;scroll-margin-top:16px}
+.kaisetsu-item h3{margin-top:0;font-size:1.25rem}
+.kaisetsu-item .ipa{color:var(--muted);font-size:.95rem;font-weight:400}
+.kaisetsu-item .ex{background:#fdf3f3;color:#2b1a1a;border-radius:8px;padding:10px 14px;margin:10px 0}
+.kaisetsu-item .ex p{margin:4px 0}
+.kaisetsu-item .meta{font-size:.92rem}
+.kaisetsu-item:target{outline:3px solid #e3b341;background:#fffbe8;color:#2b1a1a}
+.pager{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin:24px 0}
+.pager a{background:var(--surface);color:var(--accent-deep);border:2px solid var(--accent);border-radius:999px;padding:10px 18px;text-decoration:none;font-weight:800}
+/* switchbar 単語帳⇔スコアの階段 */
+body.has-switchbar{padding-bottom:148px}
+.switchbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#ffffff;color:#2b1a1a;border-top:2px solid #c62828;box-shadow:0 -4px 18px rgba(142,20,20,.18);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.switchbar-inner{max-width:640px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.switchbar .coin-line{grid-column:1/-1;text-align:center;font-weight:900;font-size:1rem;color:#8e1414}
+.switchbar .coin-line small{font-weight:700;color:#6e5656}
+.switchbar a{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;text-decoration:none;border:2px solid #c62828;border-radius:16px;padding:14px 8px;font-size:1.02rem;font-weight:900;line-height:1.3;background:#ffffff;color:#8e1414}
+.switchbar a[aria-current="page"]{background:#8e1414;color:#ffffff}
+@media (max-width:759px){
+  body{line-height:1.65}.wrap{padding:14px 14px 32px}
+  h1{font-size:1.5rem}.hero-copy{font-size:1.45rem}
+  .pillar-main{grid-template-columns:1fr;gap:10px}
+  .pillar-card{padding:16px;min-height:0}.pillar-title{font-size:1.3rem}.pillar-desc{font-size:.9rem}
+  .pillar-sub{grid-template-columns:1fr 1fr;gap:10px}
+  .pillar-mini{padding:12px}.pillar-mini-title{font-size:.98rem}.pillar-mini-desc{font-size:.8rem}
+  .main-duo-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .main-duo a{padding:14px 6px;font-size:1rem}
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#1f1212;--surface:#2a1a1a;--ink:#f7e8e8;--muted:#c9a8a8;--border:#523333;--accent:#ef5350;--accent-deep:#ffab91}
+  .hb--toeic{--hb-bg:#2a1a1a;--hb-ink:#f7e8e8;--hb-ink-soft:#c9a8a8;--hb-line:#c62828;--hb-accent:#b71c1c;--hb-pill-bg:#452626;--hb-pill-ink:#f7e8e8}
+  th{background:#452626;color:#f7e8e8}
+  .note{background:#3a2020;color:#f7e8e8}
+  .hero-copy{color:#f7e8e8}.hero-lead{color:#e0c4c4}
+  .pillar-wb{background:linear-gradient(150deg,#8e1414,#5c0f0f);color:#ffffff;border-color:#ef5350}
+  .pillar-game{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+  .pillar-mini{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .pillar-mini-title{color:#ffab91}.pillar-mini-desc{color:#c9a8a8}
+  .main-duo .duo-label{color:#ffab91}
+  .main-duo a.duo-wb{background:#8e1414;color:#ffffff;border-color:#ef5350}
+  .main-duo a.duo-game{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+  .main-duo .duo-note{color:#c9a8a8}
+  .kaisetsu-item{background:#2a1a1a;color:#f7e8e8}
+  .kaisetsu-item .ex{background:#3a2020;color:#f7e8e8}
+  .kaisetsu-item:target{background:#3a2f14;color:#f7e8e8}
+  .word-list li{background:#2a1a1a;color:#f7e8e8}
+  .pager a{background:#2a1a1a;color:#ffab91}
+  .switchbar{background:#1f1212;color:#f7e8e8;border-top-color:#ef5350}
+  .switchbar a{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .switchbar a[aria-current="page"]{background:#8e1414;color:#ffffff}
+  .switchbar .coin-line{color:#ffab91}.switchbar .coin-line small{color:#c9a8a8}
+}

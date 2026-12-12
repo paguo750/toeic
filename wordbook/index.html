@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>⭐︎自作単語帳｜TOEIC単語を無料・登録不要で覚える｜ぱぐおTOEIC</title>
+<meta name="description" content="TOEIC頻出単語をスコア帯別・ビジネス場面別にめくって覚える無料・登録不要の自作単語帳。★で必要なカードだけ集め、解説ページへ直接飛べます。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://toeic.pug-o.jp/wordbook/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおTOEIC">
+<meta property="og:title" content="⭐︎自作単語帳｜TOEIC単語を無料・登録不要で覚える｜ぱぐおTOEIC">
+<meta property="og:description" content="TOEIC頻出単語をスコア帯別・ビジネス場面別にめくって覚える無料・登録不要の自作単語帳。★で必要なカードだけ集め、解説ページへ直接飛べます。">
+<meta property="og:url" content="https://toeic.pug-o.jp/wordbook/">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ぱぐおTOEIC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+<style>
+.wb-wrap{max-width:640px;margin:0 auto;padding:16px 16px 56px}
+.wb-status{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#8e1414;color:#ffffff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0;position:sticky;top:8px;z-index:40;box-shadow:0 4px 16px rgba(142,20,20,.28)}
+.wb-status .coin-big{font-size:1.25rem;font-weight:900}
+.wb-status .coin-hint{font-size:.82rem;font-weight:700;color:#f6d5d5}
+.wb-modes select{font-size:1rem;padding:10px;max-width:100%;width:100%;box-sizing:border-box;border-radius:10px;border:1px solid #e8cccc;background:#fff;color:#2b1a1a}
+.stage{background:#fdf3f3;color:#2b1a1a;border-radius:16px;padding:12px}
+.fs-cta{display:block;width:100%;background:#8e1414;color:#fff;border:none;border-radius:14px;padding:14px;font-size:1.1rem;font-weight:800;cursor:pointer}
+.fs-note{text-align:center;font-size:.85rem;color:#6e5656;margin:6px 0 10px}
+.cardbox{position:relative}
+.flashcard{background:#ffffff;color:#8e1414;border:3px solid #c62828;border-radius:18px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:68px 52px 24px;cursor:pointer;overflow-y:auto}
+.flashcard .setname{font-size:.85rem;color:#6e5656;margin:0 0 8px}
+.flashcard .front{font-size:1.9rem;font-weight:800;line-height:1.4;margin:0;color:#8e1414}
+.flashcard .ipa{font-size:1.05rem;color:#6e5656;margin:6px 0 0}
+.flashcard .back{font-size:1.3rem;font-weight:700;line-height:1.7;margin:0;color:#8e1414}
+.flashcard .hint{font-size:.85rem;color:#6e5656;margin:14px 0 0}
+.starbtn{position:absolute;top:10px;right:10px;background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;padding:10px 16px;font-size:.95rem;font-weight:700;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(142,20,20,.25)}
+.starbtn[aria-pressed="true"]{background:#8e1414;color:#fff}
+.nav-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border-radius:12px;border:2px solid #c62828;background:#ffffff;color:#8e1414;font-size:1.4rem;font-weight:900;cursor:pointer;z-index:2}
+.nav-prev{left:6px}.nav-next{right:6px}
+.kaisetsu-btn{display:block;width:100%;background:#fff7e0;color:#7a5410;border:3px solid #e3b341;border-radius:14px;padding:16px;font-size:1.25rem;font-weight:900;text-align:center;text-decoration:none;margin:12px 0;box-sizing:border-box}
+.judge-row{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:10px;margin:10px 0}
+.judge-row button{border:none;border-radius:14px;padding:18px 6px;font-size:1.1rem;font-weight:900;cursor:pointer}
+.btn-mada{background:#c62828;color:#fff}
+.btn-answer{background:#ffffff;color:#8e1414;border:3px solid #c62828!important}
+.btn-oboeta{background:#2e7d32;color:#fff}
+.wb-options{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:14px 0;font-weight:700}
+.wb-options label{display:inline-flex;gap:6px;align-items:center;background:#ffffff;color:#2b1a1a;border:1px solid #e8cccc;border-radius:999px;padding:8px 14px;cursor:pointer}
+.slider-row{display:flex;align-items:center;gap:12px;margin:10px 0;font-weight:800;color:#8e1414}
+.slider-row input[type=range]{flex:1;accent-color:#c62828;height:32px}
+.wb-guide{background:#fdeeee;color:#2b1a1a;border:2px solid #c62828;border-radius:14px;padding:12px 16px;margin:12px 0}
+.wb-guide b{color:#8e1414}
+.wb-guide ol{margin:6px 0 0;padding-left:1.4em}.wb-guide li{margin:3px 0}
+.set-links{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.set-links a{background:#ffffff;color:#8e1414;border:2px solid #c62828;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:800;font-size:.92rem}
+body.wb-fullscreen{overflow:hidden}
+body.wb-fullscreen .stage{position:fixed;inset:0;z-index:100;border-radius:0;display:flex;flex-direction:column;padding:64px 12px 12px;background:#fdf3f3;color:#2b1a1a}
+body.wb-fullscreen .cardbox{flex:1;display:flex}
+body.wb-fullscreen .flashcard{flex:1}
+.fs-exit{display:none}
+body.wb-fullscreen .fs-exit{display:inline-block;position:fixed;top:12px;left:12px;z-index:101;background:#8e1414;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:900;cursor:pointer}
+body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
+@media (prefers-color-scheme:dark){
+  .stage{background:#2a1a1a;color:#f7e8e8}
+  body.wb-fullscreen .stage{background:#1f1212;color:#f7e8e8}
+  .flashcard{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .flashcard .front,.flashcard .back{color:#ffab91}
+  .flashcard .setname,.flashcard .ipa,.flashcard .hint{color:#c9a8a8}
+  .starbtn,.nav-arrow{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .starbtn[aria-pressed="true"]{background:#8e1414;color:#fff}
+  .kaisetsu-btn{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+  .btn-answer{background:#2a1a1a;color:#ffab91;border-color:#ef5350!important}
+  .wb-options label{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .wb-guide{background:#3a2020;color:#f7e8e8}.wb-guide b{color:#ffab91}
+  .set-links a{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .wb-modes select{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .slider-row{color:#ffab91}.fs-note{color:#c9a8a8}
+}
+</style></head>
+<body class="has-switchbar">
+<header class="hb hb--toeic">
+<div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/" aria-current="page">📚 単語帳</a><a class="" href="/drill/">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+</header>
+
+<main>
+<div class="wb-wrap">
+<p class="breadcrumb"><a href="/">トップ</a> › ⭐︎自作単語帳</p>
+<h1>⭐︎自作単語帳｜TOEIC単語を無料で覚える</h1>
+<p class="lead">スコア帯別・ビジネス場面別のTOEIC頻出語を、表（英単語＋発音記号）⇔裏（訳＋品詞）でめくって覚える単語帳です。必要なカードに★を付けて自分専用の単語帳に集められます。無料・登録不要、学習記録はこの端末の中だけに保存されます。</p>
+<div class="wb-status"><span class="coin-big">🪙 <span data-coin>0</span>コイン</span><span>連続<span data-streak>0</span>日</span><span class="coin-hint">裏面+1／覚えた+2／完走+5／今日のミッション+10</span></div>
+<div class="wb-modes"><label for="set-select"><strong>セットを選ぶ</strong></label><select id="set-select" aria-label="単語セット"></select></div>
+<div class="set-links"><a href="/wordbook/?set=band500">500点レベル</a><a href="/wordbook/?set=band600">600点レベル</a><a href="/wordbook/?set=band700">700点レベル</a><a href="/wordbook/?set=band800">800点レベル</a><a href="/wordbook/?set=scene-meeting">会議</a><a href="/wordbook/?set=scene-mail">メール</a><a href="/wordbook/?set=scene-contract">契約</a><a href="/wordbook/?set=scene-travel">出張</a><a href="/wordbook/?set=scene-hr">人事</a><a href="/wordbook/?set=scene-finance">財務</a><a href="/wordbook/?set=starred">⭐︎自作単語帳</a><a href="/wordbook/add/">＋ 単語帳に追加する</a></div>
+<button class="fs-exit" id="fs-exit" type="button">← 元の画面に戻す</button>
+<div class="stage" id="stage">
+<button class="fs-cta" id="fs-cta" type="button">⛶ 全画面で勉強する</button>
+<p class="fs-note">全画面ではカードとボタンが固定され、ページはスクロールしません。左上の「元の画面に戻す」で戻れます。</p>
+<div class="cardbox">
+<button class="starbtn" id="star-btn" type="button" aria-pressed="false">☆ 自作単語帳に入れる</button>
+<button class="nav-arrow nav-prev" id="btn-prev" type="button" aria-label="前へ">‹</button>
+<div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="単語カード。タップで表裏を切り替え">
+<p class="setname" id="card-setname"></p>
+<p class="front" id="card-main"></p>
+<p class="ipa" id="card-sub"></p>
+<p class="hint" id="card-hint"></p>
+</div>
+<button class="nav-arrow nav-next" id="btn-next" type="button" aria-label="次へ">›</button>
+</div>
+<a class="kaisetsu-btn" id="kaisetsu-btn" href="/words/" target="_blank" rel="noopener">📖 解説はこちら（例文・派生語・混同語）</a>
+<div class="judge-row">
+<button class="btn-mada" id="btn-mada" type="button">まだ</button>
+<button class="btn-answer" id="btn-answer" type="button">答えを見る</button>
+<button class="btn-oboeta" id="btn-oboeta" type="button">覚えた</button>
+</div>
+<div class="slider-row"><span><span id="card-pos">1</span> / <span id="card-total">0</span></span><input type="range" id="card-slider" min="1" max="1" value="1" aria-label="カード位置スライダー"></div>
+<div class="wb-options">
+<label><input type="checkbox" id="opt-unlearned"> 未習得のみ</label>
+<label><input type="checkbox" id="opt-shuffle"> シャッフル</label>
+<label><input type="checkbox" id="opt-reverse"> 逆転（訳→英単語）</label>
+</div>
+<p id="wb-progress" style="text-align:center;font-weight:700"></p>
+</div>
+<div class="wb-guide">
+<p><b>使い方</b></p>
+<ol>
+<li>カードをタップすると表裏が自由に行き来します。左右の矢印で前へ・次へ。</li>
+<li>右上の☆で自作単語帳に入れ、★で外せます。集めたカードは「⭐︎自作単語帳」セットで繰り返せます。</li>
+<li>「まだ」は未習得のまま次へ、「覚えた」は習得として記録します。未習得のみ表示とシャッフル、訳から英単語を思い出す逆転モードも使えます。</li>
+<li>下のスライダーをドラッグすると好きな位置へ移動できます。</li>
+<li>コインは<a href="/game/">スコアの階段</a>のミニ模試で使えます。覚えた範囲は<a href="/drill/">一問一答ドリル</a>で○×確認をどうぞ。</li>
+</ol>
+</div>
+<p>セットの一覧と各語の解説は<a href="/words/">TOEIC単語 頻出ハブ</a>、スコア帯別の進め方は<a href="/study/">TOEIC勉強法</a>へどうぞ。</p>
+</div>
+<div class="switchbar" role="navigation" aria-label="単語帳とスコアの階段">
+<div class="switchbar-inner">
+<div class="coin-line">🪙 <span data-coin>0</span>コイン <small>連続<span data-streak>0</span>日｜今日のミッション：裏面10枚＋覚えた5枚で+10</small></div>
+<a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a>
+<a href="/game/">🪜 スコアの階段</a>
+</div></div>
+<script src="/shared.js?v=20261212a"></script>
+<script src="/wordbook/wordbook-data.js?v=20261212a"></script>
+<script>
+(function(){
+  var ALL = window.TOEIC_CARDS || [];
+  var SETS = [
+    {id:'band500', label:'TOEIC単語 500点レベル（会議・メール・契約・出張・人事・財務）'},
+    {id:'band600', label:'TOEIC単語 600点レベル'},
+    {id:'band700', label:'TOEIC単語 700点レベル'},
+    {id:'band800', label:'TOEIC単語 800点レベル'},
+    {id:'scene-meeting', label:'場面別：会議'}, {id:'scene-mail', label:'場面別：メール（ビジネス英語フレーズ）'},
+    {id:'scene-contract', label:'場面別：契約'}, {id:'scene-travel', label:'場面別：出張'},
+    {id:'scene-hr', label:'場面別：人事'}, {id:'scene-finance', label:'場面別：財務'},
+    {id:'starred', label:'⭐︎自作単語帳（★を付けたカード）'},
+    {id:'all', label:'全セット（スコア帯順）'}
+  ];
+  function setCards(id){
+    if(id==='all') return ALL.slice();
+    if(id==='starred'){ var s=PugToeic.starredSet(); return ALL.filter(function(c){return s[c.uid];}); }
+    if(id.indexOf('band')===0){ var b=+id.slice(4); return ALL.filter(function(c){return c.band===b;}); }
+    if(id.indexOf('scene-')===0){ var sc=id.slice(6); return ALL.filter(function(c){return c.scene===sc;}); }
+    return ALL.slice();
+  }
+  var sel=document.getElementById('set-select');
+  SETS.forEach(function(s){ var o=document.createElement('option'); o.value=s.id; o.textContent=s.label; sel.appendChild(o); });
+  var params=new URLSearchParams(location.search);
+  var initial=params.get('set');
+  if(initial && SETS.some(function(s){return s.id===initial;})) sel.value=initial;
+
+  var deck=[], idx=0, flipped=false, flippedOnce={}, finished=false;
+  var el={
+    setname:document.getElementById('card-setname'), main:document.getElementById('card-main'),
+    sub:document.getElementById('card-sub'), hint:document.getElementById('card-hint'),
+    star:document.getElementById('star-btn'), kaisetsu:document.getElementById('kaisetsu-btn'),
+    slider:document.getElementById('card-slider'), pos:document.getElementById('card-pos'),
+    total:document.getElementById('card-total'), progress:document.getElementById('wb-progress')
+  };
+  function options(){
+    return {unlearned:document.getElementById('opt-unlearned').checked,
+            shuffle:document.getElementById('opt-shuffle').checked,
+            reverse:document.getElementById('opt-reverse').checked};
+  }
+  function buildDeck(keepIdx){
+    var opt=options();
+    deck=setCards(sel.value);
+    if(opt.unlearned){ var learned=PugToeic.learnedSet();
+      deck=deck.filter(function(c){return !learned[c.uid];}); }
+    if(opt.shuffle){ deck=deck.slice();
+      for(var i=deck.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=deck[i];deck[i]=deck[j];deck[j]=t; } }
+    idx=keepIdx? Math.min(idx, Math.max(deck.length-1,0)) : 0;
+    flipped=false; finished=false;
+    render();
+  }
+  function current(){ return deck[idx]; }
+  function render(){
+    var c=current();
+    el.total.textContent=deck.length;
+    el.slider.max=Math.max(deck.length,1);
+    if(!c){
+      el.setname.textContent='カードがありません';
+      el.main.textContent = sel.value==='starred' ? '★を付けたカードがまだありません' : '表示できるカードがありません';
+      el.sub.textContent = sel.value==='starred' ? 'カード右上の☆を押すと自作単語帳に入ります' : '「未習得のみ」を外すか、セットを変えてください';
+      el.hint.textContent=''; el.pos.textContent=0; el.slider.value=1;
+      el.star.style.display='none'; el.kaisetsu.style.display='none';
+      el.progress.textContent='';
+      return;
+    }
+    el.star.style.display=''; el.kaisetsu.style.display='';
+    var opt=options();
+    var showBack = opt.reverse ? !flipped : flipped;
+    el.setname.textContent=c.band+'点レベル｜'+c.sceneJa+'の単語';
+    if(showBack){
+      el.main.textContent=c.ja; el.main.className='back';
+      el.sub.textContent='（'+c.pos+'）'+c.word+' '+c.ipa;
+      el.hint.textContent='タップで表に戻る';
+    }else{
+      el.main.textContent=c.word; el.main.className='front';
+      el.sub.textContent=c.ipa;
+      el.hint.textContent='タップで答えを見る（裏面+1コイン）';
+    }
+    var starred=!!PugToeic.starredSet()[c.uid];
+    el.star.textContent=starred?'★ 自作単語帳から外す':'☆ 自作単語帳に入れる';
+    el.star.setAttribute('aria-pressed', starred?'true':'false');
+    el.kaisetsu.href=c.kaisetsu;
+    el.pos.textContent=idx+1; el.slider.value=idx+1;
+    var learned=PugToeic.learnedSet(), done=0;
+    deck.forEach(function(x){ if(learned[x.uid]) done++; });
+    el.progress.textContent='このセットで「覚えた」'+done+' / '+deck.length+'枚';
+    PugToeic.refreshCoin();
+  }
+  function flip(){
+    var c=current(); if(!c) return;
+    flipped=!flipped;
+    var opt=options(), showBack=opt.reverse?!flipped:flipped;
+    if(showBack && !flippedOnce[c.uid]){
+      flippedOnce[c.uid]=1; PugToeic.addCoin(1,'裏面'); PugToeic.bumpMission('flips');
+    }
+    render();
+  }
+  function go(d){
+    if(!deck.length) return;
+    var n=idx+d;
+    if(n>=deck.length){
+      if(!finished){ finished=true; PugToeic.addCoin(5,'セット完走'); }
+      idx=deck.length-1;
+    }else if(n<0){ idx=0; } else idx=n;
+    flipped=false; render();
+  }
+  document.getElementById('flashcard').addEventListener('click', flip);
+  document.getElementById('btn-answer').addEventListener('click', flip);
+  document.getElementById('btn-prev').addEventListener('click', function(e){e.stopPropagation();go(-1);});
+  document.getElementById('btn-next').addEventListener('click', function(e){e.stopPropagation();go(1);});
+  el.star.addEventListener('click', function(e){
+    e.stopPropagation(); var c=current(); if(!c) return;
+    var on=!PugToeic.starredSet()[c.uid];
+    PugToeic.setStarred(c.uid,on);
+    PugToeic.toast(on?'★ 自作単語帳に入れました':'☆ 自作単語帳から外しました');
+    if(sel.value==='starred' && !on) buildDeck(true); else render();
+  });
+  document.getElementById('btn-mada').addEventListener('click', function(){
+    var c=current(); if(!c) return;
+    PugToeic.setLearned(c.uid,false); go(1);
+  });
+  document.getElementById('btn-oboeta').addEventListener('click', function(){
+    var c=current(); if(!c) return;
+    var was=!!PugToeic.learnedSet()[c.uid];
+    PugToeic.setLearned(c.uid,true);
+    if(!was){ PugToeic.addCoin(2,'覚えた'); PugToeic.bumpMission('learned'); }
+    go(1);
+  });
+  el.slider.addEventListener('input', function(){
+    idx=Math.max(0, Math.min(deck.length-1, (+el.slider.value)-1));
+    flipped=false; render();
+  });
+  sel.addEventListener('change', function(){ buildDeck(false); });
+  ['opt-unlearned','opt-shuffle','opt-reverse'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', function(){ buildDeck(false); });
+  });
+  document.getElementById('fs-cta').addEventListener('click', function(){
+    document.body.classList.add('wb-fullscreen');
+    if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(function(){});
+  });
+  document.getElementById('fs-exit').addEventListener('click', function(){
+    document.body.classList.remove('wb-fullscreen');
+    if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key==='ArrowRight') go(1);
+    else if(e.key==='ArrowLeft') go(-1);
+    else if(e.key===' '){ e.preventDefault(); flip(); }
+  });
+  buildDeck(false);
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>ぱぐおTOEIC｜TOEIC単語・一問一答ドリル・勉強法（無料・登録不要）</p>
+    <p class="trademark-note">本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー"><a href="/about/">ぱぐおTOEICについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+    <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+</body>
+</html>

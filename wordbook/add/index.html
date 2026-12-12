@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自作単語帳に追加する｜TOEIC単語を選んで集める｜ぱぐおTOEIC</title>
+<meta name="description" content="TOEIC頻出単語をスコア帯・ビジネス場面で絞り込んで、自作単語帳に追加できるページ。無料・登録不要です。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://toeic.pug-o.jp/wordbook/add/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおTOEIC">
+<meta property="og:title" content="自作単語帳に追加する｜TOEIC単語を選んで集める｜ぱぐおTOEIC">
+<meta property="og:description" content="TOEIC頻出単語をスコア帯・ビジネス場面で絞り込んで、自作単語帳に追加できるページ。無料・登録不要です。">
+<meta property="og:url" content="https://toeic.pug-o.jp/wordbook/add/">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ぱぐおTOEIC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body class="has-switchbar">
+<header class="hb hb--toeic">
+<div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/" aria-current="page">📚 単語帳</a><a class="" href="/drill/">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+</header>
+
+<main>
+<div class="wrap">
+<p class="breadcrumb"><a href="/">トップ</a> › <a href="/wordbook/">自作単語帳</a> › 単語帳に追加する</p>
+<h1>自作単語帳に追加する｜TOEIC単語を選んで集める</h1>
+<p class="lead">スコア帯・場面で絞り込んで、☆を押すと自作単語帳に入ります。集めたカードは<a href="/wordbook/?set=starred">⭐︎自作単語帳セット</a>で繰り返し勉強できます。</p>
+<p id="add-count" style="font-weight:900"></p>
+<p><label for="add-filter"><strong>絞り込み</strong></label>
+<select id="add-filter" style="font-size:1rem;padding:10px;border-radius:10px;max-width:100%"><option value="band500">500点レベル</option><option value="band600">600点レベル</option><option value="band700">700点レベル</option><option value="band800">800点レベル</option><option value="scene-meeting">会議の場面</option><option value="scene-mail">メールの場面</option><option value="scene-contract">契約の場面</option><option value="scene-travel">出張の場面</option><option value="scene-hr">人事の場面</option><option value="scene-finance">財務の場面</option><option value="starred">★を付けたカード</option><option value="all">すべて</option></select></p>
+<p><button type="button" id="add-all" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer">表示中のカードをまとめて追加</button>
+<button type="button" id="remove-all" style="background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer">表示中のカードをまとめて外す</button></p>
+<ul class="word-list" id="add-list"></ul>
+<p><a href="/wordbook/?set=starred">▶ 自作単語帳で勉強する</a>／<a href="/words/">TOEIC単語 頻出ハブ</a></p>
+</div>
+<div class="switchbar" role="navigation" aria-label="単語帳とスコアの階段">
+<div class="switchbar-inner">
+<div class="coin-line">🪙 <span data-coin>0</span>コイン <small>連続<span data-streak>0</span>日｜今日のミッション：裏面10枚＋覚えた5枚で+10</small></div>
+<a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a>
+<a href="/game/">🪜 スコアの階段</a>
+</div></div>
+<script src="/shared.js?v=20261212a"></script>
+<style>.add-star{background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;vertical-align:middle}
+.add-star[aria-pressed="true"]{background:#8e1414;color:#fff}
+@media (prefers-color-scheme:dark){.add-star{background:#2a1a1a;color:#ffab91}#add-filter{background:#2a1a1a;color:#f7e8e8}}</style>
+<script src="/wordbook/wordbook-data.js?v=20261212a"></script>
+<script>
+(function(){
+  var ALL=window.TOEIC_CARDS||[];
+  var list=document.getElementById('add-list');
+  var filter=document.getElementById('add-filter');
+  function render(){
+    var f=filter.value, starred=PugToeic.starredSet(), html='';
+    ALL.forEach(function(c){
+      if(f==='band'+c.band || f==='scene-'+c.scene || f==='all' || (f==='starred'&&starred[c.uid])){
+        var on=!!starred[c.uid];
+        html+='<li><button type="button" class="add-star" data-uid="'+c.uid+'" aria-pressed="'+on+'">'+(on?'★':'☆')+'</button> '
+          +'<a href="'+c.kaisetsu+'">'+c.word+'</a> <span class="ipa">'+c.ipa+'</span>'
+          +'<span class="ja">'+c.ja+'（'+c.pos+'）｜'+c.band+'点・'+c.sceneJa+'</span></li>';
+      }
+    });
+    list.innerHTML=html||'<li>該当するカードがありません</li>';
+    document.getElementById('add-count').textContent='自作単語帳に '+Object.keys(PugToeic.starredSet()).length+' 枚入っています';
+    list.querySelectorAll('.add-star').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var uid=btn.getAttribute('data-uid');
+        PugToeic.setStarred(uid, !PugToeic.starredSet()[uid]); render();
+      });
+    });
+  }
+  filter.addEventListener('change', render);
+  var armed=false, armTimer=null;
+  document.getElementById('add-all').addEventListener('click', function(){
+    var btn=this;
+    if(!armed){ armed=true; btn.textContent='もう一度押すと表示中の全カードを追加します';
+      armTimer=setTimeout(function(){armed=false;btn.textContent='表示中のカードをまとめて追加';},4000); return; }
+    clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて追加';
+    var f=filter.value;
+    ALL.forEach(function(c){
+      if(f==='band'+c.band||f==='scene-'+c.scene||f==='all') PugToeic.setStarred(c.uid,true);
+    });
+    PugToeic.toast('★ 自作単語帳に追加しました'); render();
+  });
+  document.getElementById('remove-all').addEventListener('click', function(){
+    var btn=this;
+    if(!armed){ armed=true; btn.textContent='もう一度押すと表示中のカードを外します';
+      armTimer=setTimeout(function(){armed=false;btn.textContent='表示中のカードをまとめて外す';},4000); return; }
+    clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて外す';
+    var f=filter.value;
+    ALL.forEach(function(c){
+      if(f==='band'+c.band||f==='scene-'+c.scene||f==='all'||f==='starred') PugToeic.setStarred(c.uid,false);
+    });
+    PugToeic.toast('☆ 自作単語帳から外しました'); render();
+  });
+  render();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>ぱぐおTOEIC｜TOEIC単語・一問一答ドリル・勉強法（無料・登録不要）</p>
+    <p class="trademark-note">本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー"><a href="/about/">ぱぐおTOEICについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+    <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>スコアの階段｜TOEICミニ模試で推定スコア帯を確認｜ぱぐおTOEIC</title>
+<meta name="description" content="単語カードとドリルで貯めたコインで受けるTOEIC単語ミニ模試。推定スコア帯を階段で表示します（目安・保証なし）。無料・登録不要。">
+<link rel="stylesheet" href="/style.css?v=20261212a">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://toeic.pug-o.jp/game/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおTOEIC">
+<meta property="og:title" content="スコアの階段｜TOEICミニ模試で推定スコア帯を確認｜ぱぐおTOEIC">
+<meta property="og:description" content="単語カードとドリルで貯めたコインで受けるTOEIC単語ミニ模試。推定スコア帯を階段で表示します（目安・保証なし）。無料・登録不要。">
+<meta property="og:url" content="https://toeic.pug-o.jp/game/">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ぱぐおTOEIC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body class="has-switchbar">
+<header class="hb hb--toeic">
+<div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語帳</a><a class="" href="/drill/">✏️ 一問一答ドリル</a><a class="" href="/game/" aria-current="page">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+</header>
+
+<main>
+<div class="wrap">
+<p class="breadcrumb"><a href="/">トップ</a> › スコアの階段</p>
+<h1>スコアの階段｜コインでミニ模試、推定スコア帯を確認</h1>
+<p class="lead">勉強の息抜きに、単語カードとドリルで貯めたコインでミニ模試に挑戦できます。各スコア帯の頻出語から出題し、正答の分布から推定スコア帯を階段で表示します。</p>
+<p class="note">⚠️ 推定スコア帯は単語の意味問題だけから出した<strong>目安</strong>です。実際のTOEICスコアを保証するものではありません。リスニングや長文読解の力は含まれていません。</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#8e1414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0"><span>🪙 <span data-coin>0</span>コイン</span><span>連続<span data-streak>0</span>日</span><span>自己ベスト推定：<span id="best-band">―</span>点帯</span></div>
+<section><h2>スコアの階段</h2><div id="stairs"></div></section>
+<div id="mock-start" style="background:#fff7e0;color:#5c430a;border:3px solid #e3b341;border-radius:18px;padding:24px 20px;text-align:center;margin:20px 0">
+<p style="font-size:1.2rem;font-weight:900;margin:0 0 8px">ミニ模試（単語の意味・全10問）</p>
+<p>500〜800点レベルの頻出語から出題します。挑戦には20コインが必要です。<br>コインは<a href="/wordbook/">単語帳</a>（裏面+1／覚えた+2／完走+5）と<a href="/drill/">一問一答ドリル</a>（正解+1／完走+5）で貯まります。</p>
+<button id="mock-start-btn" type="button" style="background:#c62828;color:#fff;border:none;border-radius:999px;padding:16px 36px;font-size:1.15rem;font-weight:900;cursor:pointer">🪜 20コインでミニ模試を受ける</button>
+</div>
+<div id="mock-area" style="display:none;background:#ffffff;color:#2b1a1a;border:3px solid #c62828;border-radius:18px;padding:24px 20px;margin:20px 0">
+<p id="mock-pos" style="font-weight:800;color:#6e5656;margin:0 0 8px"></p>
+<p id="mock-q" style="font-size:1.4rem;font-weight:800;margin:8px 0 16px"></p>
+<div id="mock-choices"></div>
+<div id="mock-result" style="margin-top:14px"></div>
+</div>
+<div id="mock-done" style="display:none;background:#fff7e0;color:#5c430a;border:3px solid #e3b341;border-radius:18px;padding:24px 20px;text-align:center;margin:20px 0">
+<p style="font-size:1.4rem;font-weight:900;margin:0 0 8px">ミニ模試おつかれさまでした！</p>
+<p id="mock-score" style="font-size:1.15rem;font-weight:800;margin:4px 0"></p>
+<p id="mock-est" style="font-size:1.5rem;font-weight:900;margin:8px 0"></p>
+<p>推定は目安です。間違えた帯の単語を<a href="/wordbook/">単語帳</a>で復習して、また階段を登りましょう。</p>
+<button id="mock-again" type="button" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.05rem;font-weight:900;cursor:pointer">もう一度挑戦する</button>
+</div>
+<section><h2>ミニ模試の記録</h2><div id="mock-history"></div></section>
+<section><h2>階段の登り方</h2>
+<ol>
+<li><a href="/wordbook/">単語帳</a>で今の帯＋一段上の帯のカードを覚え、コインを貯めます。</li>
+<li><a href="/drill/">一問一答ドリル</a>で○×確認をして、苦手な語に★を付けます。</li>
+<li>ミニ模試で推定スコア帯を確認し、弱い帯に戻って復習します。</li>
+</ol>
+<p>スコア帯別の進め方は<a href="/score/">スコア帯別ハブ</a>と<a href="/study/">TOEIC勉強法</a>へどうぞ。</p></section>
+</div>
+<div class="switchbar" role="navigation" aria-label="単語帳とスコアの階段">
+<div class="switchbar-inner">
+<div class="coin-line">🪙 <span data-coin>0</span>コイン <small>連続<span data-streak>0</span>日｜今日のミッション：裏面10枚＋覚えた5枚で+10</small></div>
+<a href="/wordbook/">📚 ⭐︎自作単語帳</a>
+<a href="/game/" aria-current="page">🪜 スコアの階段</a>
+</div></div>
+<script src="/shared.js?v=20261212a"></script>
+<style>@media (prefers-color-scheme:dark){#mock-area{background:#2a1a1a!important;color:#f7e8e8!important}#mock-start,#mock-done{background:#2a2415!important;color:#f5d98a!important}#mock-choices button{background:#2a1a1a!important;color:#f7e8e8!important}}</style>
+<script src="/wordbook/wordbook-data.js?v=20261212a"></script>
+<script>
+(function(){
+  var COST=20, Q=10;
+  var ALL=window.TOEIC_CARDS||[];
+  var qs=[], idx=0, results=[], answered=false;
+  function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  var el={area:document.getElementById('mock-area'), start:document.getElementById('mock-start'),
+          done:document.getElementById('mock-done'), q:document.getElementById('mock-q'),
+          choices:document.getElementById('mock-choices'), pos:document.getElementById('mock-pos'),
+          result:document.getElementById('mock-result'), stairs:document.getElementById('stairs'),
+          best:document.getElementById('best-band'), history:document.getElementById('mock-history')};
+  function bandOf(score){
+    // 帯別正答を重み付けした推定（目安）。基礎400 + 到達帯ボーナス
+    var byBand={500:[0,0],600:[0,0],700:[0,0],800:[0,0]};
+    results.forEach(function(r){ byBand[r.band][1]++; if(r.ok) byBand[r.band][0]++; });
+    var est=400;
+    [500,600,700,800].forEach(function(b){
+      var t=byBand[b][1], ok=byBand[b][0];
+      if(t) est += 125*(ok/t);
+    });
+    return Math.round(est/10)*10;
+  }
+  function renderStairs(current){
+    var steps=[400,500,600,700,800,900], html='';
+    steps.slice().reverse().forEach(function(s){
+      var on=current && current>=s;
+      var here=current && current>=s && current<s+100;
+      html+='<div style="display:flex;align-items:center;gap:10px;margin:6px 0">'
+        +'<span style="width:64px;font-weight:900;text-align:right">'+s+'点帯</span>'
+        +'<span style="flex:1;height:26px;border-radius:8px;background:'+(on?'#c62828':'#f3d9d9')+';color:#fff;font-weight:900;padding:2px 12px;box-sizing:border-box">'
+        +(here?'🐾 いまここ（推定・目安）':'')+'</span></div>';
+    });
+    el.stairs.innerHTML=html;
+  }
+  function renderHistory(){
+    var h=PugToeic.get(PugToeic.keys.history,[]);
+    el.best.textContent=PugToeic.get(PugToeic.keys.best,0)||'―';
+    el.history.innerHTML=h.length? '<ul>'+h.slice(-5).reverse().map(function(x){
+      return '<li>'+x.day+'：推定 '+x.est+'点帯（'+x.score+'/'+x.total+'問）</li>';}).join('')+'</ul>'
+      : '<p>まだミニ模試の記録がありません。</p>';
+  }
+  function makeQuestions(){
+    // 各帯から均等に近い形で出題（500:3 600:3 700:2 800:2）
+    var plan=[[500,3],[600,3],[700,2],[800,2]], picked=[];
+    plan.forEach(function(p){
+      picked=picked.concat(shuffle(ALL.filter(function(c){return c.band===p[0];})).slice(0,p[1]));
+    });
+    qs=shuffle(picked).map(function(c){
+      var others=shuffle(ALL.filter(function(x){return x.uid!==c.uid && x.band===c.band;})).slice(0,3);
+      var choices=shuffle(others.concat([c]));
+      return {card:c, choices:choices};
+    });
+    idx=0; results=[];
+  }
+  function renderQ(){
+    answered=false; el.result.innerHTML='';
+    var q=qs[idx];
+    el.pos.textContent='第'+(idx+1)+'問 / '+qs.length+'問（'+q.card.band+'点レベル・'+q.card.sceneJa+'）';
+    el.q.innerHTML='<strong lang="en">'+q.card.word+'</strong> '+q.card.ipa+' の意味は？';
+    el.choices.innerHTML='';
+    q.choices.forEach(function(ch){
+      var btn=document.createElement('button');
+      btn.type='button'; btn.textContent=ch.ja;
+      btn.style.cssText='display:block;width:100%;margin:8px 0;background:#ffffff;color:#2b1a1a;border:2px solid #c62828;border-radius:14px;padding:16px;font-size:1.05rem;font-weight:800;cursor:pointer;text-align:left';
+      btn.addEventListener('click', function(){ answer(ch, btn); });
+      el.choices.appendChild(btn);
+    });
+  }
+  function answer(ch, btn){
+    if(answered) return; answered=true;
+    var q=qs[idx], ok=(ch.uid===q.card.uid);
+    results.push({band:q.card.band, ok:ok});
+    btn.style.background=ok?'#c8e6c9':'#ffcdd2';
+    el.result.innerHTML='<p style="font-weight:900;font-size:1.15rem">'+(ok?'⭕ 正解！':'❌ 不正解')+'</p>'
+      +'<p><strong lang="en">'+q.card.word+'</strong> ＝ '+q.card.ja+'（'+q.card.pos+'）'
+      +' <a href="'+q.card.kaisetsu+'" target="_blank" rel="noopener">解説はこちら</a></p>'
+      +'<button type="button" id="mock-next" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.05rem;font-weight:900;cursor:pointer">'
+      +(idx+1>=qs.length?'結果を見る':'次の問題へ')+'</button>';
+    document.getElementById('mock-next').addEventListener('click', function(){
+      idx++; if(idx>=qs.length) finish(); else renderQ();
+    });
+  }
+  function finish(){
+    el.area.style.display='none'; el.done.style.display='';
+    var score=results.filter(function(r){return r.ok;}).length;
+    var est=bandOf(score);
+    document.getElementById('mock-score').textContent=score+' / '+qs.length+'問 正解';
+    document.getElementById('mock-est').textContent='推定スコア帯：'+est+'点帯（目安）';
+    var best=PugToeic.get(PugToeic.keys.best,0);
+    if(est>best) PugToeic.set(PugToeic.keys.best,est);
+    var h=PugToeic.get(PugToeic.keys.history,[]);
+    var d=new Date();
+    h.push({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), est:est, score:score, total:qs.length});
+    PugToeic.set(PugToeic.keys.history,h);
+    renderStairs(est); renderHistory(); PugToeic.refreshCoin();
+  }
+  document.getElementById('mock-start-btn').addEventListener('click', function(){
+    if(!PugToeic.spendCoin(COST)){
+      PugToeic.toast('コインが足りません（'+COST+'コイン必要）。単語帳で貯めましょう');
+      return;
+    }
+    el.start.style.display='none'; el.done.style.display='none'; el.area.style.display='';
+    makeQuestions(); renderQ(); PugToeic.refreshCoin();
+  });
+  document.getElementById('mock-again').addEventListener('click', function(){
+    el.done.style.display='none'; el.start.style.display='';
+  });
+  renderStairs(PugToeic.get(PugToeic.keys.best,0));
+  renderHistory();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>ぱぐおTOEIC｜TOEIC単語・一問一答ドリル・勉強法（無料・登録不要）</p>
+    <p class="trademark-note">本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー"><a href="/about/">ぱぐおTOEICについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+    <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+</body>
+</html>
