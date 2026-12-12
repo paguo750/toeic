@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOEIC Part別ドリル 600点編｜Part1〜Part7形式を○×で確認｜ぱぐおTOEIC</title>
+<meta name="description" content="TOEIC 600点帯のPart別ドリル。Part1〜Part7形式の自作問題を○×一問一答で確認でき、判定理由と自作例文つき。無料・登録不要です。">
+<link rel="stylesheet" href="/style.css?v=20261212b">
+<meta name="theme-color" content="#c62828">
+<link rel="canonical" href="https://toeic.pug-o.jp/drill/part-600.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ぱぐおTOEIC">
+<meta property="og:title" content="TOEIC Part別ドリル 600点編｜Part1〜Part7形式を○×で確認｜ぱぐおTOEIC">
+<meta property="og:description" content="TOEIC 600点帯のPart別ドリル。Part1〜Part7形式の自作問題を○×一問一答で確認でき、判定理由と自作例文つき。無料・登録不要です。">
+<meta property="og:url" content="https://toeic.pug-o.jp/drill/part-600.html">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ぱぐおTOEIC">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
+<link rel="icon" type="image/png" href="/images/favicon.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://pagead2.googlesyndication.com">
+<link rel="preconnect" href="https://googleads.g.doubleclick.net">
+<link rel="preconnect" href="https://tpc.googlesyndication.com">
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-669BYPTSKL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-669BYPTSKL');
+</script>
+</head>
+<body class="has-switchbar" data-band="600">
+<header class="hb hb--toeic">
+<div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/">📚 単語帳</a><a class="" href="/drill/" aria-current="page">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+</header>
+
+<main>
+<div class="wrap">
+<p class="breadcrumb"><a href="/">トップ</a> › <a href="/drill/">一問一答ドリル</a> › Part別 600点編</p>
+<h1>TOEIC Part別ドリル 600点編｜Part1〜Part7形式を○×で確認</h1>
+<p class="lead">Part1の描写、Part2の応答、Part3・4の会話・案内、Part5の文法、Part6の文挿入、Part7の文書理解に寄せた自作問題を、○×の一問一答で確認します。文や判定が正しければ○、違えば×を選んでください。答えた後は判定理由と自作例文が表示されます。形式ごとの整理は<a href="/part/">Part別対策</a>、定型表現は<a href="/drill/phrases-600.html">場面別フレーズドリル 600点編</a>、単語は<a href="/wordbook/?set=target600">目標600点セット</a>へどうぞ。公式問題の転載ではなく、形式に寄せた自作問題です。</p>
+<div class="wb-status" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;background:#8e1414;color:#fff;border-radius:14px;padding:12px 16px;font-weight:700;margin:12px 0"><span>🪙 <span data-coin>0</span>コイン</span><span>正解+1／完走+5</span></div>
+<div id="drill-area" style="background:#ffffff;color:#2b1a1a;border:3px solid #c62828;border-radius:18px;padding:24px 20px;text-align:center">
+<p id="drill-pos" style="font-weight:800;color:#6e5656;margin:0 0 8px"></p>
+<p id="drill-q" style="font-size:1.15rem;font-weight:800;line-height:1.7;margin:8px 0 20px;text-align:left"></p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto">
+<button id="btn-maru" type="button" style="background:#2e7d32;color:#fff;border:none;border-radius:16px;padding:20px;font-size:1.6rem;font-weight:900;cursor:pointer">○ 正しい</button>
+<button id="btn-batsu" type="button" style="background:#c62828;color:#fff;border:none;border-radius:16px;padding:20px;font-size:1.6rem;font-weight:900;cursor:pointer">× 違う</button>
+</div>
+<div id="drill-result" style="margin-top:16px;text-align:left"></div>
+<button id="drill-next" type="button" style="display:none;background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.1rem;font-weight:900;cursor:pointer;margin-top:8px">次の問題へ</button>
+</div>
+<div id="drill-done" style="display:none;background:#fff7e0;color:#5c430a;border:3px solid #e3b341;border-radius:18px;padding:24px 20px;text-align:center">
+<p style="font-size:1.4rem;font-weight:900;margin:0 0 8px">おつかれさまでした！</p>
+<p id="drill-score" style="font-size:1.2rem;font-weight:800"></p>
+<p><button id="drill-retry" type="button" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:14px 32px;font-size:1.1rem;font-weight:900;cursor:pointer">もう一度挑戦する</button></p>
+<p><a href="/part/">Part別対策で復習する</a>／<a href="/drill/phrases-600.html">場面別フレーズドリル 600点編</a></p>
+</div>
+<p style="margin-top:20px">他の帯のPart別ドリル：<a href="/drill/part-500.html">500点編</a>／<a href="/drill/part-700.html">700点編</a>／<a href="/drill/part-800.html">800点編</a>／<a href="/drill/part-900.html">900点編</a>／<a href="/drill/">ドリルハブ</a></p>
+</div>
+<div class="switchbar" role="navigation" aria-label="単語帳とスコアの階段">
+<div class="switchbar-inner">
+<div class="coin-line">🪙 <span data-coin>0</span>コイン <small>連続<span data-streak>0</span>日｜今日のミッション：裏面10枚＋覚えた5枚で+10</small></div>
+<a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a>
+<a href="/game/">🪜 スコアの階段</a>
+</div></div>
+<script src="/shared.js?v=20261212b"></script>
+<style>@media (prefers-color-scheme:dark){#drill-area{background:#2a1a1a!important;color:#f7e8e8!important}#drill-done{background:#2a2415!important;color:#f5d98a!important}}</style>
+<script>window.PART_QS = [{"qid": "toeic-part-600-01", "part": 1, "prompt": "Part1形式：写真では数人がカウンターの前に列を作って待っている。説明文「Several people are standing in line at a counter.」は写真の描写として自然である。", "truth": true, "explanation": "列に並ぶは stand in line、カウンターの前は at a counter と表せ、写真と一致する。", "example": "Customers are waiting in line at the register.", "exampleJa": "客がレジに列を作って待っています。"}, {"qid": "toeic-part-600-02", "part": 1, "prompt": "Part1形式：写真では男性が自転車を修理している。説明文「A man is riding a bicycle along the river.」は写真の描写として自然である。", "truth": false, "explanation": "男性は修理中であり、川沿いを自転車で走っているわけではない。", "example": "A woman is riding a bicycle in the park.", "exampleJa": "女性が公園で自転車に乗っています。"}, {"qid": "toeic-part-600-03", "part": 2, "prompt": "Part2形式：質問「Who is in charge of this project?」への応答「At three o'clock.」は適切である。", "truth": false, "explanation": "Who（誰）への質問に時刻で答えており、担当者を答えていない。", "example": "Ms. Sato is in charge of the sales team.", "exampleJa": "佐藤さんが営業チームの担当です。"}, {"qid": "toeic-part-600-04", "part": 2, "prompt": "Part2形式：質問「How long will the repair take?」への応答「About two hours.」は適切である。", "truth": true, "explanation": "How long（どれくらいかかるか）に所要時間で答えており適切である。", "example": "The repair will take about an hour.", "exampleJa": "修理には1時間ほどかかります。"}, {"qid": "toeic-part-600-05", "part": 2, "prompt": "Part2形式：質問「Did you finish the report?」への応答「Yes, I will start it tomorrow.」は適切である。", "truth": false, "explanation": "「終えたか」に Yes と答えながら「明日始める」と続けており矛盾している。", "example": "I finished the report yesterday evening.", "exampleJa": "昨日の夕方に報告書を終えました。"}, {"qid": "toeic-part-600-06", "part": 3, "prompt": "Part3形式：会話「W: I reserved a table at seven at the restaurant near the station. M: Great, I'll tell the others to meet there.」について、予約は7時である。", "truth": true, "explanation": "reserved a table at seven と言っており、予約時刻は7時である。", "example": "I reserved a table for Friday evening.", "exampleJa": "金曜日の夜に席を予約しました。"}, {"qid": "toeic-part-600-07", "part": 3, "prompt": "Part3形式：会話「M: My computer keeps freezing. W: You should restart it and save your work often.」について、女性はパソコンの再起動を勧めた。", "truth": true, "explanation": "女性は You should restart it と明言しており、再起動を勧めている。", "example": "You should save your work before restarting.", "exampleJa": "再起動する前に作業を保存すべきです。"}, {"qid": "toeic-part-600-08", "part": 3, "prompt": "Part3形式：会話「W: The new office is much closer to my house. M: That's nice. Your commute must be shorter now.」について、女性の通勤時間は長くなった。", "truth": false, "explanation": "新しい事務所は家に近く、通勤は短くなったはずだと男性が言っている。", "example": "My commute takes about forty minutes.", "exampleJa": "通勤には40分ほどかかります。"}, {"qid": "toeic-part-600-09", "part": 4, "prompt": "Part4形式：店内放送「Our store will close early today at 6 p.m. for inventory.」について、今日は棚卸しのため早めに閉店する。", "truth": true, "explanation": "close early ... for inventory とあり、棚卸しのための早閉めである。", "example": "The store will close early for a staff meeting.", "exampleJa": "その店はスタッフ会議のため早めに閉店します。"}, {"qid": "toeic-part-600-10", "part": 4, "prompt": "Part4形式：ガイドの説明「On your left is the oldest temple in this city, built over 400 years ago.」について、寺は右側にある。", "truth": false, "explanation": "On your left（左手に）と説明されており、右側ではない。", "example": "On your right is a famous castle.", "exampleJa": "右手に有名な城があります。"}, {"qid": "toeic-part-600-11", "part": 5, "prompt": "Part5形式：文「The report must be submitted by the end of this week.」は文法的に正しい。", "truth": true, "explanation": "must be submitted という受動態の形が正しく、提出期限も by で表されている。", "example": "The application must be submitted online.", "exampleJa": "申請書はオンラインで提出しなければなりません。"}, {"qid": "toeic-part-600-12", "part": 5, "prompt": "Part5形式：文「If it rains tomorrow, we will cancel the picnic.」は文法的に正しい。", "truth": true, "explanation": "条件節は現在形 rains、主節は will cancel という未来の条件文の基本形である。", "example": "If the weather is fine, we will go hiking.", "exampleJa": "天気がよければ、ハイキングに行きます。"}, {"qid": "toeic-part-600-13", "part": 5, "prompt": "Part5形式：文「She suggested me to take a day off.」は文法的に正しい。", "truth": false, "explanation": "suggest は suggest that ... や suggest taking の形を取り、「人＋to不定詞」は取らない。", "example": "He suggested taking a short break.", "exampleJa": "彼は短い休憩を取ることを提案しました。"}, {"qid": "toeic-part-600-14", "part": 5, "prompt": "Part5形式：文「I have lived in Osaka since three years.」は文法的に正しい。", "truth": false, "explanation": "期間の長さには since ではなく for を使う。since は起点（2020年など）に使う。", "example": "They have lived in Kyoto for ten years.", "exampleJa": "彼らは10年間京都に住んでいます。"}, {"qid": "toeic-part-600-15", "part": 5, "prompt": "Part5形式：文「The new employee is responsible for answering customer emails.」は文法的に正しい。", "truth": true, "explanation": "be responsible for 〜ing（〜を担当する）の形が正しく使われている。", "example": "She is responsible for training new staff.", "exampleJa": "彼女は新入社員の研修を担当しています。"}, {"qid": "toeic-part-600-16", "part": 6, "prompt": "Part6形式：文「Applicants must submit a resume. _____, they should include two references.」の空欄に In addition を入れるのは適切である。", "truth": true, "explanation": "履歴書提出に加えて推薦者も、という追加の関係に In addition が合う。", "example": "In addition, please attach a copy of your license.", "exampleJa": "加えて、免許証のコピーを添付してください。"}, {"qid": "toeic-part-600-17", "part": 6, "prompt": "Part6形式：文「The price is high. _____, many customers are satisfied with the quality.」の空欄に Therefore を入れるのは適切である。", "truth": false, "explanation": "値段が高いのに満足しているという逆接なので However が適切で、Therefore は合わない。", "example": "The hotel was expensive. However, the service was excellent.", "exampleJa": "そのホテルは高かったですが、サービスは素晴らしかったです。"}, {"qid": "toeic-part-600-18", "part": 7, "prompt": "Part7形式：メール「Due to a scheduling conflict, our meeting originally planned for Tuesday will be moved to Thursday at the same time.」について、会議は木曜日に変更される。", "truth": true, "explanation": "moved to Thursday と明記されており、火曜から木曜への変更である。", "example": "The meeting was moved to Friday morning.", "exampleJa": "会議は金曜日の朝に変更されました。"}, {"qid": "toeic-part-600-19", "part": 7, "prompt": "Part7形式：求人広告「We are looking for a sales assistant with at least two years of experience. Applicants must be able to work on weekends.」について、経験は不問である。", "truth": false, "explanation": "at least two years of experience（最低2年の経験）と条件が明記されている。", "example": "Applicants should have experience in customer service.", "exampleJa": "応募者は接客の経験があることが望ましいです。"}, {"qid": "toeic-part-600-20", "part": 7, "prompt": "Part7形式：掲示「Parking is available behind the building. The first hour is free, and each additional hour costs 200 yen.」について、駐車場は終日無料である。", "truth": false, "explanation": "無料なのは最初の1時間だけで、以降は1時間ごとに200円かかる。", "example": "The first thirty minutes of parking are free.", "exampleJa": "駐車は最初の30分が無料です。"}];</script>
+<script>
+(function(){
+  var BAND=+document.body.getAttribute('data-band');
+  var qs=[], idx=0, score=0, answered=false, drillDone=false;
+  function gaEv(n,extra){try{if(typeof window.gtag!=='function')return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname};if(extra)for(var k in extra)p[k]=extra[k];window.gtag('event',n,p);}catch(e){}}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  var el={q:document.getElementById('drill-q'),pos:document.getElementById('drill-pos'),
+          result:document.getElementById('drill-result'),next:document.getElementById('drill-next'),
+          area:document.getElementById('drill-area'),done:document.getElementById('drill-done')};
+  function start(){qs=shuffle(window.PART_QS||[]);idx=0;score=0;drillDone=false;
+    gaEv('drill_start',{set_id:'part'+BAND,total:qs.length});render();}
+  function render(){
+    answered=false;el.result.innerHTML='';el.next.style.display='none';
+    if(idx>=qs.length){el.area.style.display='none';el.done.style.display='';
+      document.getElementById('drill-score').textContent=score+' / '+qs.length+'問 正解';
+      if(!drillDone){drillDone=true;gaEv('drill_complete',{set_id:'part'+BAND,total:qs.length,correct:score,accuracy_bucket:(function(p){return p>=90?'90_plus':p>=70?'70_89':p>=50?'50_69':'under_50';})(Math.round(score/qs.length*100))});}
+      PugToeic.addCoin(5,'Part別ドリル完走');return;}
+    el.area.style.display='';el.done.style.display='none';
+    var q=qs[idx];
+    el.pos.textContent='第'+(idx+1)+'問 / '+qs.length+'問（Part'+q.part+'形式）';
+    el.q.textContent=q.prompt;
+  }
+  function answer(choice){
+    if(answered)return;answered=true;
+    var q=qs[idx],ok=(choice===q.truth);
+    if(ok){score++;PugToeic.addCoin(1,'Part別ドリル正解');}
+    gaEv('answer_submit',{source:'drill',result:ok?'correct':'incorrect',set_id:'part'+BAND,position:idx+1});
+    gaEv(ok?'answer_correct':'answer_incorrect',{source:'drill',result:ok?'correct':'incorrect',set_id:'part'+BAND,position:idx+1});
+    PugToeic.bumpMission('drill');
+    el.result.innerHTML='<p style="font-size:1.2rem;font-weight:900">'+(ok?'⭕ 正解！':'❌ 不正解')+'</p>'
+      +'<p>'+esc(q.explanation)+'</p>'
+      +'<p lang="en">'+esc(q.example)+'</p><p>'+esc(q.exampleJa)+'</p>'
+      +'<p><a href="/part/part'+q.part+'.html">Part'+q.part+'対策で復習</a>／'
+      +'<a href="/drill/phrases-'+BAND+'.html">場面別フレーズドリル '+BAND+'点編</a>／'
+      +'<a href="/wordbook/?set=target'+BAND+'">目標'+BAND+'点セットで復習</a></p>';
+    el.next.style.display='';
+    el.next.textContent=idx+1>=qs.length?'結果を見る':'次の問題へ';
+  }
+  document.getElementById('btn-maru').addEventListener('click',function(){answer(true);});
+  document.getElementById('btn-batsu').addEventListener('click',function(){answer(false);});
+  el.next.addEventListener('click',function(){idx++;render();});
+  document.getElementById('drill-retry').addEventListener('click',start);
+  start();
+})();
+</script>
+
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p>ぱぐおTOEIC｜TOEIC単語・一問一答ドリル・勉強法（無料・登録不要）</p>
+    <p class="trademark-note">本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。</p>
+    <nav class="footer-nav" aria-label="フッターメニュー"><a href="/about/">ぱぐおTOEICについて</a><a href="/privacy/">プライバシーポリシー</a><a href="/contact/">お問い合わせ</a></nav>
+    <p>© 2026 ぱぐお（ぱぐのしっぽ）</p>
+  </div>
+<nav class="footer-nav" aria-label="姉妹サイト">姉妹サイト：<a href="https://pug-o.jp/">ぱぐのしっぽ</a>／<a href="https://baseball.pug-o.jp/">ぱぐスタ</a>／<a href="https://tools.pug-o.jp/">ぱぐおとお勉強</a>／<a href="https://invest.pug-o.jp/">投資のしっぽ</a>／<a href="https://beauty.pug-o.jp/">ぱぐ美</a>／<a href="https://biz.pug-o.jp/">ビジぱぐ</a>／<a href="https://travel.pug-o.jp/">二ぱぐ三日</a>／<a href="https://juken.pug-o.jp/">ぱぐおと受験</a>／<a href="https://fukugyo.pug-o.jp/">ぱぐおと副業</a>／<a href="https://basket.pug-o.jp/">ぱぐバス</a>／<a href="https://toreka.pug-o.jp/">ぱぐカ</a></nav></footer>
+<script src="../recirc.js" defer></script>
+</body>
+</html>
