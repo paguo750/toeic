@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自作単語帳に追加する｜TOEIC単語を選んで集める｜ぱぐおTOEIC</title>
 <meta name="description" content="TOEIC頻出単語をスコア帯・ビジネス場面で絞り込んで、自作単語帳に追加できるページ。無料・登録不要です。">
-<link rel="stylesheet" href="/style.css?v=20261212a">
+<link rel="stylesheet" href="/style.css?v=20261212b">
 <meta name="theme-color" content="#c62828">
 <link rel="canonical" href="https://toeic.pug-o.jp/wordbook/add/">
 <meta property="og:type" content="website">
@@ -13,12 +13,12 @@
 <meta property="og:title" content="自作単語帳に追加する｜TOEIC単語を選んで集める｜ぱぐおTOEIC">
 <meta property="og:description" content="TOEIC頻出単語をスコア帯・ビジネス場面で絞り込んで、自作単語帳に追加できるページ。無料・登録不要です。">
 <meta property="og:url" content="https://toeic.pug-o.jp/wordbook/add/">
-<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ぱぐおTOEIC">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
@@ -46,7 +46,7 @@
 <p class="lead">スコア帯・場面で絞り込んで、☆を押すと自作単語帳に入ります。集めたカードは<a href="/wordbook/?set=starred">⭐︎自作単語帳セット</a>で繰り返し勉強できます。</p>
 <p id="add-count" style="font-weight:900"></p>
 <p><label for="add-filter"><strong>絞り込み</strong></label>
-<select id="add-filter" style="font-size:1rem;padding:10px;border-radius:10px;max-width:100%"><option value="band500">500点レベル</option><option value="band600">600点レベル</option><option value="band700">700点レベル</option><option value="band800">800点レベル</option><option value="scene-meeting">会議の場面</option><option value="scene-mail">メールの場面</option><option value="scene-contract">契約の場面</option><option value="scene-travel">出張の場面</option><option value="scene-hr">人事の場面</option><option value="scene-finance">財務の場面</option><option value="starred">★を付けたカード</option><option value="all">すべて</option></select></p>
+<select id="add-filter" style="font-size:1rem;padding:10px;border-radius:10px;max-width:100%"><option value="target500">🎯目標500点（累積540枚）</option><option value="target600">🎯目標600点（累積1,080枚）</option><option value="target700">🎯目標700点（累積1,620枚）</option><option value="target800">🎯目標800点（累積2,160枚）</option><option value="target900">🎯目標900点（累積2,520枚）</option><option value="band500">500点の上乗せ分だけ</option><option value="band600">600点の上乗せ分だけ</option><option value="band700">700点の上乗せ分だけ</option><option value="band800">800点の上乗せ分だけ</option><option value="band900">900点の上乗せ分だけ</option><option value="scene-meeting">会議の場面</option><option value="scene-mail">メールの場面</option><option value="scene-contract">契約の場面</option><option value="scene-travel">出張の場面</option><option value="scene-hr">人事の場面</option><option value="scene-finance">財務の場面</option><option value="starred">★を付けたカード</option><option value="all">すべて</option></select></p>
 <p><button type="button" id="add-all" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer">表示中のカードをまとめて追加</button>
 <button type="button" id="remove-all" style="background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer">表示中のカードをまとめて外す</button></p>
 <ul class="word-list" id="add-list"></ul>
@@ -58,11 +58,11 @@
 <a href="/wordbook/" aria-current="page">📚 ⭐︎自作単語帳</a>
 <a href="/game/">🪜 スコアの階段</a>
 </div></div>
-<script src="/shared.js?v=20261212a"></script>
+<script src="/shared.js?v=20261212b"></script>
 <style>.add-star{background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;vertical-align:middle}
 .add-star[aria-pressed="true"]{background:#8e1414;color:#fff}
 @media (prefers-color-scheme:dark){.add-star{background:#2a1a1a;color:#ffab91}#add-filter{background:#2a1a1a;color:#f7e8e8}}</style>
-<script src="/wordbook/wordbook-data.js?v=20261212a"></script>
+<script src="/wordbook/wordbook-data.js?v=20261212b"></script>
 <script>
 (function(){
   var ALL=window.TOEIC_CARDS||[];
@@ -71,7 +71,7 @@
   function render(){
     var f=filter.value, starred=PugToeic.starredSet(), html='';
     ALL.forEach(function(c){
-      if(f==='band'+c.band || f==='scene-'+c.scene || f==='all' || (f==='starred'&&starred[c.uid])){
+      if(f==='band'+c.band || (f.indexOf('target')===0 && c.band<=+f.slice(6)) || f==='scene-'+c.scene || f==='all' || (f==='starred'&&starred[c.uid])){
         var on=!!starred[c.uid];
         html+='<li><button type="button" class="add-star" data-uid="'+c.uid+'" aria-pressed="'+on+'">'+(on?'★':'☆')+'</button> '
           +'<a href="'+c.kaisetsu+'">'+c.word+'</a> <span class="ipa">'+c.ipa+'</span>'
@@ -96,7 +96,7 @@
     clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて追加';
     var f=filter.value;
     ALL.forEach(function(c){
-      if(f==='band'+c.band||f==='scene-'+c.scene||f==='all') PugToeic.setStarred(c.uid,true);
+      if(f==='band'+c.band||(f.indexOf('target')===0&&c.band<=+f.slice(6))||f==='scene-'+c.scene||f==='all') PugToeic.setStarred(c.uid,true);
     });
     PugToeic.toast('★ 自作単語帳に追加しました'); render();
   });
@@ -107,7 +107,7 @@
     clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて外す';
     var f=filter.value;
     ALL.forEach(function(c){
-      if(f==='band'+c.band||f==='scene-'+c.scene||f==='all'||f==='starred') PugToeic.setStarred(c.uid,false);
+      if(f==='band'+c.band||(f.indexOf('target')===0&&c.band<=+f.slice(6))||f==='scene-'+c.scene||f==='all'||f==='starred') PugToeic.setStarred(c.uid,false);
     });
     PugToeic.toast('☆ 自作単語帳から外しました'); render();
   });

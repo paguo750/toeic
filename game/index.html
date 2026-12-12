@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>スコアの階段｜TOEICミニ模試で推定スコア帯を確認｜ぱぐおTOEIC</title>
 <meta name="description" content="単語カードとドリルで貯めたコインで受けるTOEIC単語ミニ模試。推定スコア帯を階段で表示します（目安・保証なし）。無料・登録不要。">
-<link rel="stylesheet" href="/style.css?v=20261212a">
+<link rel="stylesheet" href="/style.css?v=20261212b">
 <meta name="theme-color" content="#c62828">
 <link rel="canonical" href="https://toeic.pug-o.jp/game/">
 <meta property="og:type" content="website">
@@ -13,12 +13,12 @@
 <meta property="og:title" content="スコアの階段｜TOEICミニ模試で推定スコア帯を確認｜ぱぐおTOEIC">
 <meta property="og:description" content="単語カードとドリルで貯めたコインで受けるTOEIC単語ミニ模試。推定スコア帯を階段で表示します（目安・保証なし）。無料・登録不要。">
 <meta property="og:url" content="https://toeic.pug-o.jp/game/">
-<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta property="og:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ぱぐおTOEIC">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212a">
+<meta name="twitter:image" content="https://toeic.pug-o.jp/images/ogp.png?v=20261212b">
 <link rel="icon" type="image/png" href="/images/favicon.png">
 <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
 <link rel="preconnect" href="https://pagead2.googlesyndication.com">
@@ -49,7 +49,7 @@
 <section><h2>スコアの階段</h2><div id="stairs"></div></section>
 <div id="mock-start" style="background:#fff7e0;color:#5c430a;border:3px solid #e3b341;border-radius:18px;padding:24px 20px;text-align:center;margin:20px 0">
 <p style="font-size:1.2rem;font-weight:900;margin:0 0 8px">ミニ模試（単語の意味・全10問）</p>
-<p>500〜800点レベルの頻出語から出題します。挑戦には20コインが必要です。<br>コインは<a href="/wordbook/">単語帳</a>（裏面+1／覚えた+2／完走+5）と<a href="/drill/">一問一答ドリル</a>（正解+1／完走+5）で貯まります。</p>
+<p>500〜900点レベルの頻出語から各帯2問ずつ出題します。挑戦には20コインが必要です。<br>コインは<a href="/wordbook/">単語帳</a>（裏面+1／覚えた+2／完走+5）と<a href="/drill/">一問一答ドリル</a>（正解+1／完走+5）で貯まります。</p>
 <button id="mock-start-btn" type="button" style="background:#c62828;color:#fff;border:none;border-radius:999px;padding:16px 36px;font-size:1.15rem;font-weight:900;cursor:pointer">🪜 20コインでミニ模試を受ける</button>
 </div>
 <div id="mock-area" style="display:none;background:#ffffff;color:#2b1a1a;border:3px solid #c62828;border-radius:18px;padding:24px 20px;margin:20px 0">
@@ -80,9 +80,9 @@
 <a href="/wordbook/">📚 ⭐︎自作単語帳</a>
 <a href="/game/" aria-current="page">🪜 スコアの階段</a>
 </div></div>
-<script src="/shared.js?v=20261212a"></script>
+<script src="/shared.js?v=20261212b"></script>
 <style>@media (prefers-color-scheme:dark){#mock-area{background:#2a1a1a!important;color:#f7e8e8!important}#mock-start,#mock-done{background:#2a2415!important;color:#f5d98a!important}#mock-choices button{background:#2a1a1a!important;color:#f7e8e8!important}}</style>
-<script src="/wordbook/wordbook-data.js?v=20261212a"></script>
+<script src="/wordbook/wordbook-data.js?v=20261212b"></script>
 <script>
 (function(){
   var COST=20, Q=10;
@@ -96,12 +96,12 @@
           best:document.getElementById('best-band'), history:document.getElementById('mock-history')};
   function bandOf(score){
     // 帯別正答を重み付けした推定（目安）。基礎400 + 到達帯ボーナス
-    var byBand={500:[0,0],600:[0,0],700:[0,0],800:[0,0]};
+    var byBand={500:[0,0],600:[0,0],700:[0,0],800:[0,0],900:[0,0]};
     results.forEach(function(r){ byBand[r.band][1]++; if(r.ok) byBand[r.band][0]++; });
     var est=400;
-    [500,600,700,800].forEach(function(b){
+    [500,600,700,800,900].forEach(function(b){
       var t=byBand[b][1], ok=byBand[b][0];
-      if(t) est += 125*(ok/t);
+      if(t) est += 100*(ok/t);
     });
     return Math.round(est/10)*10;
   }
@@ -125,8 +125,8 @@
       : '<p>まだミニ模試の記録がありません。</p>';
   }
   function makeQuestions(){
-    // 各帯から均等に近い形で出題（500:3 600:3 700:2 800:2）
-    var plan=[[500,3],[600,3],[700,2],[800,2]], picked=[];
+    // 各帯から2問ずつ出題（500〜900）
+    var plan=[[500,2],[600,2],[700,2],[800,2],[900,2]], picked=[];
     plan.forEach(function(p){
       picked=picked.concat(shuffle(ALL.filter(function(c){return c.band===p[0];})).slice(0,p[1]));
     });
