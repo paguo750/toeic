@@ -192,6 +192,14 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   if(initial && SETS.some(function(s){return s.id===initial;})) sel.value=initial;
 
   var deck=[], idx=0, flipped=false, flippedOnce={}, finished=false;
+  /* 復習計測（2026-12-13）: 専用SRS復習モードが無いため「未習得のみ」表示を復習セッションとして review_start/review_complete（受験命名）で測る。 */
+  var reviewActive=false, reviewJudged=0, reviewCorrect=0, reviewDone=false;
+  function reviewToggle(){
+    if(document.getElementById('opt-unlearned').checked){
+      reviewActive=true; reviewJudged=0; reviewCorrect=0; reviewDone=false;
+      if(deck.length) gaFs('review_start',{count:deck.length,set_id:sel.value,mode:'unlearned'});
+    }else{ reviewActive=false; }
+  }
   var el={
     setname:document.getElementById('card-setname'), main:document.getElementById('card-main'),
     sub:document.getElementById('card-sub'), hint:document.getElementById('card-hint'),
@@ -265,7 +273,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     if(!deck.length) return;
     var n=idx+d;
     if(n>=deck.length){
-      if(!finished){ finished=true; PugToeic.addCoin(5,'セット完走'); gaFs('wordbook_complete',{set_id:sel.value,total:deck.length}); }
+      if(!finished){ finished=true; PugToeic.addCoin(5,'セット完走'); gaFs('wordbook_complete',{set_id:sel.value,total:deck.length}); if(reviewActive && !reviewDone){ reviewDone=true; gaFs('review_complete',{judged:reviewJudged,correct:reviewCorrect,set_id:sel.value,mode:'unlearned'}); } }
       idx=deck.length-1;
     }else if(n<0){ idx=0; } else idx=n;
     flipped=false; render();
@@ -283,13 +291,13 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   });
   document.getElementById('btn-mada').addEventListener('click', function(){
     var c=current(); if(!c) return;
-    PugToeic.setLearned(c.uid,false); gaFs('answer_submit',{source:'wordbook',result:'incorrect',set_id:sel.value}); gaFs('answer_incorrect',{source:'wordbook',result:'incorrect',set_id:sel.value}); go(1);
+    PugToeic.setLearned(c.uid,false); if(reviewActive) reviewJudged++; gaFs('answer_submit',{source:'wordbook',result:'incorrect',set_id:sel.value}); gaFs('answer_incorrect',{source:'wordbook',result:'incorrect',set_id:sel.value}); go(1);
   });
   document.getElementById('btn-oboeta').addEventListener('click', function(){
     var c=current(); if(!c) return;
     var was=!!PugToeic.learnedSet()[c.uid];
     PugToeic.setLearned(c.uid,true);
-    if(!was){ PugToeic.addCoin(2,'覚えた'); PugToeic.bumpMission('learned'); } gaFs('answer_submit',{source:'wordbook',result:'correct',set_id:sel.value}); gaFs('answer_correct',{source:'wordbook',result:'correct',set_id:sel.value});
+    if(!was){ PugToeic.addCoin(2,'覚えた'); PugToeic.bumpMission('learned'); } if(reviewActive){ reviewJudged++; reviewCorrect++; } gaFs('answer_submit',{source:'wordbook',result:'correct',set_id:sel.value}); gaFs('answer_correct',{source:'wordbook',result:'correct',set_id:sel.value});
     go(1);
   });
   el.slider.addEventListener('input', function(){
@@ -298,7 +306,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   });
   sel.addEventListener('change', function(){ buildDeck(false); });
   ['opt-unlearned','opt-shuffle','opt-reverse'].forEach(function(id){
-    document.getElementById(id).addEventListener('change', function(){ buildDeck(false); });
+    document.getElementById(id).addEventListener('change', function(){ buildDeck(false); if(id==='opt-unlearned') reviewToggle(); });
   });
   var fsStartedAt = 0;
   function gaFs(name, extra){
