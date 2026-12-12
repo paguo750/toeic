@@ -9,6 +9,7 @@
 - [自作単語帳](https://toeic.pug-o.jp/wordbook/): スコア帯別・場面別の頻出語をめくって覚える無料単語帳
 - [単語帳に追加する](https://toeic.pug-o.jp/wordbook/add/): カードを選んで自作単語帳に集める
 - [TOEIC単語 頻出ハブ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
+- [場面別フレーズカード一覧](https://toeic.pug-o.jp/words/phrases.html): 会議・メール・契約・出張・人事・財務の定型フレーズ一覧（単語帳の場面別フレーズセット・フレーズドリルへ接続）
 - [TOEIC 単語 頻出 500点レベル](https://toeic.pug-o.jp/words/500.html): 500点帯の頻出語一覧と解説
 - [TOEIC 単語 頻出 600点レベル](https://toeic.pug-o.jp/words/600.html): 600点帯の頻出語一覧と解説
 - [TOEIC 単語 頻出 700点レベル](https://toeic.pug-o.jp/words/700.html): 700点帯の頻出語一覧と解説
@@ -21,15 +22,15 @@
 - [TOEIC単語 人事の場面](https://toeic.pug-o.jp/words/scene-hr.html): 人事で使う頻出語一覧
 - [TOEIC単語 財務の場面](https://toeic.pug-o.jp/words/scene-finance.html): 財務で使う頻出語一覧
 - [場面別フレーズドリル 500点編](https://toeic.pug-o.jp/drill/phrases-500.html): 会議・メール・契約・出張・人事・財務の定型フレーズを○×で確認
-- [Part別ドリル 500点編](https://toeic.pug-o.jp/drill/part-500.html): Part1〜Part7形式の自作問題を○×で確認、判定理由と自作例文つき
+- [Part別ドリル 500点編](https://toeic.pug-o.jp/drill/part-500.html): Part1〜Part7形式の自作問題（追加問題含む）を○×で確認、判定理由と自作例文つき
 - [場面別フレーズドリル 600点編](https://toeic.pug-o.jp/drill/phrases-600.html): 会議・メール・契約・出張・人事・財務の定型フレーズを○×で確認
-- [Part別ドリル 600点編](https://toeic.pug-o.jp/drill/part-600.html): Part1〜Part7形式の自作問題を○×で確認、判定理由と自作例文つき
+- [Part別ドリル 600点編](https://toeic.pug-o.jp/drill/part-600.html): Part1〜Part7形式の自作問題（追加問題含む）を○×で確認、判定理由と自作例文つき
 - [場面別フレーズドリル 700点編](https://toeic.pug-o.jp/drill/phrases-700.html): 会議・メール・契約・出張・人事・財務の定型フレーズを○×で確認
-- [Part別ドリル 700点編](https://toeic.pug-o.jp/drill/part-700.html): Part1〜Part7形式の自作問題を○×で確認、判定理由と自作例文つき
+- [Part別ドリル 700点編](https://toeic.pug-o.jp/drill/part-700.html): Part1〜Part7形式の自作問題（追加問題含む）を○×で確認、判定理由と自作例文つき
 - [場面別フレーズドリル 800点編](https://toeic.pug-o.jp/drill/phrases-800.html): 会議・メール・契約・出張・人事・財務の定型フレーズを○×で確認
-- [Part別ドリル 800点編](https://toeic.pug-o.jp/drill/part-800.html): Part1〜Part7形式の自作問題を○×で確認、判定理由と自作例文つき
+- [Part別ドリル 800点編](https://toeic.pug-o.jp/drill/part-800.html): Part1〜Part7形式の自作問題（追加問題含む）を○×で確認、判定理由と自作例文つき
 - [場面別フレーズドリル 900点編](https://toeic.pug-o.jp/drill/phrases-900.html): 会議・メール・契約・出張・人事・財務の定型フレーズを○×で確認
-- [Part別ドリル 900点編](https://toeic.pug-o.jp/drill/part-900.html): Part1〜Part7形式の自作問題を○×で確認、判定理由と自作例文つき
+- [Part別ドリル 900点編](https://toeic.pug-o.jp/drill/part-900.html): Part1〜Part7形式の自作問題（追加問題含む）を○×で確認、判定理由と自作例文つき
 - [一問一答ドリル](https://toeic.pug-o.jp/drill/): ○×で単語を試す実践ドリル
 - [スコアの階段](https://toeic.pug-o.jp/game/): コインでミニ模試、推定スコア帯（目安）を確認
 - [TOEIC勉強法](https://toeic.pug-o.jp/study/): スコア帯別・Part別・隙間時間の進め方

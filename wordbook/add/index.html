@@ -43,10 +43,10 @@
 <div class="wrap">
 <p class="breadcrumb"><a href="/">トップ</a> › <a href="/wordbook/">自作単語帳</a> › 単語帳に追加する</p>
 <h1>自作単語帳に追加する｜TOEIC単語を選んで集める</h1>
-<p class="lead">スコア帯・場面で絞り込んで、☆を押すと自作単語帳に入ります。集めたカードは<a href="/wordbook/?set=starred">⭐︎自作単語帳セット</a>で繰り返し勉強できます。</p>
+<p class="lead">スコア帯・場面・場面別フレーズで絞り込んで、☆を押すと自作単語帳に入ります。集めたカードは<a href="/wordbook/?set=starred">⭐︎自作単語帳セット</a>で繰り返し勉強できます。</p>
 <p id="add-count" style="font-weight:900"></p>
 <p><label for="add-filter"><strong>絞り込み</strong></label>
-<select id="add-filter" style="font-size:1rem;padding:10px;border-radius:10px;max-width:100%"><option value="target500">🎯目標500点（累積540枚）</option><option value="target600">🎯目標600点（累積1,080枚）</option><option value="target700">🎯目標700点（累積1,620枚）</option><option value="target800">🎯目標800点（累積2,160枚）</option><option value="target900">🎯目標900点（累積2,520枚）</option><option value="band500">500点の上乗せ分だけ</option><option value="band600">600点の上乗せ分だけ</option><option value="band700">700点の上乗せ分だけ</option><option value="band800">800点の上乗せ分だけ</option><option value="band900">900点の上乗せ分だけ</option><option value="scene-meeting">会議の場面</option><option value="scene-mail">メールの場面</option><option value="scene-contract">契約の場面</option><option value="scene-travel">出張の場面</option><option value="scene-hr">人事の場面</option><option value="scene-finance">財務の場面</option><option value="starred">★を付けたカード</option><option value="all">すべて</option></select></p>
+<select id="add-filter" style="font-size:1rem;padding:10px;border-radius:10px;max-width:100%"><option value="target500">🎯目標500点（累積540枚）</option><option value="target600">🎯目標600点（累積1,080枚）</option><option value="target700">🎯目標700点（累積1,620枚）</option><option value="target800">🎯目標800点（累積2,160枚）</option><option value="target900">🎯目標900点（累積2,520枚）</option><option value="band500">500点の上乗せ分だけ</option><option value="band600">600点の上乗せ分だけ</option><option value="band700">700点の上乗せ分だけ</option><option value="band800">800点の上乗せ分だけ</option><option value="band900">900点の上乗せ分だけ</option><option value="scene-meeting">会議の場面</option><option value="scene-mail">メールの場面</option><option value="scene-contract">契約の場面</option><option value="scene-travel">出張の場面</option><option value="scene-hr">人事の場面</option><option value="scene-finance">財務の場面</option><option value="phrase-all">場面別フレーズ（全帯）</option><option value="phrase500">場面別フレーズ：500点帯</option><option value="phrase600">場面別フレーズ：600点帯</option><option value="phrase700">場面別フレーズ：700点帯</option><option value="phrase800">場面別フレーズ：800点帯</option><option value="phrase900">場面別フレーズ：900点帯</option><option value="phrase-scene-meeting">場面別フレーズ：会議</option><option value="phrase-scene-mail">場面別フレーズ：メール</option><option value="phrase-scene-contract">場面別フレーズ：契約</option><option value="phrase-scene-travel">場面別フレーズ：出張</option><option value="phrase-scene-hr">場面別フレーズ：人事</option><option value="phrase-scene-finance">場面別フレーズ：財務</option><option value="starred">★を付けたカード</option><option value="all">すべて</option></select></p>
 <p><button type="button" id="add-all" style="background:#8e1414;color:#fff;border:none;border-radius:999px;padding:12px 22px;font-weight:900;cursor:pointer">表示中のカードをまとめて追加</button>
 <button type="button" id="remove-all" style="background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;padding:10px 20px;font-weight:900;cursor:pointer">表示中のカードをまとめて外す</button></p>
 <ul class="word-list" id="add-list"></ul>
@@ -62,16 +62,26 @@
 <style>.add-star{background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;vertical-align:middle}
 .add-star[aria-pressed="true"]{background:#8e1414;color:#fff}
 @media (prefers-color-scheme:dark){.add-star{background:#2a1a1a;color:#ffab91}#add-filter{background:#2a1a1a;color:#f7e8e8}}</style>
-<script src="/wordbook/wordbook-data.js?v=20261212b"></script>
+<script src="/wordbook/wordbook-data.js?v=20261213a"></script>
 <script>
 (function(){
-  var ALL=window.TOEIC_CARDS||[];
+  var ALL=(window.TOEIC_CARDS||[]).concat(window.TOEIC_PHRASE_CARDS||[]);
   var list=document.getElementById('add-list');
   var filter=document.getElementById('add-filter');
+  function matches(c, includeStarred){
+    var f=filter.value, isPhrase=c.kind==='phrase';
+    if(f==='phrase-all') return isPhrase;
+    if(f.indexOf('phrase-scene-')===0) return isPhrase && c.scene===f.slice(13);
+    if(f.indexOf('phrase')===0) return isPhrase && c.band===+f.slice(6);
+    if(f==='starred') return includeStarred && !!PugToeic.starredSet()[c.uid];
+    if(f==='all') return true;
+    if(isPhrase) return false;
+    return f==='band'+c.band || (f.indexOf('target')===0 && c.band<=+f.slice(6)) || f==='scene-'+c.scene;
+  }
   function render(){
-    var f=filter.value, starred=PugToeic.starredSet(), html='';
+    var starred=PugToeic.starredSet(), html='';
     ALL.forEach(function(c){
-      if(f==='band'+c.band || (f.indexOf('target')===0 && c.band<=+f.slice(6)) || f==='scene-'+c.scene || f==='all' || (f==='starred'&&starred[c.uid])){
+      if(matches(c,true)){
         var on=!!starred[c.uid];
         html+='<li><button type="button" class="add-star" data-uid="'+c.uid+'" aria-pressed="'+on+'">'+(on?'★':'☆')+'</button> '
           +'<a href="'+c.kaisetsu+'">'+c.word+'</a> <span class="ipa">'+c.ipa+'</span>'
@@ -94,9 +104,8 @@
     if(!armed){ armed=true; btn.textContent='もう一度押すと表示中の全カードを追加します';
       armTimer=setTimeout(function(){armed=false;btn.textContent='表示中のカードをまとめて追加';},4000); return; }
     clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて追加';
-    var f=filter.value;
     ALL.forEach(function(c){
-      if(f==='band'+c.band||(f.indexOf('target')===0&&c.band<=+f.slice(6))||f==='scene-'+c.scene||f==='all') PugToeic.setStarred(c.uid,true);
+      if(matches(c,false)) PugToeic.setStarred(c.uid,true);
     });
     PugToeic.toast('★ 自作単語帳に追加しました'); render();
   });
@@ -105,12 +114,13 @@
     if(!armed){ armed=true; btn.textContent='もう一度押すと表示中のカードを外します';
       armTimer=setTimeout(function(){armed=false;btn.textContent='表示中のカードをまとめて外す';},4000); return; }
     clearTimeout(armTimer); armed=false; btn.textContent='表示中のカードをまとめて外す';
-    var f=filter.value;
     ALL.forEach(function(c){
-      if(f==='band'+c.band||(f.indexOf('target')===0&&c.band<=+f.slice(6))||f==='scene-'+c.scene||f==='all'||f==='starred') PugToeic.setStarred(c.uid,false);
+      if(matches(c,true)) PugToeic.setStarred(c.uid,false);
     });
     PugToeic.toast('☆ 自作単語帳から外しました'); render();
   });
+  var initial=new URLSearchParams(location.search).get('set');
+  if(initial && Array.prototype.some.call(filter.options,function(o){return o.value===initial;})) filter.value=initial;
   render();
 })();
 </script>
