@@ -86,6 +86,7 @@
 <script>
 (function(){
   var COST=20, Q=10;
+  function gaEv(n,extra){try{if(typeof window.gtag!=='function')return;var p={site:location.hostname,host:location.hostname,page_path:location.pathname,game_id:'toeic_stairs'};if(extra)for(var k in extra)p[k]=extra[k];window.gtag('event',n,p);}catch(e){}}
   var ALL=window.TOEIC_CARDS||[];
   var qs=[], idx=0, results=[], answered=false;
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
@@ -177,7 +178,7 @@
     var d=new Date();
     h.push({day:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate(), est:est, score:score, total:qs.length});
     PugToeic.set(PugToeic.keys.history,h);
-    renderStairs(est); renderHistory(); PugToeic.refreshCoin();
+    renderStairs(est); renderHistory(); PugToeic.refreshCoin(); gaEv('game_complete',{total:qs.length,correct:score,stage:est,accuracy_bucket:(function(p){return p>=90?'90_plus':p>=70?'70_89':p>=50?'50_69':'under_50';})(Math.round(score/qs.length*100))});
   }
   document.getElementById('mock-start-btn').addEventListener('click', function(){
     if(!PugToeic.spendCoin(COST)){
@@ -185,7 +186,7 @@
       return;
     }
     el.start.style.display='none'; el.done.style.display='none'; el.area.style.display='';
-    makeQuestions(); renderQ(); PugToeic.refreshCoin();
+    makeQuestions(); renderQ(); PugToeic.refreshCoin(); gaEv('game_start',{total:qs.length});
   });
   document.getElementById('mock-again').addEventListener('click', function(){
     el.done.style.display='none'; el.start.style.display='';
