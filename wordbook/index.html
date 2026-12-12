@@ -297,7 +297,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     var c=current(); if(!c) return;
     var was=!!PugToeic.learnedSet()[c.uid];
     PugToeic.setLearned(c.uid,true);
-    if(!was){ PugToeic.addCoin(2,'覚えた'); PugToeic.bumpMission('learned'); } if(reviewActive){ reviewJudged++; reviewCorrect++; } gaFs('answer_submit',{source:'wordbook',result:'correct',set_id:sel.value}); gaFs('answer_correct',{source:'wordbook',result:'correct',set_id:sel.value});
+    if(!was){ PugToeic.addCoin(2,'覚えた'); PugToeic.bumpMission('learned'); } gaFs('answer_submit',{source:'wordbook',result:'correct',set_id:sel.value}); gaFs('answer_correct',{source:'wordbook',result:'correct',set_id:sel.value}); if(reviewActive){ reviewJudged++; reviewCorrect++; } gaFs('answer_submit',{source:'wordbook',result:'correct',set_id:sel.value}); gaFs('answer_correct',{source:'wordbook',result:'correct',set_id:sel.value});
     go(1);
   });
   el.slider.addEventListener('input', function(){
