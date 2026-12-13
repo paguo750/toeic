@@ -112,21 +112,73 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   .audio-row select{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
   .audio-note{color:#c9a8a8}
 }
+
+.plan-panel{background:#ffffff;color:#2b1a1a;border:2px solid #c62828;border-radius:14px;padding:14px 16px;margin:14px 0}
+.plan-panel h2{font-size:1.1rem;margin:0 0 8px;color:#8e1414}
+.plan-panel h3{font-size:1rem;margin:14px 0 6px;color:#8e1414}
+.plan-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.plan-form label{font-weight:800;color:#8e1414;font-size:.92rem;display:block}
+.plan-form input{width:100%;box-sizing:border-box;font-size:1.05rem;padding:10px;border-radius:10px;border:1px solid #e8cccc;background:#fff;color:#2b1a1a;margin-top:4px}
+.plan-form .plan-wide{grid-column:1/-1}
+.plan-result{background:#fdf3f3;color:#2b1a1a;border:1px solid #e8cccc;border-radius:12px;padding:12px 14px;margin:10px 0;line-height:1.7}
+.plan-result .plan-big{font-size:1.35rem;font-weight:900;color:#8e1414}
+.plan-note{font-size:.85rem;color:#6e5656;margin:6px 0 0;line-height:1.6}
+.band-row{display:grid;grid-template-columns:64px 1fr 108px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.band-row .band-name{font-weight:900;color:#8e1414}
+.band-bar{height:14px;background:#f3e2e2;border-radius:999px;overflow:hidden}
+.band-fill{height:100%;background:#c62828;border-radius:999px;min-width:0}
+.band-num{text-align:right;font-weight:700;white-space:nowrap}
+@media (prefers-color-scheme:dark){
+  .plan-panel{background:#2a1a1a;color:#f7e8e8;border-color:#ef5350}
+  .plan-panel h2,.plan-panel h3,.plan-form label,.band-row .band-name{color:#ffab91}
+  .plan-form input{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .plan-result{background:#3a2020;color:#f7e8e8;border-color:#523333}
+  .plan-result .plan-big{color:#ffab91}
+  .plan-note{color:#c9a8a8}
+  .band-bar{background:#523333}
+  .band-fill{background:#ef5350}
+}
+
+.memo-panel{background:#ffffff;color:#2b1a1a;border:2px solid #c62828;border-radius:14px;padding:14px 16px;margin:14px 0}
+.memo-panel h2{font-size:1.1rem;margin:0 0 8px;color:#8e1414}
+.memo-panel h3{font-size:1rem;margin:16px 0 6px;color:#8e1414}
+.memo-now{background:#fdf3f3;color:#2b1a1a;border:1px solid #e8cccc;border-radius:12px;padding:10px 12px;margin:8px 0;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.memo-now .memo-empty{color:#6e5656}
+.memo-panel textarea{width:100%;box-sizing:border-box;font-size:1rem;line-height:1.6;padding:10px;border-radius:10px;border:1px solid #e8cccc;background:#fff;color:#2b1a1a;font-family:inherit}
+.memo-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.memo-row button{background:#c62828;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-size:1rem;font-weight:900;cursor:pointer}
+.memo-row button.sub{background:#ffffff;color:#8e1414;border:2px solid #c62828}
+.memo-row button.danger{background:#ffffff;color:#b03a3a;border:2px solid #b03a3a}
+.memo-row button:disabled{opacity:.45;cursor:default}
+.memo-note{font-size:.85rem;color:#6e5656;margin:6px 0 0;line-height:1.6}
+.memo-count{font-size:.85rem;font-weight:700;color:#6e5656;margin-left:auto}
+.memo-badge{position:absolute;top:10px;left:10px;background:#fff7e0;color:#7a5410;border:2px solid #e3b341;border-radius:999px;padding:8px 14px;font-size:.9rem;font-weight:900;z-index:2;box-shadow:0 2px 8px rgba(122,84,16,.25)}
+@media (prefers-color-scheme:dark){
+  .memo-panel{background:#2a1a1a;color:#f7e8e8;border-color:#ef5350}
+  .memo-panel h2,.memo-panel h3{color:#ffab91}
+  .memo-now{background:#3a2020;color:#f7e8e8;border-color:#523333}
+  .memo-now .memo-empty{color:#c9a8a8}
+  .memo-panel textarea{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .memo-row button.sub{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .memo-row button.danger{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .memo-note,.memo-count{color:#c9a8a8}
+  .memo-badge{background:#2a2415;color:#f5d98a;border-color:#e3b341}
+}
 </style></head>
 <body class="has-switchbar">
 <header class="hb hb--toeic">
 <div class="hb-row1"><a class="hb-brand" href="/">ぱぐおTOEIC<small>TOEIC単語・一問一答・勉強法</small></a><a class="hb-search" href="/words/" aria-label="TOEIC単語を探す">🔍</a></div>
-<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/" aria-current="page">📚 単語帳</a><a class="" href="/drill/">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a></nav>
+<nav class="hb-nav" aria-label="サイト内メニュー"><a class="nav-main" href="/wordbook/" aria-current="page">📚 単語帳</a><a class="" href="/drill/">✏️ 一問一答ドリル</a><a class="" href="/game/">🪜 スコアの階段</a><a class="" href="/words/">TOEIC単語 頻出</a><a class="" href="/study/">TOEIC勉強法</a><a class="" href="/part/">Part別対策</a><a class="" href="/score/">スコア帯別</a><a class="" href="/column/">TOEICコラム</a></nav>
 </header>
 
 <main>
 <div class="wb-wrap">
 <p class="breadcrumb"><a href="/">トップ</a> › ⭐︎自作単語帳</p>
 <h1>⭐︎自作単語帳｜TOEIC単語を無料で覚える</h1>
-<p class="lead">500点を土台に100点刻みで積み増すTOEIC頻出語2,520枚を、表（英単語＋発音記号）⇔裏（訳＋品詞）でめくって覚える単語帳です。目標点数を選ぶと、そこまでの累積セットで勉強できます。上乗せ分だけ・場面別にも切り替えられます。必要なカードに★を付けて自分専用の単語帳に集められます。単語カードに加え、会議・メール・契約・出張・人事・財務の場面別フレーズもカードで覚えられます（目標点数までの累積単語セットとは別セットです）。音声読み上げ・聞き流し・聞き取りモードつき。無料・登録不要、学習記録はこの端末の中だけに保存されます。</p>
+<p class="lead">500点を土台に100点刻みで積み増すTOEIC頻出語2,520枚を、表（英単語＋発音記号）⇔裏（訳＋品詞）でめくって覚える単語帳です。目標点数を選ぶと、そこまでの累積セットで勉強できます。上乗せ分だけ・場面別にも切り替えられます。必要なカードに★を付けて自分専用の単語帳に集められます。単語カードに加え、会議・メール・契約・出張・人事・財務の場面別フレーズもカードで覚えられます（目標点数までの累積単語セットとは別セットです）。音声読み上げ・聞き流し・聞き取りモードつき。目標スコアから1日あたりの枚数を逆算するプランとスコア帯別の到達度、単語の塊で覚えるコロケーションカードも使えます。無料・登録不要、学習記録はこの端末の中だけに保存されます。</p>
 <div class="wb-status"><span class="coin-big">🪙 <span data-coin>0</span>コイン</span><span>連続<span data-streak>0</span>日</span><span class="coin-hint">裏面+1／覚えた+2／完走+5／今日のミッション+10</span></div>
 <div class="wb-modes"><label for="set-select"><strong>セットを選ぶ</strong></label><select id="set-select" aria-label="単語セット"></select></div>
-<div class="set-links"><a href="/wordbook/?set=target500">🎯目標500点（累積540枚）</a><a href="/wordbook/?set=target600">🎯目標600点（累積1,080枚）</a><a href="/wordbook/?set=target700">🎯目標700点（累積1,620枚）</a><a href="/wordbook/?set=target800">🎯目標800点（累積2,160枚）</a><a href="/wordbook/?set=target900">🎯目標900点（累積2,520枚）</a><a href="/wordbook/?set=scene-meeting">会議</a><a href="/wordbook/?set=scene-mail">メール</a><a href="/wordbook/?set=scene-contract">契約</a><a href="/wordbook/?set=scene-travel">出張</a><a href="/wordbook/?set=scene-hr">人事</a><a href="/wordbook/?set=scene-finance">財務</a><a href="/wordbook/?set=phrase-all">場面別フレーズ</a><a href="/wordbook/?set=starred">⭐︎自作単語帳</a><a href="/wordbook/add/">＋ 単語帳に追加する</a></div>
+<div class="set-links"><a href="/wordbook/?set=target500">🎯目標500点（累積540枚）</a><a href="/wordbook/?set=target600">🎯目標600点（累積1,080枚）</a><a href="/wordbook/?set=target700">🎯目標700点（累積1,620枚）</a><a href="/wordbook/?set=target800">🎯目標800点（累積2,160枚）</a><a href="/wordbook/?set=target900">🎯目標900点（累積2,520枚）</a><a href="/wordbook/?set=scene-meeting">会議</a><a href="/wordbook/?set=scene-mail">メール</a><a href="/wordbook/?set=scene-contract">契約</a><a href="/wordbook/?set=scene-travel">出張</a><a href="/wordbook/?set=scene-hr">人事</a><a href="/wordbook/?set=scene-finance">財務</a><a href="/wordbook/?set=phrase-all">場面別フレーズ</a><a href="/wordbook/?set=collo-all">コロケーション</a><a href="/wordbook/?set=starred">⭐︎自作単語帳</a><a href="/wordbook/add/">＋ 単語帳に追加する</a></div>
 <button class="fs-exit" id="fs-exit" type="button">← 元の画面に戻す</button>
 <div class="stage" id="stage">
 <button class="fs-cta" id="fs-cta" type="button">⛶ 全画面で勉強する</button>
@@ -175,6 +227,49 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 </div>
 <p id="wb-progress" style="text-align:center;font-weight:700"></p>
 </div>
+
+<div class="memo-panel" id="memo-panel">
+<h2>📝 カードメモ</h2>
+<p class="memo-note">いま表示しているカードに、自分の覚え方・間違えた理由などをメモできます（1枚200字まで）。メモがあるカードにはカード左上に「📝 メモあり」と表示されます。メモはこの端末の中だけに保存され、下のあいことばにも含まれます。</p>
+<div class="memo-now" id="memo-now" aria-live="polite"><span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span></div>
+<label for="memo-input" style="font-weight:800">メモを書く・編集する</label>
+<textarea id="memo-input" rows="3" maxlength="200" placeholder="例：postponeは「後へ置く」。会議の延期でよく出る" aria-label="カードメモ"></textarea>
+<div class="memo-row">
+<button type="button" id="memo-save">メモを保存</button>
+<button type="button" id="memo-delete" class="danger">メモを削除</button>
+<span class="memo-count" id="memo-count"></span>
+</div>
+<p class="memo-note" id="memo-total"></p>
+<h3>🔑 データ・あいことば</h3>
+<p class="memo-note">学習記録（覚えた・★・コイン・連続日数・メモ・プラン設定）を、あいことばとして別の端末やブラウザへ移せます。あいことばはセーブデータそのものなので、公開したり知らない人に送ったりしないでください。</p>
+<div class="memo-row">
+<button type="button" id="wb-export">あいことばを表示する</button>
+<button type="button" id="wb-copy" class="sub">コピーする</button>
+</div>
+<textarea id="wb-code-out" rows="4" readonly placeholder="ここにあいことばが表示されます" aria-label="あいことば（表示用）"></textarea>
+<p class="memo-note">復元すると、いまの学習記録はあいことばの内容で置き換わります（旧形式のあいことばでは、メモは今の内容が保持されます）。</p>
+<textarea id="wb-code-in" rows="4" placeholder="あいことばを貼り付けてください（TWB2-…／旧TWB1-…のどちらも読めます）" aria-label="あいことば（貼り付け用）"></textarea>
+<div class="memo-row">
+<button type="button" id="wb-import" class="sub">このあいことばで復元する</button>
+<span class="memo-count" id="wb-import-msg" aria-live="polite"></span>
+</div>
+</div>
+
+
+<div class="plan-panel" id="plan-panel">
+<h2>🎯 目標スコア逆算プラン</h2>
+<p class="plan-note">現在スコア・目標スコア・試験日を入れると、目標帯までの未習得カードから「1日何枚」が目安として分かります。入力はこの端末の中だけに保存されます。</p>
+<div class="plan-form">
+<label>現在スコア<input type="number" id="plan-current" min="10" max="990" step="5" inputmode="numeric" placeholder="例：550"></label>
+<label>目標スコア<input type="number" id="plan-target" min="10" max="990" step="5" inputmode="numeric" placeholder="例：700"></label>
+<label class="plan-wide">試験日<input type="date" id="plan-exam"></label>
+</div>
+<div class="plan-result" id="plan-result" aria-live="polite">現在スコア・目標スコア・試験日を入れると、ここに1日あたりの目安が出ます。</div>
+<h3>スコア帯別到達度</h3>
+<div id="band-progress"></div>
+<p class="plan-note">到達度は、この単語帳で「覚えた」にしたカードの割合です。スコアそのものを保証するものではありません。プランの枚数は復習分を含まない目安なので、余裕を持って進めてください。</p>
+</div>
+
 <div class="wb-guide">
 <p><b>使い方</b></p>
 <ol>
@@ -184,7 +279,9 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <li>下のスライダーをドラッグすると好きな位置へ移動できます。</li>
 <li>コインは<a href="/game/">スコアの階段</a>のミニ模試で使えます。覚えた範囲は<a href="/drill/">一問一答ドリル</a>で○×確認をどうぞ。</li>
 <li>🔊音声：聞き流しモードは英単語→意味を自動読み上げして通勤中にも回せます（速度・間隔・繰り返し調整可）。聞き取りモードは音声だけ聞いて意味を答えるリスニングの入口です。</li>
+<li>📝カードメモ：カードごとに自分の覚え方を200字まで残せます。メモがあるカードには「📝 メモあり」と表示され、下の「データ・あいことば」で学習記録ごと別の端末へ移せます。</li>
 <li>場面別フレーズは<a href="/wordbook/?set=phrase-all">場面別フレーズセット</a>で、帯別・場面別にも切り替えられます。一覧は<a href="/words/phrases.html">場面別フレーズカード一覧</a>、解説は<a href="/study/phrases.html">ビジネス英語フレーズ</a>へどうぞ。</li>
+<li>🎯目標スコア逆算プランに現在スコア・目標スコア・試験日を入れると、1日あたりの目安とスコア帯別の到達度が分かります。単語の塊で覚える<a href="/wordbook/?set=collo-all">コロケーションカード</a>（一覧は<a href="/words/collocations.html">コロケーションカード一覧</a>）も帯別・場面別に切り替えられます。</li>
 </ol>
 </div>
 <p>セットの一覧と各語の解説は<a href="/words/">TOEIC単語 頻出ハブ</a>、スコア帯別の進め方は<a href="/study/">TOEIC勉強法</a>へどうぞ。</p>
@@ -197,11 +294,12 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <a href="/game/">🪜 スコアの階段</a>
 </div></div>
 <script src="/shared.js?v=20261212b"></script>
-<script src="/wordbook/wordbook-data.js?v=20261213a"></script>
+<script src="/wordbook/wordbook-data.js?v=20261213b"></script>
 <script>
 (function(){
   var ALL = window.TOEIC_CARDS || [];
   var PHRASE = window.TOEIC_PHRASE_CARDS || [];
+  var COLLO = window.TOEIC_COLLOCATION_CARDS || [];
   var SETS = [
     {id:'target500', label:'🎯 目標500点セット（土台）'},
     {id:'target600', label:'🎯 目標600点セット（500点＋上乗せ・累積）'},
@@ -223,13 +321,24 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     {id:'phrase-scene-meeting', label:'場面別フレーズ：会議'}, {id:'phrase-scene-mail', label:'場面別フレーズ：メール'},
     {id:'phrase-scene-contract', label:'場面別フレーズ：契約'}, {id:'phrase-scene-travel', label:'場面別フレーズ：出張'},
     {id:'phrase-scene-hr', label:'場面別フレーズ：人事'}, {id:'phrase-scene-finance', label:'場面別フレーズ：財務'},
+    {id:'phrase-scene-finance', label:'場面別フレーズ：財務'},
+    {id:'collo-all', label:'コロケーション（全帯）'},
+    {id:'collo500', label:'コロケーション：500点帯'}, {id:'collo600', label:'コロケーション：600点帯'},
+    {id:'collo700', label:'コロケーション：700点帯'}, {id:'collo800', label:'コロケーション：800点帯'},
+    {id:'collo900', label:'コロケーション：900点帯'},
+    {id:'collo-scene-meeting', label:'コロケーション：会議'}, {id:'collo-scene-mail', label:'コロケーション：メール'},
+    {id:'collo-scene-contract', label:'コロケーション：契約'}, {id:'collo-scene-travel', label:'コロケーション：出張'},
+    {id:'collo-scene-hr', label:'コロケーション：人事'}, {id:'collo-scene-finance', label:'コロケーション：財務'},
     {id:'starred', label:'⭐︎自作単語帳（★を付けたカード）'},
     {id:'all', label:'全セット（スコア帯順）'}
   ];
   function setCards(id){
     if(id==='all') return ALL.slice();
-    if(id==='starred'){ var s=PugToeic.starredSet(); return ALL.concat(PHRASE).filter(function(c){return s[c.uid];}); }
+    if(id==='starred'){ var s=PugToeic.starredSet(); return ALL.concat(PHRASE).concat(COLLO).filter(function(c){return s[c.uid];}); }
     if(id==='phrase-all') return PHRASE.slice();
+    if(id==='collo-all') return COLLO.slice();
+    if(id.indexOf('collo-scene-')===0){ var csc=id.slice(12); return COLLO.filter(function(c){return c.scene===csc;}); }
+    if(id.indexOf('collo')===0){ var cb=+id.slice(5); return COLLO.filter(function(c){return c.band===cb;}); }
     if(id.indexOf('phrase-scene-')===0){ var psc=id.slice(13); return PHRASE.filter(function(c){return c.scene===psc;}); }
     if(id.indexOf('phrase')===0){ var pb=+id.slice(6); return PHRASE.filter(function(c){return c.band===pb;}); }
     if(id.indexOf('target')===0){ var t=+id.slice(6);
@@ -289,31 +398,33 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
       el.hint.textContent=''; el.pos.textContent=0; el.slider.value=1;
       el.star.style.display='none'; el.kaisetsu.style.display='none';
       el.progress.textContent='';
+      document.dispatchEvent(new CustomEvent('wb-card',{detail:null}));
       return;
     }
     el.star.style.display=''; el.kaisetsu.style.display='';
     var opt=options();
     var showBack = opt.reverse ? !flipped : flipped;
-    el.setname.textContent=c.band+'点レベル｜'+c.sceneJa+(c.kind==='phrase'?'のフレーズ':'の単語');
+    el.setname.textContent=c.band+'点レベル｜'+c.sceneJa+(c.kind==='phrase'?'のフレーズ':c.kind==='collocation'?'のコロケーション':'の単語');
     if(showBack){
       el.main.textContent=c.ja; el.main.className='back';
-      el.sub.textContent=c.kind==='phrase' ? '（フレーズ）'+c.example+' '+c.exampleJa : '（'+c.pos+'）'+c.word+' '+c.ipa;
+      el.sub.textContent=(c.kind==='phrase'||c.kind==='collocation') ? '（'+c.pos+'）'+c.example+' '+c.exampleJa : '（'+c.pos+'）'+c.word+' '+c.ipa;
       el.hint.textContent='タップで表に戻る';
     }else{
       el.main.textContent=c.word; el.main.className='front';
-      el.sub.textContent=c.kind==='phrase' ? c.sceneJa+'の場面別フレーズ' : c.ipa;
+      el.sub.textContent=c.kind==='phrase' ? c.sceneJa+'の場面別フレーズ' : c.kind==='collocation' ? c.sceneJa+'のコロケーション' : c.ipa;
       el.hint.textContent='タップで答えを見る（裏面+1コイン）';
     }
     var starred=!!PugToeic.starredSet()[c.uid];
     el.star.textContent=starred?'★ 自作単語帳から外す':'☆ 自作単語帳に入れる';
     el.star.setAttribute('aria-pressed', starred?'true':'false');
     el.kaisetsu.href=c.kaisetsu;
-    el.kaisetsu.textContent=c.kind==='phrase' ? '📖 フレーズ解説はこちら' : '📖 解説はこちら（例文・派生語・混同語）';
+    el.kaisetsu.textContent=c.kind==='phrase' ? '📖 フレーズ解説はこちら' : c.kind==='collocation' ? '📖 コロケーション一覧はこちら' : '📖 解説はこちら（例文・派生語・混同語）';
     el.pos.textContent=idx+1; el.slider.value=idx+1;
     var learned=PugToeic.learnedSet(), done=0;
     deck.forEach(function(x){ if(learned[x.uid]) done++; });
     el.progress.textContent='このセットで「覚えた」'+done+' / '+deck.length+'枚';
     PugToeic.refreshCoin();
+    document.dispatchEvent(new CustomEvent('wb-card',{detail:{uid:c.uid,word:c.word}}));
   }
   function flip(){
     var c=current(); if(!c) return;
@@ -383,6 +494,8 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     if(document.fullscreenElement) document.exitFullscreen().catch(function(){});
   });
   document.addEventListener('keydown', function(e){
+    var t=e.target;
+    if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
     if(e.key==='ArrowRight') go(1);
     else if(e.key==='ArrowLeft') go(-1);
     else if(e.key===' '){ e.preventDefault(); flip(); }
@@ -552,6 +665,366 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   document.getElementById('btn-next').addEventListener('click', function(){ if(flowPlaying) stopFlow('nav'); });
 
   buildDeck(false); gaFs('wordbook_open',{set_id:sel.value});
+})();
+</script>
+<script>
+/* ===== 目標スコア逆算＋帯別到達度（2026-12-13）: 保存キーは追加のみ toeic_plan_settings ===== */
+(function(){
+  var BANDS=[500,600,700,800,900];
+  var PKEY='toeic_plan_settings';
+  function targetBand(score){
+    for(var i=0;i<BANDS.length;i++){ if(score<=BANDS[i]) return BANDS[i]; }
+    return 900;
+  }
+  function daysUntil(examStr, now){
+    if(!examStr) return null;
+    var p=examStr.split('-'); if(p.length!==3) return null;
+    var exam=new Date(+p[0], +p[1]-1, +p[2]);
+    if(isNaN(exam.getTime())) return null;
+    var t=now? new Date(now.getFullYear(),now.getMonth(),now.getDate()) : new Date();
+    var today=new Date(t.getFullYear(),t.getMonth(),t.getDate());
+    return Math.round((exam-today)/86400000);
+  }
+  function calcPlan(current, target, examStr, unlearned, now){
+    if(!(current>=10&&current<=990)) return {error:'current'};
+    if(!(target>=10&&target<=990)) return {error:'target'};
+    var days=daysUntil(examStr, now);
+    if(days===null) return {error:'exam'};
+    var band=targetBand(target);
+    var reached=current>=target;
+    var perDay=null;
+    if(days>0) perDay=Math.ceil(unlearned/days);
+    return {band:band, days:days, unlearned:unlearned, perDay:perDay,
+            reached:reached, gap:target-current, over900:target>900};
+  }
+  window.ToeicPlanCalc={targetBand:targetBand, daysUntil:daysUntil, calcPlan:calcPlan};
+
+  var curEl=document.getElementById('plan-current');
+  var tgtEl=document.getElementById('plan-target');
+  var examEl=document.getElementById('plan-exam');
+  var resEl=document.getElementById('plan-result');
+  var bandEl=document.getElementById('band-progress');
+  if(!curEl||!tgtEl||!examEl||!resEl||!bandEl) return;
+
+  function settings(){ try{ return JSON.parse(localStorage.getItem(PKEY)||'{}'); }catch(e){ return {}; } }
+  function save(){ try{ localStorage.setItem(PKEY, JSON.stringify({
+    current:curEl.value, target:tgtEl.value, exam:examEl.value })); }catch(e){} }
+  var saved=settings();
+  if(saved.current) curEl.value=saved.current;
+  if(saved.target) tgtEl.value=saved.target;
+  if(saved.exam) examEl.value=saved.exam;
+
+  function bandStats(){
+    var learned=(window.PugToeic&&PugToeic.learnedSet)? PugToeic.learnedSet() : {};
+    var stats={};
+    BANDS.forEach(function(b){ stats[b]={total:0, done:0}; });
+    (window.TOEIC_CARDS||[]).forEach(function(c){
+      if(!stats[c.band]) return;
+      stats[c.band].total++;
+      if(learned[c.uid]) stats[c.band].done++;
+    });
+    return stats;
+  }
+  function renderBands(){
+    var stats=bandStats(), html='';
+    BANDS.forEach(function(b){
+      var s=stats[b], pct=s.total? Math.round(s.done/s.total*100) : 0;
+      html+='<div class="band-row"><span class="band-name">'+b+'点帯</span>'
+        +'<span class="band-bar"><span class="band-fill" style="display:block;width:'+pct+'%"></span></span>'
+        +'<span class="band-num">'+s.done+' / '+s.total+'枚（'+pct+'%）</span></div>';
+    });
+    bandEl.innerHTML=html;
+    return stats;
+  }
+  function renderPlan(){
+    var stats=renderBands();
+    var current=parseInt(curEl.value,10), target=parseInt(tgtEl.value,10);
+    if(!(current>=10&&current<=990)||!(target>=10&&target<=990)||!examEl.value){
+      resEl.textContent='現在スコア・目標スコア・試験日を入れると、ここに1日あたりの目安が出ます。';
+      return;
+    }
+    var band=targetBand(target), unlearned=0;
+    BANDS.forEach(function(b){ if(b<=band) unlearned+=stats[b].total-stats[b].done; });
+    var plan=calcPlan(current, target, examEl.value, unlearned);
+    if(plan.error){ resEl.textContent='入力を確認してください（スコアは10〜990、試験日は日付で入力）。'; return; }
+    var head=plan.reached
+      ? '現在'+current+'点は目標'+target+'点に届いています。維持と上乗せとして、'
+      : '現在'+current+'点から目標'+target+'点まで、あと'+plan.gap+'点。';
+    var body;
+    if(plan.days<0){
+      body='試験日が過去になっています。日付を見直してください。目標'+band+'点帯までの未習得は'+unlearned+'枚です。';
+    }else if(plan.days===0){
+      body='試験は今日です。目標'+band+'点帯までの未習得は'+unlearned+'枚。今日は新しいカードより、★を付けたカードと未習得のみ表示での確認を優先してください。';
+    }else if(unlearned===0){
+      body='目標'+band+'点帯までのカードはすべて「覚えた」になっています。試験まであと'+plan.days+'日は、ドリルと復習で即答力を保ちましょう。';
+    }else{
+      body='試験まであと'+plan.days+'日。目標'+band+'点帯までの未習得'+unlearned+'枚を割ると、'
+        +'<span class="plan-big">1日 '+plan.perDay+'枚</span> が目安です。'
+        +'<br><a href="/wordbook/?set=target'+band+'">目標'+band+'点セット（累積）を開く</a>／「未習得のみ」にチェックすると残りだけを回せます。';
+    }
+    if(plan.over900) body+='<br>900点を超える目標は、この単語帳では900点帯までが範囲です。';
+    resEl.innerHTML=head+body;
+  }
+  [curEl,tgtEl,examEl].forEach(function(el){
+    el.addEventListener('input', function(){ save(); renderPlan(); });
+    el.addEventListener('change', function(){ save(); renderPlan(); });
+  });
+  ['btn-oboeta','btn-mada'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b) b.addEventListener('click', function(){ setTimeout(renderPlan, 50); });
+  });
+  window.addEventListener('storage', renderPlan);
+  renderPlan();
+})();
+</script>
+<script>
+/* ===== カードメモ＋あいことば（2026-12-13）: 保存キーは追加のみ toeic_card_memos ===== */
+(function(){
+  var MKEY='toeic_card_memos';
+  var MEMO_MAX=200, MEMO_MAX_CARDS=300, MEMO_TOTAL_MAX=20000, CODE_MAX=80000;
+  var PREFIX_NEW='TWB2-', PREFIX_OLD='TWB1-';
+
+  function gaMemo(name, extra){
+    try{
+      if(typeof window.gtag!=='function') return;
+      var p={site:location.hostname, host:location.hostname, page_path:location.pathname};
+      if(extra) for(var k in extra) p[k]=extra[k];
+      window.gtag('event', name, p);
+    }catch(e){}
+  }
+  function sanitizeMemos(obj){
+    var out={}, total=0, count=0;
+    if(!obj || typeof obj!=='object') return out;
+    var keys=Object.keys(obj).sort();
+    for(var i=0;i<keys.length;i++){
+      var uid=keys[i], text=obj[uid];
+      if(typeof uid!=='string' || !uid || uid.length>64) continue;
+      if(typeof text!=='string') continue;
+      text=text.trim().slice(0, MEMO_MAX);
+      if(!text) continue;
+      if(count>=MEMO_MAX_CARDS) break;
+      if(total+text.length>MEMO_TOTAL_MAX) continue;
+      out[uid]=text; total+=text.length; count++;
+    }
+    return out;
+  }
+  function loadMemos(){
+    try{ return sanitizeMemos(JSON.parse(localStorage.getItem(MKEY)||'{}')); }
+    catch(e){ return {}; }
+  }
+  function storeMemos(memos){
+    try{ localStorage.setItem(MKEY, JSON.stringify(sanitizeMemos(memos))); }catch(e){}
+  }
+  function fnv(str){
+    var h=0x811c9dc5;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+    return ('0000000'+h.toString(16)).slice(-8);
+  }
+  function b64urlEncode(str){
+    var bytes=new TextEncoder().encode(str), bin='';
+    bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64urlDecode(s){
+    s=s.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4) s+='=';
+    var bin=atob(s), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeCode(payload){
+    var body=b64urlEncode(JSON.stringify(payload));
+    return PREFIX_NEW+body+'.'+fnv(body);
+  }
+  function decodeCode(code){
+    if(typeof code!=='string') return null;
+    code=code.trim().replace(/\s+/g,'');
+    var isNew=code.indexOf(PREFIX_NEW)===0, isOld=code.indexOf(PREFIX_OLD)===0;
+    if(!isNew && !isOld) return null;
+    var rest=code.slice(PREFIX_NEW.length), dot=rest.lastIndexOf('.');
+    var body=dot>=0? rest.slice(0,dot) : rest;
+    var sum=dot>=0? rest.slice(dot+1) : '';
+    if(sum && fnv(body)!==sum) return null;
+    try{
+      var payload=JSON.parse(b64urlDecode(body));
+      if(!payload || typeof payload!=='object') return null;
+      payload._legacy=isOld || !('memos' in payload);
+      return payload;
+    }catch(e){ return null; }
+  }
+  function uidList(setObj){
+    if(!setObj || typeof setObj!=='object') return [];
+    return Object.keys(setObj).filter(function(u){ return setObj[u]; }).sort();
+  }
+  function uidSet(list){
+    var out={};
+    if(Array.isArray(list)) list.forEach(function(u){
+      if(typeof u==='string' && u && u.length<=64) out[u]=1;
+    });
+    return out;
+  }
+  function collectState(){
+    var plan={}, audio={};
+    try{ plan=JSON.parse(localStorage.getItem('toeic_plan_settings')||'{}'); }catch(e){}
+    try{ audio=JSON.parse(localStorage.getItem('toeic_audio_settings')||'{}'); }catch(e){}
+    return {
+      v:2,
+      learned:uidList(PugToeic.learnedSet()),
+      starred:uidList(PugToeic.starredSet()),
+      coin:PugToeic.coin()|0,
+      streak:PugToeic.get(PugToeic.keys.streak,0)|0,
+      last:String(PugToeic.get(PugToeic.keys.last,'')||''),
+      best:PugToeic.get(PugToeic.keys.best,0)|0,
+      memos:loadMemos(),
+      plan:(plan&&typeof plan==='object')?plan:{},
+      audio:(audio&&typeof audio==='object')?audio:{}
+    };
+  }
+  function applyState(payload){
+    if(!payload || typeof payload!=='object') return false;
+    PugToeic.set(PugToeic.keys.learned, uidSet(payload.learned));
+    PugToeic.set(PugToeic.keys.starred, uidSet(payload.starred));
+    if(typeof payload.coin==='number') PugToeic.set(PugToeic.keys.coin, Math.max(0,payload.coin|0));
+    if(typeof payload.streak==='number') PugToeic.set(PugToeic.keys.streak, Math.max(0,payload.streak|0));
+    if(typeof payload.last==='string') PugToeic.set(PugToeic.keys.last, payload.last.slice(0,16));
+    if(typeof payload.best==='number') PugToeic.set(PugToeic.keys.best, Math.max(0,payload.best|0));
+    /* 旧形式（memos欠落）では既存メモを保持し、消さない */
+    if('memos' in payload) storeMemos(payload.memos);
+    if(payload.plan && typeof payload.plan==='object'){
+      try{ localStorage.setItem('toeic_plan_settings', JSON.stringify(payload.plan)); }catch(e){}
+    }
+    if(payload.audio && typeof payload.audio==='object'){
+      try{ localStorage.setItem('toeic_audio_settings', JSON.stringify(payload.audio)); }catch(e){}
+    }
+    return true;
+  }
+  /* 他サイト展開・検証用に共通部品として公開（メモ本文は含めない） */
+  window.PugCardMemo={
+    max:MEMO_MAX, maxCards:MEMO_MAX_CARDS, totalMax:MEMO_TOTAL_MAX,
+    sanitizeMemos:sanitizeMemos, loadMemos:loadMemos,
+    encodeCode:encodeCode, decodeCode:decodeCode,
+    collectState:collectState, applyState:applyState
+  };
+
+  var nowEl=document.getElementById('memo-now');
+  var input=document.getElementById('memo-input');
+  var saveBtn=document.getElementById('memo-save');
+  var delBtn=document.getElementById('memo-delete');
+  var countEl=document.getElementById('memo-count');
+  var totalEl=document.getElementById('memo-total');
+  if(!nowEl||!input||!saveBtn||!delBtn) return;
+
+  var badge=document.createElement('div');
+  badge.className='memo-badge'; badge.id='memo-badge';
+  badge.textContent='📝 メモあり'; badge.style.display='none';
+  var cardbox=document.querySelector('.cardbox');
+  if(cardbox) cardbox.appendChild(badge);
+
+  var currentUid=null, currentWord='';
+  function renderMemo(){
+    var memos=loadMemos();
+    var text=currentUid? (memos[currentUid]||'') : '';
+    badge.style.display=text? '' : 'none';
+    if(!currentUid){
+      nowEl.innerHTML='<span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span>';
+      input.value=''; input.disabled=true; saveBtn.disabled=true; delBtn.disabled=true;
+    }else if(text){
+      nowEl.textContent='📝 '+text;
+      if(document.activeElement!==input) input.value=text;
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=false;
+    }else{
+      nowEl.innerHTML='<span class="memo-empty">このカードにはまだメモがありません。下に書いて保存できます。</span>';
+      if(document.activeElement!==input) input.value='';
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=true;
+    }
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+    var n=Object.keys(memos).length;
+    totalEl.textContent=n? ('メモは全部で'+n+'枚のカードに付いています（最大'+MEMO_MAX_CARDS+'枚）。')
+                         : 'メモはまだありません。苦手なカードから付けるのがおすすめです。';
+  }
+  document.addEventListener('wb-card', function(e){
+    var d=e.detail;
+    currentUid=d? d.uid : null;
+    currentWord=d? (d.word||'') : '';
+    renderMemo();
+  });
+  input.addEventListener('input', function(){
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+  });
+  saveBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var text=input.value.trim().slice(0, MEMO_MAX);
+    var memos=loadMemos();
+    if(!text){ PugToeic.toast('メモが空です。消すときは「メモを削除」を押してください'); return; }
+    if(!memos[currentUid] && Object.keys(memos).length>=MEMO_MAX_CARDS){
+      PugToeic.toast('メモは最大'+MEMO_MAX_CARDS+'枚までです。不要なメモを削除してください'); return;
+    }
+    var trial={}; for(var k in memos) trial[k]=memos[k]; trial[currentUid]=text;
+    if(Object.keys(sanitizeMemos(trial)).length!==Object.keys(trial).length){
+      PugToeic.toast('メモの合計が上限（'+MEMO_TOTAL_MAX+'字）に達しています'); return;
+    }
+    memos[currentUid]=text; storeMemos(memos);
+    PugToeic.toast('📝 メモを保存しました');
+    gaMemo('wordbook_memo_save',{});
+    renderMemo();
+  });
+  delBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var memos=loadMemos();
+    if(!memos[currentUid]) return;
+    delete memos[currentUid]; storeMemos(memos);
+    input.value='';
+    PugToeic.toast('メモを削除しました');
+    gaMemo('wordbook_memo_delete',{});
+    renderMemo();
+  });
+
+  var outEl=document.getElementById('wb-code-out');
+  var inEl=document.getElementById('wb-code-in');
+  var msgEl=document.getElementById('wb-import-msg');
+  document.getElementById('wb-export').addEventListener('click', function(){
+    var code=encodeCode(collectState());
+    if(code.length>CODE_MAX){
+      outEl.value='';
+      msgEl.textContent='あいことばが長すぎるため発行できません。メモを減らしてください。';
+      return;
+    }
+    outEl.value=code;
+    msgEl.textContent='あいことばを表示しました（'+code.length+'字）。控えておくと復元できます。';
+    gaMemo('wordbook_aikotoba_export',{});
+  });
+  document.getElementById('wb-copy').addEventListener('click', function(){
+    if(!outEl.value){ msgEl.textContent='先に「あいことばを表示する」を押してください。'; return; }
+    outEl.select();
+    function done(){ msgEl.textContent='コピーしました。'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(outEl.value).then(done, function(){
+        try{ document.execCommand('copy'); done(); }catch(e){}
+      });
+    }else{
+      try{ document.execCommand('copy'); done(); }catch(e){}
+    }
+  });
+  var armed=false, armTimer=null;
+  document.getElementById('wb-import').addEventListener('click', function(){
+    var btn=this;
+    var payload=decodeCode(inEl.value);
+    if(!payload){
+      msgEl.textContent='あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
+      return;
+    }
+    if(!armed){
+      armed=true; btn.textContent='もう一度押すと復元します（今の記録は置き換わります）';
+      armTimer=setTimeout(function(){ armed=false; btn.textContent='このあいことばで復元する'; }, 5000);
+      return;
+    }
+    clearTimeout(armTimer); armed=false; btn.textContent='このあいことばで復元する';
+    applyState(payload);
+    gaMemo('wordbook_aikotoba_import',{legacy:payload._legacy?1:0});
+    msgEl.textContent='復元しました。画面を読み直します…';
+    setTimeout(function(){ location.reload(); }, 600);
+  });
+  renderMemo();
 })();
 </script>
 
