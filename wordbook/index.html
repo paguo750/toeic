@@ -44,6 +44,7 @@
 .cardbox{position:relative}
 .flashcard{background:#ffffff;color:#8e1414;border:3px solid #c62828;border-radius:18px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:68px 52px 24px;cursor:pointer;overflow-y:auto}
 .flashcard .setname{font-size:.85rem;color:#6e5656;margin:0 0 8px}
+.flashcard .front.cloze-front{font-size:1.25rem;line-height:1.6;text-align:left}
 .flashcard .front{font-size:1.9rem;font-weight:800;line-height:1.4;margin:0;color:#8e1414}
 .flashcard .ipa{font-size:1.05rem;color:#6e5656;margin:6px 0 0}
 .flashcard .back{font-size:1.3rem;font-weight:700;line-height:1.7;margin:0;color:#8e1414}
@@ -294,7 +295,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <a href="/game/">🪜 スコアの階段</a>
 </div></div>
 <script src="/shared.js?v=20261212b"></script>
-<script src="/wordbook/wordbook-data.js?v=20261213b"></script>
+<script src="/wordbook/wordbook-data.js?v=20261213c"></script>
 <script>
 /* ===== カードメモ＋あいことば（2026-12-13）: 保存キーは追加のみ toeic_card_memos ===== */
 (function(){
@@ -551,6 +552,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   var ALL = window.TOEIC_CARDS || [];
   var PHRASE = window.TOEIC_PHRASE_CARDS || [];
   var COLLO = window.TOEIC_COLLOCATION_CARDS || [];
+  var CLOZE = window.TOEIC_CLOZE_CARDS || [];
   var SETS = [
     {id:'target500', label:'🎯 目標500点セット（土台）'},
     {id:'target600', label:'🎯 目標600点セット（500点＋上乗せ・累積）'},
@@ -580,13 +582,24 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     {id:'collo-scene-meeting', label:'コロケーション：会議'}, {id:'collo-scene-mail', label:'コロケーション：メール'},
     {id:'collo-scene-contract', label:'コロケーション：契約'}, {id:'collo-scene-travel', label:'コロケーション：出張'},
     {id:'collo-scene-hr', label:'コロケーション：人事'}, {id:'collo-scene-finance', label:'コロケーション：財務'},
+    {id:'cloze-all', label:'例文穴埋め（全帯）'},
+    {id:'cloze500', label:'例文穴埋め：500点帯'}, {id:'cloze600', label:'例文穴埋め：600点帯'},
+    {id:'cloze700', label:'例文穴埋め：700点帯'}, {id:'cloze800', label:'例文穴埋め：800点帯'},
+    {id:'cloze900', label:'例文穴埋め：900点帯'},
+    {id:'cloze-target600', label:'例文穴埋め：目標600点まで（累積）'},
+    {id:'cloze-target700', label:'例文穴埋め：目標700点まで（累積）'},
+    {id:'cloze-target800', label:'例文穴埋め：目標800点まで（累積）'},
+    {id:'cloze-target900', label:'例文穴埋め：目標900点まで（累積）'},
     {id:'starred', label:'⭐︎自作単語帳（★を付けたカード）'},
     {id:'all', label:'全セット（スコア帯順）'}
   ];
   function setCards(id){
     if(id==='all') return ALL.slice();
-    if(id==='starred'){ var s=PugToeic.starredSet(); return ALL.concat(PHRASE).concat(COLLO).filter(function(c){return s[c.uid];}); }
+    if(id==='starred'){ var s=PugToeic.starredSet(); return ALL.concat(PHRASE).concat(COLLO).concat(CLOZE).filter(function(c){return s[c.uid];}); }
     if(id==='phrase-all') return PHRASE.slice();
+    if(id==='cloze-all') return CLOZE.slice();
+    if(id.indexOf('cloze-target')===0){ var ct=+id.slice(12); return CLOZE.filter(function(c){return c.band<=ct;}); }
+    if(id.indexOf('cloze')===0){ var clb=+id.slice(5); return CLOZE.filter(function(c){return c.band===clb;}); }
     if(id==='collo-all') return COLLO.slice();
     if(id.indexOf('collo-scene-')===0){ var csc=id.slice(12); return COLLO.filter(function(c){return c.scene===csc;}); }
     if(id.indexOf('collo')===0){ var cb=+id.slice(5); return COLLO.filter(function(c){return c.band===cb;}); }
@@ -655,14 +668,24 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     el.star.style.display=''; el.kaisetsu.style.display='';
     var opt=options();
     var showBack = opt.reverse ? !flipped : flipped;
-    el.setname.textContent=c.band+'点レベル｜'+c.sceneJa+(c.kind==='phrase'?'のフレーズ':c.kind==='collocation'?'のコロケーション':'の単語');
+    el.setname.textContent=c.band+'点レベル｜'+c.sceneJa+(c.kind==='phrase'?'のフレーズ':c.kind==='collocation'?'のコロケーション':c.kind==='cloze'?'の例文穴埋め':'の単語');
     if(showBack){
-      el.main.textContent=c.ja; el.main.className='back';
-      el.sub.textContent=(c.kind==='phrase'||c.kind==='collocation') ? '（'+c.pos+'）'+c.example+' '+c.exampleJa : '（'+c.pos+'）'+c.word+' '+c.ipa;
+      if(c.kind==='cloze'){
+        el.main.textContent=c.form; el.main.className='back';
+        el.sub.textContent='（'+c.word+'・'+c.pos+'）'+c.ja+'｜'+c.sentence+' '+c.sentenceJa+'（'+c.note+'）';
+      }else{
+        el.main.textContent=c.ja; el.main.className='back';
+        el.sub.textContent=(c.kind==='phrase'||c.kind==='collocation') ? '（'+c.pos+'）'+c.example+' '+c.exampleJa : '（'+c.pos+'）'+c.word+' '+c.ipa;
+      }
       el.hint.textContent='タップで表に戻る';
     }else{
-      el.main.textContent=c.word; el.main.className='front';
-      el.sub.textContent=c.kind==='phrase' ? c.sceneJa+'の場面別フレーズ' : c.kind==='collocation' ? c.sceneJa+'のコロケーション' : c.ipa;
+      if(c.kind==='cloze'){
+        el.main.textContent=c.blank; el.main.className='front cloze-front';
+        el.sub.textContent=c.sceneJa+'の例文穴埋め｜空欄に入る語は？';
+      }else{
+        el.main.textContent=c.word; el.main.className='front';
+        el.sub.textContent=c.kind==='phrase' ? c.sceneJa+'の場面別フレーズ' : c.kind==='collocation' ? c.sceneJa+'のコロケーション' : c.ipa;
+      }
       el.hint.textContent='タップで答えを見る（裏面+1コイン）';
     }
     var starred=!!PugToeic.starredSet()[c.uid];

@@ -62,10 +62,10 @@
 <style>.add-star{background:#fff;color:#8e1414;border:2px solid #c62828;border-radius:999px;width:44px;height:44px;font-size:1.1rem;cursor:pointer;vertical-align:middle}
 .add-star[aria-pressed="true"]{background:#8e1414;color:#fff}
 @media (prefers-color-scheme:dark){.add-star{background:#2a1a1a;color:#ffab91}#add-filter{background:#2a1a1a;color:#f7e8e8}}</style>
-<script src="/wordbook/wordbook-data.js?v=20261213b"></script>
+<script src="/wordbook/wordbook-data.js?v=20261213c"></script>
 <script>
 (function(){
-  var ALL=(window.TOEIC_CARDS||[]).concat(window.TOEIC_PHRASE_CARDS||[]).concat(window.TOEIC_COLLOCATION_CARDS||[]);
+  var ALL=(window.TOEIC_CARDS||[]).concat(window.TOEIC_PHRASE_CARDS||[]).concat(window.TOEIC_COLLOCATION_CARDS||[]).concat(window.TOEIC_CLOZE_CARDS||[]);
   var list=document.getElementById('add-list');
   var filter=document.getElementById('add-filter');
   function matches(c, includeStarred){

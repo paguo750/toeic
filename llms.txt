@@ -9,6 +9,7 @@
 - [自作単語帳](https://toeic.pug-o.jp/wordbook/): スコア帯別・場面別の頻出語をめくって覚える無料単語帳
 - [単語帳に追加する](https://toeic.pug-o.jp/wordbook/add/): カードを選んで自作単語帳に集める
 - [TOEIC単語 頻出ハブ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
+- [例文穴埋めカード一覧](https://toeic.pug-o.jp/words/cloze.html): Part5の文脈に近いビジネス例文の空欄に入る語を当てるカード一覧（帯別・累積セットと各語の解説へ接続）
 - [場面別フレーズカード一覧](https://toeic.pug-o.jp/words/phrases.html): 会議・メール・契約・出張・人事・財務の定型フレーズ一覧（場面ごとの使い分け・言い換え・注意点つき、単語帳の場面別フレーズセット・フレーズドリルへ接続）
 - [コロケーションカード一覧](https://toeic.pug-o.jp/words/collocations.html): 動詞と名詞など単語の塊で覚えるコロケーション一覧（帯別・場面別、単語帳のコロケーションセットへ接続）
 - [TOEIC 単語 頻出 500点レベル](https://toeic.pug-o.jp/words/500.html): 500点帯の頻出語一覧と解説
