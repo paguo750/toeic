@@ -296,6 +296,257 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <script src="/shared.js?v=20261212b"></script>
 <script src="/wordbook/wordbook-data.js?v=20261213b"></script>
 <script>
+/* ===== カードメモ＋あいことば（2026-12-13）: 保存キーは追加のみ toeic_card_memos ===== */
+(function(){
+  var MKEY='toeic_card_memos';
+  var MEMO_MAX=200, MEMO_MAX_CARDS=300, MEMO_TOTAL_MAX=20000, CODE_MAX=80000;
+  var PREFIX_NEW='TWB2-', PREFIX_OLD='TWB1-';
+
+  function gaMemo(name, extra){
+    try{
+      if(typeof window.gtag!=='function') return;
+      var p={site:location.hostname, host:location.hostname, page_path:location.pathname};
+      if(extra) for(var k in extra) p[k]=extra[k];
+      window.gtag('event', name, p);
+    }catch(e){}
+  }
+  function sanitizeMemos(obj){
+    var out={}, total=0, count=0;
+    if(!obj || typeof obj!=='object') return out;
+    var keys=Object.keys(obj).sort();
+    for(var i=0;i<keys.length;i++){
+      var uid=keys[i], text=obj[uid];
+      if(typeof uid!=='string' || !uid || uid.length>64) continue;
+      if(typeof text!=='string') continue;
+      text=text.trim().slice(0, MEMO_MAX);
+      if(!text) continue;
+      if(count>=MEMO_MAX_CARDS) break;
+      if(total+text.length>MEMO_TOTAL_MAX) continue;
+      out[uid]=text; total+=text.length; count++;
+    }
+    return out;
+  }
+  function loadMemos(){
+    try{ return sanitizeMemos(JSON.parse(localStorage.getItem(MKEY)||'{}')); }
+    catch(e){ return {}; }
+  }
+  function storeMemos(memos){
+    try{ localStorage.setItem(MKEY, JSON.stringify(sanitizeMemos(memos))); }catch(e){}
+  }
+  function fnv(str){
+    var h=0x811c9dc5;
+    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
+    return ('0000000'+h.toString(16)).slice(-8);
+  }
+  function b64urlEncode(str){
+    var bytes=new TextEncoder().encode(str), bin='';
+    bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function b64urlDecode(s){
+    s=s.replace(/-/g,'+').replace(/_/g,'/');
+    while(s.length%4) s+='=';
+    var bin=atob(s), bytes=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function encodeCode(payload){
+    var body=b64urlEncode(JSON.stringify(payload));
+    return PREFIX_NEW+body+'.'+fnv(body);
+  }
+  function decodeCode(code){
+    if(typeof code!=='string') return null;
+    code=code.trim().replace(/\s+/g,'');
+    var isNew=code.indexOf(PREFIX_NEW)===0, isOld=code.indexOf(PREFIX_OLD)===0;
+    if(!isNew && !isOld) return null;
+    var rest=code.slice(PREFIX_NEW.length), dot=rest.lastIndexOf('.');
+    var body=dot>=0? rest.slice(0,dot) : rest;
+    var sum=dot>=0? rest.slice(dot+1) : '';
+    if(sum && fnv(body)!==sum) return null;
+    try{
+      var payload=JSON.parse(b64urlDecode(body));
+      if(!payload || typeof payload!=='object') return null;
+      payload._legacy=isOld || !('memos' in payload);
+      return payload;
+    }catch(e){ return null; }
+  }
+  function uidList(setObj){
+    if(!setObj || typeof setObj!=='object') return [];
+    return Object.keys(setObj).filter(function(u){ return setObj[u]; }).sort();
+  }
+  function uidSet(list){
+    var out={};
+    if(Array.isArray(list)) list.forEach(function(u){
+      if(typeof u==='string' && u && u.length<=64) out[u]=1;
+    });
+    return out;
+  }
+  function collectState(){
+    var plan={}, audio={};
+    try{ plan=JSON.parse(localStorage.getItem('toeic_plan_settings')||'{}'); }catch(e){}
+    try{ audio=JSON.parse(localStorage.getItem('toeic_audio_settings')||'{}'); }catch(e){}
+    return {
+      v:2,
+      learned:uidList(PugToeic.learnedSet()),
+      starred:uidList(PugToeic.starredSet()),
+      coin:PugToeic.coin()|0,
+      streak:PugToeic.get(PugToeic.keys.streak,0)|0,
+      last:String(PugToeic.get(PugToeic.keys.last,'')||''),
+      best:PugToeic.get(PugToeic.keys.best,0)|0,
+      memos:loadMemos(),
+      plan:(plan&&typeof plan==='object')?plan:{},
+      audio:(audio&&typeof audio==='object')?audio:{}
+    };
+  }
+  function applyState(payload){
+    if(!payload || typeof payload!=='object') return false;
+    PugToeic.set(PugToeic.keys.learned, uidSet(payload.learned));
+    PugToeic.set(PugToeic.keys.starred, uidSet(payload.starred));
+    if(typeof payload.coin==='number') PugToeic.set(PugToeic.keys.coin, Math.max(0,payload.coin|0));
+    if(typeof payload.streak==='number') PugToeic.set(PugToeic.keys.streak, Math.max(0,payload.streak|0));
+    if(typeof payload.last==='string') PugToeic.set(PugToeic.keys.last, payload.last.slice(0,16));
+    if(typeof payload.best==='number') PugToeic.set(PugToeic.keys.best, Math.max(0,payload.best|0));
+    /* 旧形式（memos欠落）では既存メモを保持し、消さない */
+    if('memos' in payload) storeMemos(payload.memos);
+    if(payload.plan && typeof payload.plan==='object'){
+      try{ localStorage.setItem('toeic_plan_settings', JSON.stringify(payload.plan)); }catch(e){}
+    }
+    if(payload.audio && typeof payload.audio==='object'){
+      try{ localStorage.setItem('toeic_audio_settings', JSON.stringify(payload.audio)); }catch(e){}
+    }
+    return true;
+  }
+  /* 他サイト展開・検証用に共通部品として公開（メモ本文は含めない） */
+  window.PugCardMemo={
+    max:MEMO_MAX, maxCards:MEMO_MAX_CARDS, totalMax:MEMO_TOTAL_MAX,
+    sanitizeMemos:sanitizeMemos, loadMemos:loadMemos,
+    encodeCode:encodeCode, decodeCode:decodeCode,
+    collectState:collectState, applyState:applyState
+  };
+
+  var nowEl=document.getElementById('memo-now');
+  var input=document.getElementById('memo-input');
+  var saveBtn=document.getElementById('memo-save');
+  var delBtn=document.getElementById('memo-delete');
+  var countEl=document.getElementById('memo-count');
+  var totalEl=document.getElementById('memo-total');
+  if(!nowEl||!input||!saveBtn||!delBtn) return;
+
+  var badge=document.createElement('div');
+  badge.className='memo-badge'; badge.id='memo-badge';
+  badge.textContent='📝 メモあり'; badge.style.display='none';
+  var cardbox=document.querySelector('.cardbox');
+  if(cardbox) cardbox.appendChild(badge);
+
+  var currentUid=null, currentWord='', shownText='';
+  function renderMemo(){
+    var memos=loadMemos();
+    var text=currentUid? (memos[currentUid]||'') : '';
+    badge.style.display=text? '' : 'none';
+    if(!currentUid){
+      nowEl.innerHTML='<span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span>';
+      input.value=''; input.disabled=true; saveBtn.disabled=true; delBtn.disabled=true;
+    }else if(text){
+      nowEl.textContent='📝 '+text;
+      if(document.activeElement!==input || input.value===shownText) input.value=text;
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=false;
+    }else{
+      nowEl.innerHTML='<span class="memo-empty">このカードにはまだメモがありません。下に書いて保存できます。</span>';
+      if(document.activeElement!==input || input.value===shownText) input.value='';
+      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=true;
+    }
+    shownText=text;
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+    var n=Object.keys(memos).length;
+    totalEl.textContent=n? ('メモは全部で'+n+'枚のカードに付いています（最大'+MEMO_MAX_CARDS+'枚）。')
+                         : 'メモはまだありません。苦手なカードから付けるのがおすすめです。';
+  }
+  document.addEventListener('wb-card', function(e){
+    var d=e.detail;
+    currentUid=d? d.uid : null;
+    currentWord=d? (d.word||'') : '';
+    renderMemo();
+  });
+  input.addEventListener('input', function(){
+    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
+  });
+  saveBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var text=input.value.trim().slice(0, MEMO_MAX);
+    var memos=loadMemos();
+    if(!text){ PugToeic.toast('メモが空です。消すときは「メモを削除」を押してください'); return; }
+    if(!memos[currentUid] && Object.keys(memos).length>=MEMO_MAX_CARDS){
+      PugToeic.toast('メモは最大'+MEMO_MAX_CARDS+'枚までです。不要なメモを削除してください'); return;
+    }
+    var trial={}; for(var k in memos) trial[k]=memos[k]; trial[currentUid]=text;
+    if(Object.keys(sanitizeMemos(trial)).length!==Object.keys(trial).length){
+      PugToeic.toast('メモの合計が上限（'+MEMO_TOTAL_MAX+'字）に達しています'); return;
+    }
+    memos[currentUid]=text; storeMemos(memos);
+    PugToeic.toast('📝 メモを保存しました');
+    gaMemo('wordbook_memo_save',{});
+    renderMemo();
+  });
+  delBtn.addEventListener('click', function(){
+    if(!currentUid) return;
+    var memos=loadMemos();
+    if(!memos[currentUid]) return;
+    delete memos[currentUid]; storeMemos(memos);
+    input.value='';
+    PugToeic.toast('メモを削除しました');
+    gaMemo('wordbook_memo_delete',{});
+    renderMemo();
+  });
+
+  var outEl=document.getElementById('wb-code-out');
+  var inEl=document.getElementById('wb-code-in');
+  var msgEl=document.getElementById('wb-import-msg');
+  document.getElementById('wb-export').addEventListener('click', function(){
+    var code=encodeCode(collectState());
+    if(code.length>CODE_MAX){
+      outEl.value='';
+      msgEl.textContent='あいことばが長すぎるため発行できません。メモを減らしてください。';
+      return;
+    }
+    outEl.value=code;
+    msgEl.textContent='あいことばを表示しました（'+code.length+'字）。控えておくと復元できます。';
+    gaMemo('wordbook_aikotoba_export',{});
+  });
+  document.getElementById('wb-copy').addEventListener('click', function(){
+    if(!outEl.value){ msgEl.textContent='先に「あいことばを表示する」を押してください。'; return; }
+    outEl.select();
+    function done(){ msgEl.textContent='コピーしました。'; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(outEl.value).then(done, function(){
+        try{ document.execCommand('copy'); done(); }catch(e){}
+      });
+    }else{
+      try{ document.execCommand('copy'); done(); }catch(e){}
+    }
+  });
+  var armed=false, armTimer=null;
+  document.getElementById('wb-import').addEventListener('click', function(){
+    var btn=this;
+    var payload=decodeCode(inEl.value);
+    if(!payload){
+      msgEl.textContent='あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
+      return;
+    }
+    if(!armed){
+      armed=true; btn.textContent='もう一度押すと復元します（今の記録は置き換わります）';
+      armTimer=setTimeout(function(){ armed=false; btn.textContent='このあいことばで復元する'; }, 5000);
+      return;
+    }
+    clearTimeout(armTimer); armed=false; btn.textContent='このあいことばで復元する';
+    applyState(payload);
+    gaMemo('wordbook_aikotoba_import',{legacy:payload._legacy?1:0});
+    msgEl.textContent='復元しました。画面を読み直します…';
+    setTimeout(function(){ location.reload(); }, 600);
+  });
+  renderMemo();
+})();
+</script>
+<script>
 (function(){
   var ALL = window.TOEIC_CARDS || [];
   var PHRASE = window.TOEIC_PHRASE_CARDS || [];
@@ -775,256 +1026,6 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   });
   window.addEventListener('storage', renderPlan);
   renderPlan();
-})();
-</script>
-<script>
-/* ===== カードメモ＋あいことば（2026-12-13）: 保存キーは追加のみ toeic_card_memos ===== */
-(function(){
-  var MKEY='toeic_card_memos';
-  var MEMO_MAX=200, MEMO_MAX_CARDS=300, MEMO_TOTAL_MAX=20000, CODE_MAX=80000;
-  var PREFIX_NEW='TWB2-', PREFIX_OLD='TWB1-';
-
-  function gaMemo(name, extra){
-    try{
-      if(typeof window.gtag!=='function') return;
-      var p={site:location.hostname, host:location.hostname, page_path:location.pathname};
-      if(extra) for(var k in extra) p[k]=extra[k];
-      window.gtag('event', name, p);
-    }catch(e){}
-  }
-  function sanitizeMemos(obj){
-    var out={}, total=0, count=0;
-    if(!obj || typeof obj!=='object') return out;
-    var keys=Object.keys(obj).sort();
-    for(var i=0;i<keys.length;i++){
-      var uid=keys[i], text=obj[uid];
-      if(typeof uid!=='string' || !uid || uid.length>64) continue;
-      if(typeof text!=='string') continue;
-      text=text.trim().slice(0, MEMO_MAX);
-      if(!text) continue;
-      if(count>=MEMO_MAX_CARDS) break;
-      if(total+text.length>MEMO_TOTAL_MAX) continue;
-      out[uid]=text; total+=text.length; count++;
-    }
-    return out;
-  }
-  function loadMemos(){
-    try{ return sanitizeMemos(JSON.parse(localStorage.getItem(MKEY)||'{}')); }
-    catch(e){ return {}; }
-  }
-  function storeMemos(memos){
-    try{ localStorage.setItem(MKEY, JSON.stringify(sanitizeMemos(memos))); }catch(e){}
-  }
-  function fnv(str){
-    var h=0x811c9dc5;
-    for(var i=0;i<str.length;i++){ h^=str.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
-    return ('0000000'+h.toString(16)).slice(-8);
-  }
-  function b64urlEncode(str){
-    var bytes=new TextEncoder().encode(str), bin='';
-    bytes.forEach(function(b){ bin+=String.fromCharCode(b); });
-    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-  }
-  function b64urlDecode(s){
-    s=s.replace(/-/g,'+').replace(/_/g,'/');
-    while(s.length%4) s+='=';
-    var bin=atob(s), bytes=new Uint8Array(bin.length);
-    for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
-    return new TextDecoder().decode(bytes);
-  }
-  function encodeCode(payload){
-    var body=b64urlEncode(JSON.stringify(payload));
-    return PREFIX_NEW+body+'.'+fnv(body);
-  }
-  function decodeCode(code){
-    if(typeof code!=='string') return null;
-    code=code.trim().replace(/\s+/g,'');
-    var isNew=code.indexOf(PREFIX_NEW)===0, isOld=code.indexOf(PREFIX_OLD)===0;
-    if(!isNew && !isOld) return null;
-    var rest=code.slice(PREFIX_NEW.length), dot=rest.lastIndexOf('.');
-    var body=dot>=0? rest.slice(0,dot) : rest;
-    var sum=dot>=0? rest.slice(dot+1) : '';
-    if(sum && fnv(body)!==sum) return null;
-    try{
-      var payload=JSON.parse(b64urlDecode(body));
-      if(!payload || typeof payload!=='object') return null;
-      payload._legacy=isOld || !('memos' in payload);
-      return payload;
-    }catch(e){ return null; }
-  }
-  function uidList(setObj){
-    if(!setObj || typeof setObj!=='object') return [];
-    return Object.keys(setObj).filter(function(u){ return setObj[u]; }).sort();
-  }
-  function uidSet(list){
-    var out={};
-    if(Array.isArray(list)) list.forEach(function(u){
-      if(typeof u==='string' && u && u.length<=64) out[u]=1;
-    });
-    return out;
-  }
-  function collectState(){
-    var plan={}, audio={};
-    try{ plan=JSON.parse(localStorage.getItem('toeic_plan_settings')||'{}'); }catch(e){}
-    try{ audio=JSON.parse(localStorage.getItem('toeic_audio_settings')||'{}'); }catch(e){}
-    return {
-      v:2,
-      learned:uidList(PugToeic.learnedSet()),
-      starred:uidList(PugToeic.starredSet()),
-      coin:PugToeic.coin()|0,
-      streak:PugToeic.get(PugToeic.keys.streak,0)|0,
-      last:String(PugToeic.get(PugToeic.keys.last,'')||''),
-      best:PugToeic.get(PugToeic.keys.best,0)|0,
-      memos:loadMemos(),
-      plan:(plan&&typeof plan==='object')?plan:{},
-      audio:(audio&&typeof audio==='object')?audio:{}
-    };
-  }
-  function applyState(payload){
-    if(!payload || typeof payload!=='object') return false;
-    PugToeic.set(PugToeic.keys.learned, uidSet(payload.learned));
-    PugToeic.set(PugToeic.keys.starred, uidSet(payload.starred));
-    if(typeof payload.coin==='number') PugToeic.set(PugToeic.keys.coin, Math.max(0,payload.coin|0));
-    if(typeof payload.streak==='number') PugToeic.set(PugToeic.keys.streak, Math.max(0,payload.streak|0));
-    if(typeof payload.last==='string') PugToeic.set(PugToeic.keys.last, payload.last.slice(0,16));
-    if(typeof payload.best==='number') PugToeic.set(PugToeic.keys.best, Math.max(0,payload.best|0));
-    /* 旧形式（memos欠落）では既存メモを保持し、消さない */
-    if('memos' in payload) storeMemos(payload.memos);
-    if(payload.plan && typeof payload.plan==='object'){
-      try{ localStorage.setItem('toeic_plan_settings', JSON.stringify(payload.plan)); }catch(e){}
-    }
-    if(payload.audio && typeof payload.audio==='object'){
-      try{ localStorage.setItem('toeic_audio_settings', JSON.stringify(payload.audio)); }catch(e){}
-    }
-    return true;
-  }
-  /* 他サイト展開・検証用に共通部品として公開（メモ本文は含めない） */
-  window.PugCardMemo={
-    max:MEMO_MAX, maxCards:MEMO_MAX_CARDS, totalMax:MEMO_TOTAL_MAX,
-    sanitizeMemos:sanitizeMemos, loadMemos:loadMemos,
-    encodeCode:encodeCode, decodeCode:decodeCode,
-    collectState:collectState, applyState:applyState
-  };
-
-  var nowEl=document.getElementById('memo-now');
-  var input=document.getElementById('memo-input');
-  var saveBtn=document.getElementById('memo-save');
-  var delBtn=document.getElementById('memo-delete');
-  var countEl=document.getElementById('memo-count');
-  var totalEl=document.getElementById('memo-total');
-  if(!nowEl||!input||!saveBtn||!delBtn) return;
-
-  var badge=document.createElement('div');
-  badge.className='memo-badge'; badge.id='memo-badge';
-  badge.textContent='📝 メモあり'; badge.style.display='none';
-  var cardbox=document.querySelector('.cardbox');
-  if(cardbox) cardbox.appendChild(badge);
-
-  var currentUid=null, currentWord='';
-  function renderMemo(){
-    var memos=loadMemos();
-    var text=currentUid? (memos[currentUid]||'') : '';
-    badge.style.display=text? '' : 'none';
-    if(!currentUid){
-      nowEl.innerHTML='<span class="memo-empty">カードを選ぶと、ここにメモが表示されます。</span>';
-      input.value=''; input.disabled=true; saveBtn.disabled=true; delBtn.disabled=true;
-    }else if(text){
-      nowEl.textContent='📝 '+text;
-      if(document.activeElement!==input) input.value=text;
-      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=false;
-    }else{
-      nowEl.innerHTML='<span class="memo-empty">このカードにはまだメモがありません。下に書いて保存できます。</span>';
-      if(document.activeElement!==input) input.value='';
-      input.disabled=false; saveBtn.disabled=false; delBtn.disabled=true;
-    }
-    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
-    var n=Object.keys(memos).length;
-    totalEl.textContent=n? ('メモは全部で'+n+'枚のカードに付いています（最大'+MEMO_MAX_CARDS+'枚）。')
-                         : 'メモはまだありません。苦手なカードから付けるのがおすすめです。';
-  }
-  document.addEventListener('wb-card', function(e){
-    var d=e.detail;
-    currentUid=d? d.uid : null;
-    currentWord=d? (d.word||'') : '';
-    renderMemo();
-  });
-  input.addEventListener('input', function(){
-    countEl.textContent=input.value.length+' / '+MEMO_MAX+'字';
-  });
-  saveBtn.addEventListener('click', function(){
-    if(!currentUid) return;
-    var text=input.value.trim().slice(0, MEMO_MAX);
-    var memos=loadMemos();
-    if(!text){ PugToeic.toast('メモが空です。消すときは「メモを削除」を押してください'); return; }
-    if(!memos[currentUid] && Object.keys(memos).length>=MEMO_MAX_CARDS){
-      PugToeic.toast('メモは最大'+MEMO_MAX_CARDS+'枚までです。不要なメモを削除してください'); return;
-    }
-    var trial={}; for(var k in memos) trial[k]=memos[k]; trial[currentUid]=text;
-    if(Object.keys(sanitizeMemos(trial)).length!==Object.keys(trial).length){
-      PugToeic.toast('メモの合計が上限（'+MEMO_TOTAL_MAX+'字）に達しています'); return;
-    }
-    memos[currentUid]=text; storeMemos(memos);
-    PugToeic.toast('📝 メモを保存しました');
-    gaMemo('wordbook_memo_save',{});
-    renderMemo();
-  });
-  delBtn.addEventListener('click', function(){
-    if(!currentUid) return;
-    var memos=loadMemos();
-    if(!memos[currentUid]) return;
-    delete memos[currentUid]; storeMemos(memos);
-    input.value='';
-    PugToeic.toast('メモを削除しました');
-    gaMemo('wordbook_memo_delete',{});
-    renderMemo();
-  });
-
-  var outEl=document.getElementById('wb-code-out');
-  var inEl=document.getElementById('wb-code-in');
-  var msgEl=document.getElementById('wb-import-msg');
-  document.getElementById('wb-export').addEventListener('click', function(){
-    var code=encodeCode(collectState());
-    if(code.length>CODE_MAX){
-      outEl.value='';
-      msgEl.textContent='あいことばが長すぎるため発行できません。メモを減らしてください。';
-      return;
-    }
-    outEl.value=code;
-    msgEl.textContent='あいことばを表示しました（'+code.length+'字）。控えておくと復元できます。';
-    gaMemo('wordbook_aikotoba_export',{});
-  });
-  document.getElementById('wb-copy').addEventListener('click', function(){
-    if(!outEl.value){ msgEl.textContent='先に「あいことばを表示する」を押してください。'; return; }
-    outEl.select();
-    function done(){ msgEl.textContent='コピーしました。'; }
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(outEl.value).then(done, function(){
-        try{ document.execCommand('copy'); done(); }catch(e){}
-      });
-    }else{
-      try{ document.execCommand('copy'); done(); }catch(e){}
-    }
-  });
-  var armed=false, armTimer=null;
-  document.getElementById('wb-import').addEventListener('click', function(){
-    var btn=this;
-    var payload=decodeCode(inEl.value);
-    if(!payload){
-      msgEl.textContent='あいことばを読み取れませんでした。全文を貼り付けているか確認してください。';
-      return;
-    }
-    if(!armed){
-      armed=true; btn.textContent='もう一度押すと復元します（今の記録は置き換わります）';
-      armTimer=setTimeout(function(){ armed=false; btn.textContent='このあいことばで復元する'; }, 5000);
-      return;
-    }
-    clearTimeout(armTimer); armed=false; btn.textContent='このあいことばで復元する';
-    applyState(payload);
-    gaMemo('wordbook_aikotoba_import',{legacy:payload._legacy?1:0});
-    msgEl.textContent='復元しました。画面を読み直します…';
-    setTimeout(function(){ location.reload(); }, 600);
-  });
-  renderMemo();
 })();
 </script>
 
