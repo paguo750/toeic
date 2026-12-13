@@ -56,6 +56,7 @@
 - [TOEICスコアが伸びない原因と見直し方｜失点の内訳から直す](https://toeic.pug-o.jp/column/score-plateau.html): TOEICスコアが伸びないときは、勉強量より失点の内訳（単語・文法・聞き取り・時間不足）の特定が先です。リスニングとリーディングの差、復習の仕方、目標帯の単語の抜けを点検する手順を整理しています。
 - [TOEIC就活・転職で求められるスコアの目安｜企業調査の数字で読む](https://toeic.pug-o.jp/column/career-score.html): 企業が社員に期待するTOEICスコアは新入社員550点・中途社員580点・海外部門705点（IIBC英語活用実態調査2022）。採用でスコアを要件・参考にする企業は73.6%という調査結果と、目標の置き方を整理しています。
 - [TOEICリスニングが聞き取れない理由｜音・単語・速度の点検](https://toeic.pug-o.jp/column/listening-cannot-hear.html): TOEICリスニングが聞き取れない原因は、単語を知らない、音のつながり（連結・脱落）に慣れていない、処理速度が追いつかない、の3つに分かれます。Part1〜4ごとの点検と、場面単語・先読みの直し方を整理しています。
+- [年末年始の挨拶 英語 ビジネス｜休業案内・不在通知フレーズ](https://toeic.pug-o.jp/column/year-end-phrases.html): 年末年始のビジネス英語フレーズを、年末の挨拶、休業案内・不在通知、年始の再開連絡の場面別に整理。Happy holidaysとMerry Christmasの使い分け、closed・resume・in observance ofなどTOEIC Part7の案内文で読む表現もまとめています。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
