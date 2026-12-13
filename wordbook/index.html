@@ -90,6 +90,28 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
   .wb-modes select{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
   .slider-row{color:#ffab91}.fs-note{color:#c9a8a8}
 }
+
+.audio-panel{background:#ffffff;color:#2b1a1a;border:2px solid #c62828;border-radius:14px;padding:12px;margin:12px 0}
+.audio-panel h2{font-size:1.05rem;margin:0 0 8px;color:#8e1414}
+.audio-modes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.audio-modes button{background:#fdf3f3;color:#8e1414;border:2px solid #c62828;border-radius:12px;padding:12px 4px;font-size:.98rem;font-weight:900;cursor:pointer}
+.audio-modes button[aria-pressed="true"]{background:#8e1414;color:#fff}
+.audio-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:8px 0}
+.audio-row button{background:#c62828;color:#fff;border:none;border-radius:999px;padding:12px 18px;font-size:1rem;font-weight:900;cursor:pointer}
+.audio-row button.sub{background:#ffffff;color:#8e1414;border:2px solid #c62828}
+.audio-row label{font-weight:800;color:#8e1414}
+.audio-row select{font-size:1rem;padding:8px;border-radius:10px;border:1px solid #e8cccc;background:#fff;color:#2b1a1a}
+.audio-note{text-align:center;font-size:.85rem;color:#6e5656;margin:6px 0 0}
+@media (prefers-color-scheme:dark){
+  .audio-panel{background:#2a1a1a;color:#f7e8e8;border-color:#ef5350}
+  .audio-panel h2{color:#ffab91}
+  .audio-modes button{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .audio-modes button[aria-pressed="true"]{background:#8e1414;color:#fff}
+  .audio-row button.sub{background:#2a1a1a;color:#ffab91;border-color:#ef5350}
+  .audio-row label{color:#ffab91}
+  .audio-row select{background:#2a1a1a;color:#f7e8e8;border-color:#523333}
+  .audio-note{color:#c9a8a8}
+}
 </style></head>
 <body class="has-switchbar">
 <header class="hb hb--toeic">
@@ -101,7 +123,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <div class="wb-wrap">
 <p class="breadcrumb"><a href="/">トップ</a> › ⭐︎自作単語帳</p>
 <h1>⭐︎自作単語帳｜TOEIC単語を無料で覚える</h1>
-<p class="lead">500点を土台に100点刻みで積み増すTOEIC頻出語2,520枚を、表（英単語＋発音記号）⇔裏（訳＋品詞）でめくって覚える単語帳です。目標点数を選ぶと、そこまでの累積セットで勉強できます。上乗せ分だけ・場面別にも切り替えられます。必要なカードに★を付けて自分専用の単語帳に集められます。単語カードに加え、会議・メール・契約・出張・人事・財務の場面別フレーズもカードで覚えられます（目標点数までの累積単語セットとは別セットです）。無料・登録不要、学習記録はこの端末の中だけに保存されます。</p>
+<p class="lead">500点を土台に100点刻みで積み増すTOEIC頻出語2,520枚を、表（英単語＋発音記号）⇔裏（訳＋品詞）でめくって覚える単語帳です。目標点数を選ぶと、そこまでの累積セットで勉強できます。上乗せ分だけ・場面別にも切り替えられます。必要なカードに★を付けて自分専用の単語帳に集められます。単語カードに加え、会議・メール・契約・出張・人事・財務の場面別フレーズもカードで覚えられます（目標点数までの累積単語セットとは別セットです）。音声読み上げ・聞き流し・聞き取りモードつき。無料・登録不要、学習記録はこの端末の中だけに保存されます。</p>
 <div class="wb-status"><span class="coin-big">🪙 <span data-coin>0</span>コイン</span><span>連続<span data-streak>0</span>日</span><span class="coin-hint">裏面+1／覚えた+2／完走+5／今日のミッション+10</span></div>
 <div class="wb-modes"><label for="set-select"><strong>セットを選ぶ</strong></label><select id="set-select" aria-label="単語セット"></select></div>
 <div class="set-links"><a href="/wordbook/?set=target500">🎯目標500点（累積540枚）</a><a href="/wordbook/?set=target600">🎯目標600点（累積1,080枚）</a><a href="/wordbook/?set=target700">🎯目標700点（累積1,620枚）</a><a href="/wordbook/?set=target800">🎯目標800点（累積2,160枚）</a><a href="/wordbook/?set=target900">🎯目標900点（累積2,520枚）</a><a href="/wordbook/?set=scene-meeting">会議</a><a href="/wordbook/?set=scene-mail">メール</a><a href="/wordbook/?set=scene-contract">契約</a><a href="/wordbook/?set=scene-travel">出張</a><a href="/wordbook/?set=scene-hr">人事</a><a href="/wordbook/?set=scene-finance">財務</a><a href="/wordbook/?set=phrase-all">場面別フレーズ</a><a href="/wordbook/?set=starred">⭐︎自作単語帳</a><a href="/wordbook/add/">＋ 単語帳に追加する</a></div>
@@ -132,6 +154,25 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <label><input type="checkbox" id="opt-shuffle"> シャッフル</label>
 <label><input type="checkbox" id="opt-reverse"> 逆転（訳→英単語）</label>
 </div>
+<div class="audio-panel" id="audio-panel">
+<h2>🔊 音声で覚える</h2>
+<div class="audio-modes" role="group" aria-label="音声モード">
+<button type="button" id="mode-normal" aria-pressed="true">通常</button>
+<button type="button" id="mode-flow" aria-pressed="false">🎧 聞き流し</button>
+<button type="button" id="mode-listen" aria-pressed="false">👂 聞き取り</button>
+</div>
+<div class="audio-row">
+<button type="button" id="audio-speak">🔊 読み上げ</button>
+<button type="button" id="audio-flow-toggle" class="sub">▶ 聞き流し開始</button>
+<button type="button" id="audio-replay" class="sub">↻ もう一度聞く</button>
+</div>
+<div class="audio-row">
+<label>速度 <select id="audio-rate" aria-label="読み上げ速度"><option value="0.7">ゆっくり 0.7</option><option value="0.85">0.85</option><option value="1" selected>標準 1.0</option><option value="1.15">1.15</option><option value="1.3">速い 1.3</option></select></label>
+<label>間隔 <select id="audio-gap" aria-label="カードの間隔"><option value="400">短い</option><option value="900" selected>標準</option><option value="1800">長い</option></select></label>
+<label><input type="checkbox" id="audio-repeat"> 繰り返し</label>
+</div>
+<p class="audio-note" id="audio-note">聞き流しは英単語→意味を自動で読み上げて次へ進みます。聞き取りは音声だけ聞いて意味を思い出し、「答えを見る」で確認します。音声は端末の読み上げ機能を使います（無料）。画面を消すと止まる端末もあります。</p>
+</div>
 <p id="wb-progress" style="text-align:center;font-weight:700"></p>
 </div>
 <div class="wb-guide">
@@ -142,6 +183,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <li>「まだ」は未習得のまま次へ、「覚えた」は習得として記録します。未習得のみ表示とシャッフル、訳から英単語を思い出す逆転モードも使えます。</li>
 <li>下のスライダーをドラッグすると好きな位置へ移動できます。</li>
 <li>コインは<a href="/game/">スコアの階段</a>のミニ模試で使えます。覚えた範囲は<a href="/drill/">一問一答ドリル</a>で○×確認をどうぞ。</li>
+<li>🔊音声：聞き流しモードは英単語→意味を自動読み上げして通勤中にも回せます（速度・間隔・繰り返し調整可）。聞き取りモードは音声だけ聞いて意味を答えるリスニングの入口です。</li>
 <li>場面別フレーズは<a href="/wordbook/?set=phrase-all">場面別フレーズセット</a>で、帯別・場面別にも切り替えられます。一覧は<a href="/words/phrases.html">場面別フレーズカード一覧</a>、解説は<a href="/study/phrases.html">ビジネス英語フレーズ</a>へどうぞ。</li>
 </ol>
 </div>
@@ -345,6 +387,170 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     else if(e.key==='ArrowLeft') go(-1);
     else if(e.key===' '){ e.preventDefault(); flip(); }
   });
+
+  /* ===== 音声（2026-12-13）: 読み上げ・聞き流し・聞き取り。SpeechSynthesis（無料・端末標準）。保存キーは追加のみ toeic_audio_settings。 ===== */
+  var audioMode='normal', flowPlaying=false, flowToken=0, wakeLock=null, keepAlive=null;
+  var AKEY='toeic_audio_settings';
+  function audioSettings(){ try{ return JSON.parse(localStorage.getItem(AKEY)||'{}'); }catch(e){ return {}; } }
+  function saveAudioSettings(){ try{ localStorage.setItem(AKEY, JSON.stringify({
+    rate:document.getElementById('audio-rate').value, gap:document.getElementById('audio-gap').value,
+    repeat:document.getElementById('audio-repeat').checked })); }catch(e){} }
+  (function(){ var st=audioSettings();
+    if(st.rate) document.getElementById('audio-rate').value=st.rate;
+    if(st.gap) document.getElementById('audio-gap').value=st.gap;
+    if(st.repeat) document.getElementById('audio-repeat').checked=true;
+  })();
+  function pickVoice(lang){
+    if(!('speechSynthesis' in window)) return null;
+    var vs=speechSynthesis.getVoices()||[];
+    for(var i=0;i<vs.length;i++){ if(vs[i].lang && vs[i].lang.toLowerCase().indexOf(lang)===0) return vs[i]; }
+    return null;
+  }
+  if('speechSynthesis' in window && speechSynthesis.onvoiceschanged!==undefined){
+    speechSynthesis.onvoiceschanged=function(){ pickVoice('en'); pickVoice('ja'); };
+  }
+  function speak(text, lang, token, done){
+    if(!('speechSynthesis' in window) || !text){ if(done) done(); return; }
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang = lang==='ja' ? 'ja-JP' : 'en-US';
+    var v=pickVoice(lang); if(v){ try{ u.voice=v; }catch(e){} }
+    u.rate = parseFloat(document.getElementById('audio-rate').value)||1;
+    var called=false;
+    function fin(){ if(called) return; called=true; if(token===flowToken && done) done(); }
+    u.onend=fin; u.onerror=fin;
+    speechSynthesis.speak(u);
+    /* onend が来ない端末向けの保険 */
+    setTimeout(fin, Math.max(2500, text.length*450/(u.rate||1)));
+  }
+  function stopSpeech(){ flowToken++; if('speechSynthesis' in window) speechSynthesis.cancel(); }
+  function jaForSpeech(c){ return (c.ja||'').replace(/[；;]/g,'、'); }
+  function speakCard(c, token, done){
+    speak(c.word,'en',token,function(){
+      setTimeout(function(){ if(token!==flowToken) return;
+        speak(jaForSpeech(c),'ja',token,done);
+      }, 350);
+    });
+  }
+  function requestWake(){
+    try{ if('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function(w){ wakeLock=w; }).catch(function(){}); }catch(e){}
+  }
+  function releaseWake(){ try{ if(wakeLock) wakeLock.release(); }catch(e){} wakeLock=null; }
+  document.addEventListener('visibilitychange', function(){
+    if(flowPlaying && document.visibilityState==='visible'){ requestWake();
+      if('speechSynthesis' in window && speechSynthesis.paused) speechSynthesis.resume(); }
+  });
+  function setMediaSession(c){
+    try{
+      if('mediaSession' in navigator){
+        navigator.mediaSession.metadata=new MediaMetadata({title:c?c.word:'聞き流し', artist:'ぱぐおTOEIC 単語帳', album:sel.options[sel.selectedIndex].text});
+        navigator.mediaSession.setActionHandler('pause', function(){ stopFlow('media'); });
+        navigator.mediaSession.setActionHandler('play', function(){ startFlow(); });
+        navigator.mediaSession.setActionHandler('nexttrack', function(){ if(flowPlaying){ stopSpeech(); idx=Math.min(idx+1,deck.length-1); flowStep(); } });
+        navigator.mediaSession.setActionHandler('previoustrack', function(){ if(flowPlaying){ stopSpeech(); idx=Math.max(idx-1,0); flowStep(); } });
+      }
+    }catch(e){}
+  }
+  function flowStep(){
+    if(!flowPlaying) return;
+    var c=current();
+    if(!c){ stopFlow('end'); return; }
+    flipped=false; render(); setMediaSession(c);
+    var token=++flowToken;
+    speak(c.word,'en',token,function(){
+      setTimeout(function(){ if(token!==flowToken||!flowPlaying) return;
+        flipped=true; render();
+        speak(jaForSpeech(c),'ja',token,function(){
+          var gap=parseInt(document.getElementById('audio-gap').value,10)||900;
+          setTimeout(function(){ if(token!==flowToken||!flowPlaying) return;
+            if(idx>=deck.length-1){
+              gaFs('wordbook_flow_complete',{set_id:sel.value,total:deck.length});
+              if(document.getElementById('audio-repeat').checked){ idx=0; flowStep(); }
+              else stopFlow('end');
+            }else{ idx++; flowStep(); }
+          }, gap);
+        });
+      }, 350);
+    });
+  }
+  function startFlow(){
+    if(!deck.length){ PugToeic.toast('カードがありません'); return; }
+    if(!('speechSynthesis' in window)){ PugToeic.toast('この端末では音声読み上げが使えません'); return; }
+    setAudioMode('flow');
+    flowPlaying=true;
+    document.getElementById('audio-flow-toggle').textContent='⏸ 聞き流し停止';
+    requestWake();
+    clearInterval(keepAlive);
+    keepAlive=setInterval(function(){ if(flowPlaying && 'speechSynthesis' in window && speechSynthesis.paused) speechSynthesis.resume(); }, 5000);
+    gaFs('wordbook_audio_play',{mode:'flow',set_id:sel.value});
+    flowStep();
+  }
+  function stopFlow(why){
+    if(flowPlaying) gaFs('wordbook_audio_stop',{mode:'flow',set_id:sel.value});
+    flowPlaying=false; stopSpeech(); releaseWake(); clearInterval(keepAlive);
+    document.getElementById('audio-flow-toggle').textContent='▶ 聞き流し開始';
+    if(why==='end') PugToeic.toast('聞き流しが終わりました');
+  }
+  function setAudioMode(m){
+    if(m!=='flow' && flowPlaying) stopFlow('mode');
+    audioMode=m;
+    ['normal','flow','listen'].forEach(function(k){
+      document.getElementById('mode-'+k).setAttribute('aria-pressed', k===m?'true':'false');
+    });
+    flipped=false; render();
+    if(m==='listen'){
+      gaFs('wordbook_listening_start',{set_id:sel.value});
+      var c=current(); if(c){ var t=++flowToken; speak(c.word,'en',t,null); }
+    }
+  }
+  document.getElementById('mode-normal').addEventListener('click', function(){ stopSpeech(); setAudioMode('normal'); });
+  document.getElementById('mode-flow').addEventListener('click', function(){ setAudioMode('flow'); });
+  document.getElementById('mode-listen').addEventListener('click', function(){ stopSpeech(); setAudioMode('listen'); });
+  document.getElementById('audio-flow-toggle').addEventListener('click', function(){
+    if(flowPlaying) stopFlow('button'); else startFlow();
+  });
+  document.getElementById('audio-speak').addEventListener('click', function(){
+    var c=current(); if(!c) return;
+    stopSpeech(); var t=++flowToken;
+    gaFs('wordbook_audio_play',{mode:audioMode,set_id:sel.value});
+    speakCard(c,t,null);
+  });
+  document.getElementById('audio-replay').addEventListener('click', function(){
+    var c=current(); if(!c) return;
+    stopSpeech(); var t=++flowToken;
+    gaFs('wordbook_audio_play',{mode:'replay',set_id:sel.value});
+    speak(c.word,'en',t,null);
+  });
+  ['audio-rate','audio-gap','audio-repeat'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', saveAudioSettings);
+  });
+  /* 聞き取りモードでは答えを見るまで英単語・訳を隠す（render を包む） */
+  var _render=render;
+  render=function(){
+    _render();
+    if(audioMode==='listen' && !flipped && current()){
+      el.main.textContent='🎧 聞き取って意味を思い出そう'; el.main.className='back';
+      el.sub.textContent='「↻ もう一度聞く」で再生／「答えを見る」で確認';
+      el.hint.textContent='';
+    }
+  };
+  /* 聞き取りの判定を計測（既存の まだ/覚えた に追加） */
+  document.getElementById('btn-mada').addEventListener('click', function(){
+    if(audioMode==='listen') gaFs('wordbook_listening_answer',{result:'incorrect',set_id:sel.value});
+  });
+  document.getElementById('btn-oboeta').addEventListener('click', function(){
+    if(audioMode==='listen') gaFs('wordbook_listening_answer',{result:'correct',set_id:sel.value});
+  });
+  ['btn-mada','btn-oboeta','btn-next','btn-prev'].forEach(function(id){
+    document.getElementById(id).addEventListener('click', function(){
+      if(audioMode!=='listen') return;
+      setTimeout(function(){ var c=current(); if(c && !flipped){ var t=++flowToken; speak(c.word,'en',t,null); } }, 60);
+    });
+  });
+  /* セット変更・手動移動で聞き流しを止める */
+  sel.addEventListener('change', function(){ if(flowPlaying) stopFlow('set'); });
+  document.getElementById('btn-prev').addEventListener('click', function(){ if(flowPlaying) stopFlow('nav'); });
+  document.getElementById('btn-next').addEventListener('click', function(){ if(flowPlaying) stopFlow('nav'); });
+
   buildDeck(false); gaFs('wordbook_open',{set_id:sel.value});
 })();
 </script>
