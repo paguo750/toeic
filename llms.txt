@@ -58,6 +58,7 @@
 - [TOEICリスニングが聞き取れない理由｜音・単語・速度の点検](https://toeic.pug-o.jp/column/listening-cannot-hear.html): TOEICリスニングが聞き取れない原因は、単語を知らない、音のつながり（連結・脱落）に慣れていない、処理速度が追いつかない、の3つに分かれます。Part1〜4ごとの点検と、場面単語・先読みの直し方を整理しています。
 - [年末年始の挨拶 英語 ビジネス｜休業案内・不在通知フレーズ](https://toeic.pug-o.jp/column/year-end-phrases.html): 年末年始のビジネス英語フレーズを、年末の挨拶、休業案内・不在通知、年始の再開連絡の場面別に整理。Happy holidaysとMerry Christmasの使い分け、closed・resume・in observance ofなどTOEIC Part7の案内文で読む表現もまとめています。
 - [TOEIC直前1週間の勉強法｜12月19日試験までの過ごし方と前日準備](https://toeic.pug-o.jp/column/last-week-study.html): 2026年12月19日（土）のTOEIC L&R公開テストまで残り5日。直前1週間は新しい教材を増やさず、苦手語の復習・時間配分の確認・前日の持ち物準備に絞るのが基本です。1月10日・1月24日受験の逆算と、2月14日回の申込締切（1月7日15時）も整理しています。
+- [TOEIC 2ヶ月 勉強計画｜2月14日試験・申込締切1月7日15時から逆算](https://toeic.pug-o.jp/column/two-month-plan-feb14.html): 2026年12月15日から2027年2月14日（日）のTOEIC L&R公開テストまでは61日。インターネット申込の締切は1月7日（木）15時で、12月19日回のデジタル公式認定証発行日（1月8日）の前日です。年末年始を挟む2ヶ月の配分と、3月6日回との選び分けを整理しています。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
