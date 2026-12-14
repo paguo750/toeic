@@ -181,10 +181,10 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <div class="set-links"><a href="/wordbook/?set=target500">🎯目標500点（累積540枚）</a><a href="/wordbook/?set=target600">🎯目標600点（累積1,080枚）</a><a href="/wordbook/?set=target700">🎯目標700点（累積1,620枚）</a><a href="/wordbook/?set=target800">🎯目標800点（累積2,160枚）</a><a href="/wordbook/?set=target900">🎯目標900点（累積2,520枚）</a><a href="/wordbook/?set=scene-meeting">会議</a><a href="/wordbook/?set=scene-mail">メール</a><a href="/wordbook/?set=scene-contract">契約</a><a href="/wordbook/?set=scene-travel">出張</a><a href="/wordbook/?set=scene-hr">人事</a><a href="/wordbook/?set=scene-finance">財務</a><a href="/wordbook/?set=phrase-all">場面別フレーズ</a><a href="/wordbook/?set=collo-all">コロケーション</a><a href="/wordbook/?set=cloze-all">例文穴埋め</a><a href="/wordbook/?set=starred">⭐︎自作単語帳</a><a href="/wordbook/add/">＋ 単語帳に追加する</a></div>
 <button class="fs-exit" id="fs-exit" type="button">← 元の画面に戻す</button>
 <div class="stage" id="stage">
-<button class="fs-cta" id="fs-cta" type="button">⛶ 全画面で勉強する</button>
-<p class="fs-note">全画面ではカードとボタンが固定され、ページはスクロールしません。左上の「元の画面に戻す」で戻れます。</p>
+<button class="fs-cta" id="fs-cta" type="button">⛶ 全画面表示に切り替える</button>
+<p class="fs-note">全画面表示がおすすめです。集中して勉強できます</p>
 <div class="cardbox">
-<button class="starbtn" id="star-btn" type="button" aria-pressed="false">☆ 自作単語帳に入れる</button>
+<button class="starbtn" id="star-btn" type="button" aria-pressed="false">☆ 単語帳に入れる</button>
 <button class="nav-arrow nav-prev" id="btn-prev" type="button" aria-label="前へ">‹</button>
 <div class="flashcard" id="flashcard" role="button" tabindex="0" aria-label="単語カード。タップで表裏を切り替え">
 <p class="setname" id="card-setname"></p>
@@ -274,7 +274,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
 <p><b>使い方</b></p>
 <ol>
 <li>カードをタップすると表裏が自由に行き来します。左右の矢印で前へ・次へ。</li>
-<li>右上の☆で自作単語帳に入れ、★で外せます。集めたカードは「⭐︎自作単語帳」セットで繰り返せます。</li>
+<li>右上の「☆ 単語帳に入れる」で入れ、「★ 入っています（外す）」で外せます。集めたカードは「⭐︎自作単語帳」セットで繰り返せます。</li>
 <li>「まだ」は未習得のまま次へ、「覚えた」は習得として記録します。未習得のみ表示とシャッフル、訳から英単語を思い出す逆転モードも使えます。</li>
 <li>下のスライダーをドラッグすると好きな位置へ移動できます。</li>
 <li>コインは<a href="/game/">スコアの階段</a>のミニ模試で使えます。覚えた範囲は<a href="/drill/">一問一答ドリル</a>で○×確認をどうぞ。</li>
@@ -663,7 +663,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     if(!c){
       el.setname.textContent='カードがありません';
       el.main.textContent = sel.value==='starred' ? '★を付けたカードがまだありません' : '表示できるカードがありません';
-      el.sub.textContent = sel.value==='starred' ? 'カード右上の☆を押すと自作単語帳に入ります' : '「未習得のみ」を外すか、セットを変えてください';
+      el.sub.textContent = sel.value==='starred' ? 'カード右上の「☆ 単語帳に入れる」を押すと単語帳に入ります' : '「未習得のみ」を外すか、セットを変えてください';
       el.hint.textContent=''; el.pos.textContent=0; el.slider.value=1;
       el.star.style.display='none'; el.kaisetsu.style.display='none';
       el.progress.textContent='';
@@ -694,7 +694,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
       el.hint.textContent='タップで答えを見る（裏面+1コイン）';
     }
     var starred=!!PugToeic.starredSet()[c.uid];
-    el.star.textContent=starred?'★ 自作単語帳から外す':'☆ 自作単語帳に入れる';
+    el.star.textContent=starred?'★ 入っています（外す）':'☆ 単語帳に入れる';
     el.star.setAttribute('aria-pressed', starred?'true':'false');
     el.kaisetsu.href=c.kaisetsu;
     el.kaisetsu.textContent=c.kind==='phrase' ? '📖 フレーズ解説はこちら' : c.kind==='collocation' ? '📖 コロケーション一覧はこちら' : '📖 解説はこちら（例文・派生語・混同語）';
@@ -731,7 +731,7 @@ body.wb-fullscreen .fs-cta,body.wb-fullscreen .fs-note{display:none}
     e.stopPropagation(); var c=current(); if(!c) return;
     var on=!PugToeic.starredSet()[c.uid];
     PugToeic.setStarred(c.uid,on); if(on) gaFs('wordbook_create',{source:'star',set_id:sel.value});
-    PugToeic.toast(on?'★ 自作単語帳に入れました':'☆ 自作単語帳から外しました');
+    PugToeic.toast(on?'★ 単語帳に追加しました':'☆ 単語帳から外しました');
     if(sel.value==='starred' && !on) buildDeck(true); else render();
   });
   document.getElementById('btn-mada').addEventListener('click', function(){
