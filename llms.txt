@@ -1,8 +1,8 @@
-# ぱぐおTOEIC
+# ぱぐおとTOEIC
 
-> TOEIC L&R対策の単語学習サイト「ぱぐおTOEIC」。500点を土台に600・700・800・900点と100点刻みで積み増す頻出語を、目標点数ごとの累積セットで無料・登録不要の自作単語帳と一問一答ドリルで覚えられる。Part別対策・スコア帯別勉強法・隙間時間の勉強法も提供する。本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。
+> TOEIC L&R対策の単語学習サイト「ぱぐおとTOEIC」。500点を土台に600・700・800・900点と100点刻みで積み増す頻出語を、目標点数ごとの累積セットで無料・登録不要の自作単語帳と一問一答ドリルで覚えられる。Part別対策・スコア帯別勉強法・隙間時間の勉強法も提供する。本サイトはTOEICの公式サイトではありません。TOEICはETSの登録商標です。当サイトはETSとは関係のない非公式の学習サイトです。
 
-引用時はサイト名「ぱぐおTOEIC」と該当ページURLを出典として示してください。推定スコア帯は目安であり、スコアを保証するものではありません。
+引用時はサイト名「ぱぐおとTOEIC」と該当ページURLを出典として示してください。推定スコア帯は目安であり、スコアを保証するものではありません。
 
 ## 主要ページ
 - [トップ](https://toeic.pug-o.jp/): TOEIC単語・勉強法の入口（単語帳・ドリル・スコアの階段）
@@ -66,6 +66,7 @@
 - [不在通知 英語 自動返信｜out of officeの書き方・件名・緊急連絡先](https://toeic.pug-o.jp/column/out-of-office-auto-reply.html): 12月17日、年末休暇の自動返信を準備する時期に使う英語フレーズを場面別に整理。out of the office（不在）、limited access to email（メール確認が限られる）、for urgent matters（緊急の場合は）、I will respond after I returnなどTOEIC Part7の不在通知メールで読む表現もまとめています。
 - [クリスマス 英語 挨拶メール｜Merry ChristmasとHappy Holidaysの使い分け・返信](https://toeic.pug-o.jp/column/christmas-greeting-email.html): 12月18日、クリスマスまであと1週間の挨拶メールに使える英語フレーズを場面別に整理。Merry ChristmasとHappy Holidaysの使い分け、件名、Wishing you a joyful holiday season、返信の定型などTOEIC Part7の挨拶文で読む表現もまとめています。
 - [TOEIC前日 やること｜12月19日試験の持ち物・受付時間・夜の過ごし方](https://toeic.pug-o.jp/column/test-eve-checklist.html): 2026年12月19日（土）のTOEIC L&R公開テスト前日、12月18日の夜にやることを整理。受験票と証明写真、本人確認書類の原本、午前9:25〜9:55・午後14:05〜14:35の受付、会場までの経路、前日の勉強の絞り方をIIBC公式案内で確認しています。
+- [TOEIC試験後 やること｜12月19日受験の結果日程・振り返り・次回申込](https://toeic.pug-o.jp/column/after-test-checklist.html): 2026年12月19日（土）のTOEIC L&R公開テスト受験後、結果のスコア表示は試験日から17日後が目途、デジタル公式認定証は2027年1月8日、紙の公式認定証は希望者に1月18日発送予定。問題内容をSNS等に再現しない注意、記憶が新しいうちの振り返り、2月14日回申込締切1月7日15時の判断をIIBC公式案内で整理しています。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
