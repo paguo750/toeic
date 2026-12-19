@@ -45,6 +45,11 @@
 - [TOEIC リーディング 時間配分｜Part5・6・7を時間内に解く進め方](https://toeic.pug-o.jp/study/reading.html): TOEICリーディングの時間配分の考え方を、Part5の即答・Part6の流れ読み・Part7のスキャニングと文書セットごとの目安から解説。無料単語帳とPart別対策への導線つき。
 - [TOEIC 文法 基礎｜Part5頻出の品詞・前置詞・接続詞と定型句](https://toeic.pug-o.jp/study/grammar.html): TOEIC文法の基礎を、Part5頻出の品詞問題・前置詞と定型句・接続詞と接続副詞・動詞の形から整理。無料単語帳・一問一答ドリル・Part5対策への導線つき。
 - [ビジネス英語フレーズ｜メール・会議・契約・出張で使うTOEIC頻出表現](https://toeic.pug-o.jp/study/phrases.html): ビジネス英語フレーズを、メール・会議・契約・出張・人事・財務の6場面から整理。場面ごとの使い分け・言い換え・注意点と、TOEIC頻出の定型表現、場面別フレーズドリル・単語帳への導線つき。
+- [TOEIC リスニング 対策 500点](https://toeic.pug-o.jp/study/listening-500.html): 500点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
+- [TOEIC リスニング 対策 600点](https://toeic.pug-o.jp/study/listening-600.html): 600点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
+- [TOEIC リスニング 対策 700点](https://toeic.pug-o.jp/study/listening-700.html): 700点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
+- [TOEIC リスニング 対策 800点](https://toeic.pug-o.jp/study/listening-800.html): 800点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
+- [TOEIC リスニング 対策 900点](https://toeic.pug-o.jp/study/listening-900.html): 900点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
 - [TOEICコラム](https://toeic.pug-o.jp/column/): 申込・平均点・履歴書・伸び悩みなど勉強法以外の読み物
 - [TOEICは何点から履歴書に書ける？550点・600点の目安と書き方](https://toeic.pug-o.jp/column/resume-score.html): TOEICを履歴書に書く点数の目安を、IIBCの企業調査（新入社員への期待平均550点）と公開テスト平均から整理。書くときの表記（試験名・点数・受験年月・公開/IPの別）と、点数が足りないときの次の一手もまとめています。
 - [TOEIC平均点とスコア分布｜公開テスト平均616点の読み方](https://toeic.pug-o.jp/column/average-score.html): TOEIC L&R公開テストの平均は2025年度616点（リスニング337点・リーディング279点）。IPテスト平均492点との違い、50点刻みのスコア分布で自分の位置を読む方法、レベルC・B・Aの区切りをIIBC公表データで整理しています。
