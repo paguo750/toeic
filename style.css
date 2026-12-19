@@ -1,4 +1,4 @@
-/* ぱぐおTOEIC（toeic.pug-o.jp）スタイル テーマカラー：#c62828 / 濃 #8e1414 */
+/* ぱぐおとTOEIC（toeic.pug-o.jp）スタイル テーマカラー：#c62828 / 濃 #8e1414 */
 :root{--accent:#c62828;--accent-deep:#8e1414;--bg:#fdf3f3;--surface:#ffffff;--ink:#2b1a1a;--muted:#6e5656;--border:#e8cccc}
 *{box-sizing:border-box}
 body{margin:0;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
@@ -248,3 +248,10 @@ body.has-switchbar{padding-bottom:148px}
   .top3-subnav a{background:#2a1a1a;border-color:#523333;color:#ffab91}
   .top3-subnav small{color:#c9a8a8}
 }
+
+/* affiliate-box (2026-12-19): 明背景には濃文字を明示（ダークモード対策） */
+.affiliate-box{background:#fdf6e9;color:#333;border:1px solid #e8d9b8;border-radius:12px;padding:16px 18px;margin:24px 0}
+.affiliate-box h2{color:#333;margin:4px 0 8px;border-bottom:none}
+.affiliate-box p{color:#444}
+.affiliate-box a{color:#8e1414;font-weight:700}
+.pr-badge{display:inline-block;background:#8a6a3b;color:#fff;font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px}

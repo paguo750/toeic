@@ -1,4 +1,4 @@
-/* ぱぐおTOEIC 共通（コイン・ストリーク・今日のミッション） */
+/* ぱぐおとTOEIC 共通（コイン・ストリーク・今日のミッション） */
 window.PugToeic = (function(){
   var K = {coin:'toeic_coin', streak:'toeic_streak', last:'toeic_last_day',
            mission:'toeic_mission', learned:'toeic_learned', starred:'toeic_starred',
