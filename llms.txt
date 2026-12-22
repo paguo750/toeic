@@ -8,7 +8,7 @@
 - [トップ](https://toeic.pug-o.jp/): TOEIC単語・勉強法の入口（単語帳・ドリル・スコアの階段）
 - [自作単語帳](https://toeic.pug-o.jp/wordbook/): スコア帯別・場面別の頻出語をめくって覚える無料単語帳
 - [単語帳に追加する](https://toeic.pug-o.jp/wordbook/add/): カードを選んで自作単語帳に集める
-- [TOEIC単語 頻出ハブ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
+- [TOEIC単語 頻出ページ](https://toeic.pug-o.jp/words/): スコア帯別・場面別一覧と解説の入口
 - [例文穴埋めカード一覧](https://toeic.pug-o.jp/words/cloze.html): Part5の文脈に近いビジネス例文の空欄に入る語を当てるカード一覧（帯別・累積セットと各語の解説へ接続）
 - [場面別フレーズカード一覧](https://toeic.pug-o.jp/words/phrases.html): 会議・メール・契約・出張・人事・財務の定型フレーズ一覧（場面ごとの使い分け・言い換え・注意点つき、単語帳の場面別フレーズセット・フレーズドリルへ接続）
 - [コロケーションカード一覧](https://toeic.pug-o.jp/words/collocations.html): 動詞と名詞など単語の塊で覚えるコロケーション一覧（帯別・場面別、単語帳のコロケーションセットへ接続）
@@ -43,7 +43,7 @@
 - [TOEIC 900 勉強法](https://toeic.pug-o.jp/study/900.html): 900点帯の優先順位と週間配分、つまずきと対処
 - [TOEIC リスニング 勉強法｜Part1〜4の聞き取りと先読みのコツ](https://toeic.pug-o.jp/study/listening.html): TOEICリスニング（Part1〜Part4）の勉強法を、疑問詞の聞き取り・設問の先読み・場面単語の押さえ方から解説。無料単語帳・一問一答ドリル・Part別対策への導線つき。
 - [TOEIC リーディング 時間配分｜Part5・6・7を時間内に解く進め方](https://toeic.pug-o.jp/study/reading.html): TOEICリーディングの時間配分の考え方を、Part5の即答・Part6の流れ読み・Part7のスキャニングと文書セットごとの目安から解説。無料単語帳とPart別対策への導線つき。
-- [TOEIC 文法 基礎｜Part5頻出の品詞・前置詞・接続詞と定型句](https://toeic.pug-o.jp/study/grammar.html): TOEIC文法の基礎を、Part5頻出の品詞問題・前置詞と定型句・接続詞と接続副詞・動詞の形から整理。無料単語帳・一問一答ドリル・Part5対策への導線つき。
+- [TOEIC 文法対策｜Part5頻出の品詞・前置詞・接続詞の解き方](https://toeic.pug-o.jp/study/grammar.html): TOEIC文法の基礎を、Part5頻出の品詞問題・前置詞と定型句・接続詞と接続副詞・動詞の形から整理。無料単語帳・一問一答ドリル・Part5対策への導線つき。
 - [ビジネス英語フレーズ｜メール・会議・契約・出張で使うTOEIC頻出表現](https://toeic.pug-o.jp/study/phrases.html): ビジネス英語フレーズを、メール・会議・契約・出張・人事・財務の6場面から整理。場面ごとの使い分け・言い換え・注意点と、TOEIC頻出の定型表現、場面別フレーズドリル・単語帳への導線つき。
 - [TOEIC リスニング 対策 500点](https://toeic.pug-o.jp/study/listening-500.html): 500点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
 - [TOEIC リスニング 対策 600点](https://toeic.pug-o.jp/study/listening-600.html): 600点帯の到達目安とPart1〜Part4の優先順位、練習の組み立て方、失点と対処
@@ -73,6 +73,11 @@
 - [TOEIC前日 やること｜12月19日試験の持ち物・受付時間・夜の過ごし方](https://toeic.pug-o.jp/column/test-eve-checklist.html): 2026年12月19日（土）のTOEIC L&R公開テスト前日、12月18日の夜にやることを整理。受験票と証明写真、本人確認書類の原本、午前9:25〜9:55・午後14:05〜14:35の受付、会場までの経路、前日の勉強の絞り方をIIBC公式案内で確認しています。
 - [TOEIC試験後 やること｜12月19日受験の結果日程・振り返り・次回申込](https://toeic.pug-o.jp/column/after-test-checklist.html): 2026年12月19日（土）のTOEIC L&R公開テスト受験後、結果のスコア表示は試験日から17日後が目途、デジタル公式認定証は2027年1月8日、紙の公式認定証は希望者に1月18日発送予定。問題内容をSNS等に再現しない注意、記憶が新しいうちの振り返り、2月14日回申込締切1月7日15時の判断をIIBC公式案内で整理しています。
 - [年末年始の予定 英語フレーズ｜What are your plans for the holidays?の聞き方・答え方](https://toeic.pug-o.jp/column/holiday-plans-phrases.html): 12月19日、仕事納め前の最後の週末に同僚や取引先と交わす年末年始の予定を聞く・答える英語フレーズを整理。What are your plans for the holidays?、I'm going back to my hometown.、take some time off、stay home and relaxなどTOEIC Part2・3の休暇の会話で聞く表現もまとめています。
+- [新年の抱負 英語フレーズ｜New Year's resolutionと目標の言い方](https://toeic.pug-o.jp/column/new-year-resolution-phrases.html): 12月20日、年末の挨拶と一緒に来年の目標を話す時期に使える英語フレーズを整理。New Year's resolutionの意味、My goal is to...、I'm aiming for...、work on improving...など、仕事・勉強の抱負の言い方と聞き方、TOEIC Part2・3の目標を話す会話で聞く表現もまとめています。
+- [プレゼントのお礼 英語フレーズ｜Thank you for the giftと贈り物の渡し方](https://toeic.pug-o.jp/column/christmas-gift-thank-you-phrases.html): 12月20日、クリスマス前の最後の日曜に贈り物を渡す・受け取る場面で使える英語フレーズを整理。Thank you so much for the gift.、This is for you.、I hope you like it.、You shouldn't have.など、対面とお礼メール、TOEIC Part2・3の贈り物の会話で聞く表現もまとめています。
+- [年内 英語 フレーズ｜by the end of the year・年明けに連絡しますの言い方](https://toeic.pug-o.jp/column/by-end-of-year-phrases.html): 12月21日、年内最後の週が始まる月曜に使える「年内に」「年明けに」の英語フレーズを整理。by the end of the year、before the holidays、no later than、I'll get back to you in the new year.など、仕事の締切確認と年明けに回す伝え方、TOEIC Part3・4・7の期限表現もまとめています。
+- [寒い 英語フレーズ｜It's freezing・寒波・暖かくしてねの言い方](https://toeic.pug-o.jp/column/winter-cold-phrases.html): 12月21日、一年で最も日が短い時期に入り寒さが本格化する頃に使える英語フレーズを整理。It's freezing cold.、It's getting colder.、Bundle up!、Stay warm.、cold snapなど、天気の雑談と体調を気遣う言い方、TOEIC Part2・3・4の天気予報・案内で聞く表現もまとめています。
+- [冬至 英語フレーズ｜winter solstice・日が短い・ゆず湯の言い方](https://toeic.pug-o.jp/column/winter-solstice-phrases.html): 12月22日（火）は2026年の冬至。冬至は英語でwinter solstice、一年で最も日が短い日はthe shortest day of the year、日が短い・暗くなるのが早いはIt gets dark early.と表します。ゆず湯・かぼちゃの風習を英語で説明する言い方と、TOEIC Part2・3・4の季節・天気の話題で聞く表現もまとめています。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
@@ -81,7 +86,7 @@
 - [TOEIC Part5 文法｜品詞・前置詞・接続詞の頻出パターン](https://toeic.pug-o.jp/part/part5.html)
 - [TOEIC Part6 対策｜長文穴埋めの文脈と接続表現](https://toeic.pug-o.jp/part/part6.html)
 - [TOEIC Part7 対策｜長文読解のスキャニングと文書の型](https://toeic.pug-o.jp/part/part7.html)
-- [スコア帯別ハブ](https://toeic.pug-o.jp/score/): 帯ごとの単語・ドリル・勉強法
+- [スコア帯別ページ](https://toeic.pug-o.jp/score/): 帯ごとの単語・ドリル・勉強法
 - [運営者情報](https://toeic.pug-o.jp/about/): サイト概要と非公式の明記
 - [プライバシーポリシー](https://toeic.pug-o.jp/privacy/)
 - [お問い合わせ](https://toeic.pug-o.jp/contact/)
