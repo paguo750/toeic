@@ -78,6 +78,10 @@
 - [年内 英語 フレーズ｜by the end of the year・年明けに連絡しますの言い方](https://toeic.pug-o.jp/column/by-end-of-year-phrases.html): 12月21日、年内最後の週が始まる月曜に使える「年内に」「年明けに」の英語フレーズを整理。by the end of the year、before the holidays、no later than、I'll get back to you in the new year.など、仕事の締切確認と年明けに回す伝え方、TOEIC Part3・4・7の期限表現もまとめています。
 - [寒い 英語フレーズ｜It's freezing・寒波・暖かくしてねの言い方](https://toeic.pug-o.jp/column/winter-cold-phrases.html): 12月21日、一年で最も日が短い時期に入り寒さが本格化する頃に使える英語フレーズを整理。It's freezing cold.、It's getting colder.、Bundle up!、Stay warm.、cold snapなど、天気の雑談と体調を気遣う言い方、TOEIC Part2・3・4の天気予報・案内で聞く表現もまとめています。
 - [冬至 英語フレーズ｜winter solstice・日が短い・ゆず湯の言い方](https://toeic.pug-o.jp/column/winter-solstice-phrases.html): 12月22日（火）は2026年の冬至。冬至は英語でwinter solstice、一年で最も日が短い日はthe shortest day of the year、日が短い・暗くなるのが早いはIt gets dark early.と表します。ゆず湯・かぼちゃの風習を英語で説明する言い方と、TOEIC Part2・3・4の季節・天気の話題で聞く表現もまとめています。
+- [クリスマスイブ 英語フレーズ｜Christmas Eve・予定の聞き方と予約確認](https://toeic.pug-o.jp/column/christmas-eve-phrases.html): 12月24日（木）のクリスマスイブは英語でChristmas Eve。eveは祝日・行事の前日を表し、New Year's Eve（大晦日）にも使います。クリスマスイブの予定の聞き方・答え方、レストランやケーキの予約確認、混雑を伝える言い方と、TOEIC Part3・4の予約・予定場面で聞く表現をまとめています。
+- [ボクシングデー 英語｜Boxing Dayの意味・12月26日のセールと返品](https://toeic.pug-o.jp/column/boxing-day-phrases.html): ボクシングデーは英語でBoxing Day、クリスマスの翌日12月26日です。イギリス・カナダ・オーストラリアなどでは祝日で、大規模セールが始まる日として知られます。名前の由来、Boxing Day sale・返品や交換の言い方、営業時間の案内の読み方と、TOEIC Part7の店舗案内・セール広告で聞く表現をまとめています。
+- [クリスマス 英語フレーズ｜Merry ChristmasとChristmas Dayの言い方](https://toeic.pug-o.jp/column/christmas-day-phrases.html): 12月25日（金）のクリスマスは英語でChristmas Day、挨拶はMerry Christmasです。Happy Holidaysとの使い分け、Xmasという略記、クリスマスツリーを飾る・靴下を吊るすなどの過ごし方の言い方、休業案内closed on Christmas Dayの読み方と、TOEIC Part4・7の案内表現をまとめています。
+- [クリスマスディナー 英語｜コース料理メニューの読み方・prix fixeと前菜・メイン](https://toeic.pug-o.jp/column/christmas-dinner-menu-phrases.html): 12月24日クリスマスイブのディナーで使う英語フレーズを、コース料理の呼び方、メニューの構成、注文と好みの伝え方、会計の場面別に整理。set menu・prix fixe・appetizer・main course・dietary restrictions・service chargeなど、TOEIC Part3・4のレストラン会話とPart7のメニュー・案内で読む表現もまとめています。
 - [Part別対策](https://toeic.pug-o.jp/part/): Part1〜Part7の頻出パターン
 - [TOEIC Part1 対策｜写真描写の頻出表現](https://toeic.pug-o.jp/part/part1.html)
 - [TOEIC Part2 対策｜応答問題の疑問詞と定型](https://toeic.pug-o.jp/part/part2.html)
@@ -87,6 +91,6 @@
 - [TOEIC Part6 対策｜長文穴埋めの文脈と接続表現](https://toeic.pug-o.jp/part/part6.html)
 - [TOEIC Part7 対策｜長文読解のスキャニングと文書の型](https://toeic.pug-o.jp/part/part7.html)
 - [スコア帯別ページ](https://toeic.pug-o.jp/score/): 帯ごとの単語・ドリル・勉強法
-- [運営者情報](https://toeic.pug-o.jp/about/): サイト概要と非公式の明記
+- [サイト情報](https://toeic.pug-o.jp/about/): サイト概要と非公式の明記
 - [プライバシーポリシー](https://toeic.pug-o.jp/privacy/)
 - [お問い合わせ](https://toeic.pug-o.jp/contact/)
